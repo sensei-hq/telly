@@ -12,6 +12,7 @@ public struct TraktIDs: Decodable, Sendable, Equatable {
 public struct TraktTokens: Decodable, Sendable {
     public let accessToken: String
     public let refreshToken: String
+    public let expiresIn: Int?
 }
 
 public struct TraktDeviceCode: Decodable, Sendable {
@@ -19,6 +20,7 @@ public struct TraktDeviceCode: Decodable, Sendable {
     public let userCode: String
     public let verificationURL: String
     public let pollInterval: Int
+    public let expiresIn: Int
 
     // Keys are post-snake-conversion names (see send's decoder).
     private enum CodingKeys: String, CodingKey {
@@ -26,6 +28,7 @@ public struct TraktDeviceCode: Decodable, Sendable {
         case userCode
         case verificationURL = "verificationUrl"
         case pollInterval = "interval"
+        case expiresIn
     }
 }
 
@@ -52,10 +55,11 @@ public enum TraktError: Error {
 
 public final class TraktClient: Sendable {
     private let clientID: String
-    private let clientSecret: String
+    private let clientSecret: String?
     private let session: URLSession
 
-    public init(clientID: String, clientSecret: String,
+    /// PKCE apps pass no secret; confidential apps pass theirs.
+    public init(clientID: String, clientSecret: String? = nil,
                 session: URLSession = .shared) {
         self.clientID = clientID
         self.clientSecret = clientSecret
@@ -67,17 +71,18 @@ public final class TraktClient: Sendable {
     public func deviceCode() async throws -> TraktDeviceCode {
         let body = try JSONSerialization.data(
             withJSONObject: ["client_id": clientID])
-        return try await post("/oauth/device/code", body: body,
-                              token: nil, as: TraktDeviceCode.self)
+        return try await authPost("/oauth/device/code", body: body,
+                                  as: TraktDeviceCode.self)
     }
 
     /// Tokens when the user approved, nil while still pending.
     /// Throws `.denied` when the code expired or was rejected.
     public func pollDeviceToken(deviceCode: String) async throws
         -> TraktTokens? {
-        let payload = ["code": deviceCode, "client_id": clientID,
-                       "client_secret": clientSecret]
-        guard var request = request(path: "/oauth/device/token",
+        var payload = ["code": deviceCode, "client_id": clientID]
+        if let clientSecret { payload["client_secret"] = clientSecret }
+        guard var request = request(host: "https://auth.trakt.tv",
+                                     path: "/oauth/device/token",
                                      token: nil) else {
             throw TraktError.badResponse
         }
@@ -103,15 +108,24 @@ public final class TraktClient: Sendable {
 
     public func refreshTokens(refreshToken: String) async throws
         -> TraktTokens {
-        let payload = ["refresh_token": refreshToken,
+        var payload = ["refresh_token": refreshToken,
                        "client_id": clientID,
-                       "client_secret": clientSecret,
                        "redirect_uri": "urn:ietf:wg:oauth:2.0:oob",
                        "grant_type": "refresh_token"]
+        if let clientSecret { payload["client_secret"] = clientSecret }
         let body = try JSONSerialization.data(
             withJSONObject: payload)
-        return try await post("/oauth/token", body: body, token: nil,
-                              as: TraktTokens.self)
+        return try await authPost("/oauth/token", body: body,
+                                  as: TraktTokens.self)
+    }
+
+    public func revoke(token: String) async throws {
+        var payload = ["token": token, "client_id": clientID]
+        if let clientSecret { payload["client_secret"] = clientSecret }
+        let body = try JSONSerialization.data(
+            withJSONObject: payload)
+        let _: EmptyResponse = try await authPost(
+            "/oauth/revoke", body: body)
     }
 
     // MARK: - History and ratings
@@ -187,9 +201,9 @@ public final class TraktClient: Sendable {
         media == .movie ? "movies" : "shows"
     }
 
-    private func request(path: String, token: String?) -> URLRequest? {
-        guard let url = URL(
-            string: "https://api.trakt.tv\(path)") else {
+    private func request(host: String = "https://api.trakt.tv",
+                         path: String, token: String?) -> URLRequest? {
+        guard let url = URL(string: "\(host)\(path)") else {
             return nil
         }
         var request = URLRequest(url: url)
@@ -240,6 +254,23 @@ public final class TraktClient: Sendable {
                                     token: String?, as _: T.Type)
         async throws -> T {
         try await post(path, body: body, token: token)
+    }
+
+    /// OAuth routes live on auth.trakt.tv, not the API host.
+    private func authPost<T: Decodable>(_ path: String, body: Data)
+        async throws -> T {
+        guard var request = request(host: "https://auth.trakt.tv",
+                                     path: path, token: nil) else {
+            throw TraktError.badResponse
+        }
+        request.httpMethod = "POST"
+        request.httpBody = body
+        return try await send(request)
+    }
+
+    private func authPost<T: Decodable>(_ path: String, body: Data,
+                                        as _: T.Type) async throws -> T {
+        try await authPost(path, body: body)
     }
 
     private func send<T: Decodable>(_ request: URLRequest) async throws

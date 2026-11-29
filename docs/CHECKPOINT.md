@@ -1,12 +1,11 @@
-# Checkpoint: EPG lift, Watchmode prices, Trakt client
+# Checkpoint: Trakt sign-in UI ready, needs client id
 
-Slice: free-tv epg+prices+trakt. Repo: sensei-hq/free-tv.
-Done: broadcastatlas EPG (+97 ch verified), Watchmode key live
-(local + CI secret, priced cards in live UI test), TraktClient
-(device auth, history, ratings, scrobble, id bridge) with 10 tests.
-79 core, 50 curator, 9 UI green.
-Remains: Trakt app registration (client id/secret) + sign-in UI +
-player scrobble; KMDB/OMDb/Fanart; curator IMDb/EPG notes.
-Next: user registers Trakt app, then sign-in UI slice.
+Slice: free-tv trakt-auth. Repo: sensei-hq/free-tv.
+Done: OAuth on auth.trakt.tv, optional secret (PKCE), revoke,
+expiry fields; TraktStore + Settings device-flow UI + UI test.
+81 core, 10 UI green.
+Remains: TRAKT_CLIENT_ID in .env (user), CI secret, live device
+flow verify, history/ratings surfaces, player scrobble.
+Next: user adds TRAKT_CLIENT_ID; run setup-keys.sh; live-verify.
 Open questions: Tubi/YuppTV schemes still unverified.
 Known-broken: none.

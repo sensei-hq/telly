@@ -167,6 +167,7 @@ private struct SourceRow: View {
 private struct DataPane: View {
     @EnvironmentObject private var tmdb: TMDBStore
     @EnvironmentObject private var epg: EPGStore
+    @EnvironmentObject private var trakt: TraktStore
     @State private var keyText = ""
     @State private var regionText = ""
     @State private var guideText = ""
@@ -205,6 +206,35 @@ private struct DataPane: View {
             SettingsButton("Save region") {
                 tmdb.saveRegion(regionText)
                 regionText = ""
+            }
+        }
+        SettingsGroup("Trakt sync") {
+            if !trakt.clientConfigured {
+                SettingsInfoRow(symbol: "TR", title: "Trakt",
+                                detail: "Add TRAKT_CLIENT_ID to .env "
+                                    + "and rebuild",
+                                status: "Missing", good: false)
+            } else if trakt.isSignedIn {
+                SettingsInfoRow(symbol: "TR", title: "Trakt",
+                                detail: "Watch history and ratings sync",
+                                status: "Connected", good: true)
+                SettingsButton("Sign out of Trakt") {
+                    trakt.signOut()
+                }
+            } else if trakt.isLinking, let code = trakt.linkCode {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Enter this code at "
+                        + trakt.verificationURL)
+                        .font(.system(size: 22))
+                    Text(code).font(.system(size: 56, weight: .bold))
+                }
+                .padding(.horizontal, 24).padding(.top, 16)
+                SettingsButton("Cancel") { trakt.cancelLink() }
+            } else {
+                SettingsButton("Connect Trakt") { trakt.beginLink() }
+            }
+            if let error = trakt.linkError {
+                Text(error).foregroundStyle(Theme.caution).padding(24)
             }
         }
     }

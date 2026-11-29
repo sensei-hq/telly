@@ -30,6 +30,8 @@ jobs:
             printf 'TMDB_API_KEY = %s\n' "${{ secrets.TMDB_API_KEY }}"
             printf 'WATCHMODE_API_KEY = %s\n' \
               "${{ secrets.WATCHMODE_API_KEY }}"
+            printf 'TRAKT_CLIENT_ID = %s\n' \
+              "${{ secrets.TRAKT_CLIENT_ID }}"
           } > FreeTV/Config/Local.xcconfig
       - name: Build and UI-test tvOS app
         run: >

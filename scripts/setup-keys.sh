@@ -14,10 +14,12 @@ if [ -z "$tmdb" ]; then
     exit 1
 fi
 watchmode="$(read_key WATCHMODE_API_KEY)"
+trakt="$(read_key TRAKT_CLIENT_ID)"
 mkdir -p "$root/FreeTV/Config"
 {
     echo "// Local overrides. DO NOT COMMIT."
     printf 'TMDB_API_KEY = %s\n' "$tmdb"
     printf 'WATCHMODE_API_KEY = %s\n' "$watchmode"
+    printf 'TRAKT_CLIENT_ID = %s\n' "$trakt"
 } > "$root/FreeTV/Config/Local.xcconfig"
 echo "Wrote FreeTV/Config/Local.xcconfig"

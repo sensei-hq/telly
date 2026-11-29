@@ -119,6 +119,19 @@ final class SearchUITests: XCTestCase {
             timeout: 15))
     }
 
+    func testSettingsShowsTraktSync() {
+        let app = launch(tab: "settings")
+        XCTAssertTrue(app.buttons["Guide and movie data"]
+            .waitForExistence(timeout: 15))
+        // Focus starts on the section list: down once to the data
+        // pane, then select it.
+        press(.down)
+        press(.select)
+        XCTAssertTrue(app.staticTexts["Trakt sync"].waitForExistence(
+            timeout: 15),
+            "Trakt sync group missing from data settings")
+    }
+
     func testMoviesPromptWithoutKey() {
         let app = launch(tab: "movies")
         XCTAssertTrue(app.staticTexts["TMDB key needed"].waitForExistence(

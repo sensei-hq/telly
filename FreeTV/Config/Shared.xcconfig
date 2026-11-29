@@ -3,4 +3,5 @@
 // from the repo-root .env, CI writes it from a secret. Never commit it.
 TMDB_API_KEY =
 WATCHMODE_API_KEY =
+TRAKT_CLIENT_ID =
 #include? "Local.xcconfig"

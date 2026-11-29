@@ -10,6 +10,7 @@ struct FreeTVApp: App {
     @StateObject private var tmdb = TMDBStore()
     @StateObject private var playback = PlaybackStore()
     @StateObject private var epg = EPGStore()
+    @StateObject private var trakt = TraktStore()
 
     var body: some Scene {
         WindowGroup {
@@ -21,6 +22,7 @@ struct FreeTVApp: App {
                 .environmentObject(tmdb)
                 .environmentObject(playback)
                 .environmentObject(epg)
+                .environmentObject(trakt)
                 .task {
                     try? await store.refresh(sources: sources.sources)
                 }

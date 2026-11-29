@@ -60,6 +60,7 @@
 				DDDDDDDD0000000000000025,
 				DDDDDDDD0000000000000026,
 				DDDDDDDD0000000000000027,
+				DDDDDDDD0000000000000029,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -114,6 +115,7 @@
 				EEEEEEEE0000000000000025,
 				EEEEEEEE0000000000000026,
 				EEEEEEEE0000000000000027,
+				EEEEEEEE0000000000000028,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -432,6 +434,16 @@
 		EEEEEEEE0000000000000027 = {
 			isa = PBXBuildFile;
 			fileRef = DDDDDDDD0000000000000027;
+		};
+		DDDDDDDD0000000000000029 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = TraktStore.swift;
+			sourceTree = "<group>";
+		};
+		EEEEEEEE0000000000000028 = {
+			isa = PBXBuildFile;
+			fileRef = DDDDDDDD0000000000000029;
 		};
 		DDDDDDDD0000000000000028 = {
 			isa = PBXFileReference;

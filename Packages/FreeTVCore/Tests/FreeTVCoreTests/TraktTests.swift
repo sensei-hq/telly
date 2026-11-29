@@ -67,6 +67,37 @@ struct TraktTests {
         #expect(code.userCode == "ABCD1234")
         #expect(code.verificationURL.contains("trakt.tv/activate"))
         #expect(code.pollInterval == 5)
+        #expect(code.expiresIn == 600)
+        let seen = MockURLProtocol.requests(
+            matching: "oauth/device/code").last
+        #expect(seen?.url?.host == "auth.trakt.tv")
+    }
+
+    @Test("PKCE apps omit the secret from auth calls")
+    func noSecretOmitted() async throws {
+        MockURLProtocol.route("oauth/device/code",
+                              body: traktDeviceFixture)
+        let pkce = TraktClient(clientID: "cid", clientSecret: nil,
+                               session: mockSession())
+        _ = try await pkce.deviceCode()
+        MockURLProtocol.route("oauth/device/token", status: 400,
+                              body: "{}")
+        _ = try await pkce.pollDeviceToken(deviceCode: "devPKCE")
+        let mine = MockURLProtocol.requests(
+            matching: "oauth/device/token").map(bodyString)
+            .filter { $0.contains("devPKCE") }
+        #expect(!mine.isEmpty)
+        #expect(!mine.joined().contains("client_secret"))
+    }
+
+    @Test("sign-out revokes the token")
+    func revoke() async throws {
+        MockURLProtocol.route("oauth/revoke", body: "{}")
+        try await client().revoke(token: "tok1")
+        let seen = MockURLProtocol.requests(
+            matching: "oauth/revoke").last
+        #expect(seen?.url?.host == "auth.trakt.tv")
+        #expect(bodyString(seen).contains("tok1"))
     }
 
     @Test("token poll returns nil while pending")
