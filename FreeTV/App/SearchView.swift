@@ -130,9 +130,8 @@ struct SearchView: View {
     }
 
     private func fetchTitles(_ query: String) async -> [TMDBTitle] {
-        guard tmdb.hasKey, let client = tmdb.client else { return [] }
-        return (try? await client.search(query: query,
-                                          region: tmdb.region)) ?? []
+        guard tmdb.hasKey else { return [] }
+        return await tmdb.titles(matching: query)
     }
 
     private func fetchPlex(_ query: String) async -> [PlexItem] {

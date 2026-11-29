@@ -16,6 +16,8 @@
 	<string>Telly</string>
 	<key>TMDBAPIKey</key>
 	<string>$(TMDB_API_KEY)</string>
+	<key>WatchmodeAPIKey</key>
+	<string>$(WATCHMODE_API_KEY)</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>

@@ -33,6 +33,21 @@ final class TMDBStore: ObservableObject {
         resolved.map { TMDBClient(apiKey: $0.key) }
     }
 
+    /// TMDB first for discovery; specialists fan in behind it.
+    /// Watchmode joins when its build key exists (real prices).
+    private var router: MetadataRouter? {
+        guard let client else { return nil }
+        var providers: [any MetadataProvider] = [
+            TMDBAdapter(client: client),
+            TVMazeProvider(),
+            AniListProvider(),
+        ]
+        if let key = BundledKeys.watchmodeAPIKey {
+            providers.append(WatchmodeProvider(apiKey: key))
+        }
+        return MetadataRouter(providers: providers)
+    }
+
     init() {
         if LaunchTestHooks.resetData {
             try? keychain.delete(account: "tmdb-api-key")
@@ -83,19 +98,18 @@ final class TMDBStore: ObservableObject {
     }
 
     func search(media: TMDBMedia, query: String) async {
-        guard let client else { return }
+        guard let router else { return }
         isLoading = true
         errorMessage = nil
         defer { isLoading = false }
-        do {
-            let found = try await client.search(query: query, region: region)
-            results[media] = found.filter { $0.mediaType == media }
-        } catch TMDBError.invalidKey {
+        let found = await router.search(query: query, media: media,
+                                        region: region)
+        results[media] = found.titles
+        if let tmdbError = found.errors[.tmdb],
+           case TMDBError.invalidKey = tmdbError {
             errorMessage = "TMDB key rejected — check Settings"
-            results[media] = []
-        } catch {
-            errorMessage = error.localizedDescription
-            results[media] = []
+        } else if let first = found.errors.values.first {
+            errorMessage = first.localizedDescription
         }
     }
 
@@ -130,13 +144,23 @@ final class TMDBStore: ObservableObject {
         }
     }
 
+    /// Mixed movies + shows for unified search, via the router.
+    func titles(matching query: String) async -> [TMDBTitle] {
+        guard let router else { return [] }
+        async let movies = router.search(query: query, media: .movie,
+                                         region: region)
+        async let shows = router.search(query: query, media: .show,
+                                        region: region)
+        let (foundMovies, foundShows) = await (movies, shows)
+        return foundMovies.titles + foundShows.titles
+    }
+
     func genres(for media: TMDBMedia) -> [Int: String] {
         media == .movie ? movieGenres : tvGenres
     }
 
     func providers(for title: TMDBTitle) async -> TMDBProviderGroups? {
-        guard let client else { return nil }
-        return try? await client.providers(
-            media: title.mediaType, id: title.id, region: region)
+        guard let router else { return nil }
+        return await router.availability(for: title, region: region)
     }
 }

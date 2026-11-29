@@ -11,6 +11,7 @@ struct MoviesView: View {
     @State private var genreID: Int?
     @State private var format: TitleFormat = .all
     @State private var searchTask: Task<Void, Never>?
+    @FocusState private var fieldFocused: Bool
 
     private var trending: [TMDBTitle] {
         media == .movie ? tmdb.trendingMovies : tmdb.trendingShows
@@ -74,6 +75,7 @@ struct MoviesView: View {
                 TitleDetailView(title: title)
             }
             .task { await tmdb.loadTrending() }
+            .onAppear { fieldFocused = true }
         }
     }
 
@@ -87,6 +89,7 @@ struct MoviesView: View {
             genreMenu
             TextField("Search \(noun)", text: $query)
                 .accessibilityIdentifier("TitleSearchField")
+                .focused($fieldFocused)
                 .frame(width: 380)
                 .onSubmit {
                     Task { await tmdb.search(media: media, query: query) }
@@ -233,15 +236,19 @@ struct WatchOption: Identifiable {
 
     var bestCost: WatchCost { costs.min { $0.rank < $1.rank } ?? .buy }
 
-    /// "Free", "Free with ads", "Subscription", "Rent · Buy" …
+    /// "Free", "Free with ads", "Subscription", "Rent $3.99" …
     var offerText: String {
         costs.sorted { $0.rank < $1.rank }.map { cost in
             switch cost {
             case .owned: return "Owned"
             case .free: return adSupported ? "Free with ads" : "Free"
             case .subscription: return "Subscription"
-            case .rent: return "Rent"
-            case .buy: return "Buy"
+            case .rent:
+                return ["Rent", provider.rentPrice]
+                    .compactMap { $0 }.joined(separator: " ")
+            case .buy:
+                return ["Buy", provider.buyPrice]
+                    .compactMap { $0 }.joined(separator: " ")
             }
         }.joined(separator: " · ")
     }
@@ -586,14 +593,18 @@ struct ProviderCard: View {
         .task { checkAvailability() }
     }
 
-    /// TMDB carries no prices, so the headline is the cheapest offer.
+    /// Cheapest offer, with the real price when a source has one.
     private var headline: String {
         switch option.bestCost {
         case .owned: return "Owned"
         case .free: return "Free"
         case .subscription: return "Included"
-        case .rent: return "Rent"
-        case .buy: return "Buy"
+        case .rent:
+            return ["Rent", option.provider.rentPrice]
+                .compactMap { $0 }.joined(separator: " ")
+        case .buy:
+            return ["Buy", option.provider.buyPrice]
+                .compactMap { $0 }.joined(separator: " ")
         }
     }
 

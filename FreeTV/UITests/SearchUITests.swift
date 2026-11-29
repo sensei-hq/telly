@@ -156,6 +156,14 @@ final class SearchUITests: XCTestCase {
             timeout: 15),
             "search did not find Inception")
         press(.menu)
+        // Walk focus to the leftmost chip, then down into results:
+        // the first card is the TMDB top hit.
+        let all = app.buttons["All"]
+        XCTAssertTrue(all.waitForExistence(timeout: 10))
+        for _ in 0..<12 {
+            if all.hasFocus { break }
+            press(.left)
+        }
         press(.down)
         press(.select)
         XCTAssertTrue(

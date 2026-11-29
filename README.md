@@ -70,7 +70,9 @@ where installed (verified schemes only) and Plex ownership matching
 (a key is bundled at build time from `TMDB_API_KEY` — run
 `scripts/setup-keys.sh` once after adding it to `.env`; technical users can
 still BYOK in Settings, which wins. Region in Settings, keys in keychain).
-Plex lives under Settings
+Catalog search fans out through one adapter router: TMDB first, TVMaze
+and AniList behind it at no extra setup, Watchmode prices when its free
+key is added to `.env` (`WATCHMODE_API_KEY`). Plex lives under Settings
 as a source, not a tab. Home opens with a hero plus continue-watching
 shelf (progress tracked in-player, resume seek for VOD, recency for
 live). Search is unified across live channels, TMDB, and Plex. The

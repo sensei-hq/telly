@@ -5,8 +5,16 @@ import Foundation
 /// (written by scripts/setup-keys.sh), CI writes it from a secret.
 enum BundledKeys {
     static var tmdbAPIKey: String? {
+        key("TMDBAPIKey")
+    }
+
+    static var watchmodeAPIKey: String? {
+        key("WatchmodeAPIKey")
+    }
+
+    private static func key(_ name: String) -> String? {
         guard let raw = Bundle.main.object(
-            forInfoDictionaryKey: "TMDBAPIKey") as? String else {
+            forInfoDictionaryKey: name) as? String else {
             return nil
         }
         let trimmed = raw.trimmingCharacters(

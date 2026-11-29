@@ -1,8 +1,8 @@
 import Foundation
 
 /// TMDB metadata plus JustWatch-powered where-to-watch data.
-/// The API key is injected by the caller (Settings → keychain);
-/// nothing is bundled or hardcoded.
+/// `TMDBTitle` and `TMDBProvider` are the canonical catalog shapes:
+/// every metadata adapter maps into them and tags its source.
 public enum TMDBMedia: String, Sendable {
     case movie
     case show = "tv"
@@ -20,8 +20,13 @@ public struct TMDBTitle: Hashable, Sendable {
     public let rating: Double
     /// ISO 639-1 code; drives the anime vs CGI split in `TitleFormat`.
     public var originalLanguage: String = ""
+    /// Which adapter produced this title.
+    public var source: MetadataSource = .tmdb
+    /// Full artwork URL for adapters outside TMDB's image CDN.
+    public var posterFullURL: String? = nil
 
     public var posterURL: URL? {
+        if let full = posterFullURL { return URL(string: full) }
         guard let posterPath else { return nil }
         return URL(string: "https://image.tmdb.org/t/p/w500\(posterPath)")
     }
@@ -37,8 +42,16 @@ public struct TMDBProvider: Hashable, Sendable {
     public let name: String
     public let logoPath: String?
     public let priority: Int
+    /// Which adapter reported this offer.
+    public var source: MetadataSource = .tmdb
+    /// Real prices (iTunes). Nil when the source publishes none.
+    public var rentPrice: String? = nil
+    public var buyPrice: String? = nil
+    /// Full logo URL for adapters outside TMDB's image CDN.
+    public var logoFullURL: String? = nil
 
     public var logoURL: URL? {
+        if let full = logoFullURL { return URL(string: full) }
         guard let logoPath else { return nil }
         return URL(string: "https://image.tmdb.org/t/p/w185\(logoPath)")
     }
