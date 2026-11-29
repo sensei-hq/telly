@@ -1,11 +1,10 @@
-# Checkpoint: Trakt sign-in UI ready, needs client id
+# Checkpoint: Trakt device flow verified live
 
 Slice: free-tv trakt-auth. Repo: sensei-hq/free-tv.
-Done: OAuth on auth.trakt.tv, optional secret (PKCE), revoke,
-expiry fields; TraktStore + Settings device-flow UI + UI test.
-81 core, 10 UI green.
-Remains: TRAKT_CLIENT_ID in .env (user), CI secret, live device
-flow verify, history/ratings surfaces, player scrobble.
-Next: user adds TRAKT_CLIENT_ID; run setup-keys.sh; live-verify.
+Done: secret-less device flow proven end to end (code, approval,
+tokens, authed history 200); CI secret set; staged creds wiped.
+81 core, 50 curator, 10 UI green.
+Remains: history/ratings surfaces in app, player scrobble wiring.
+Next: Trakt history shelf or scrobble slice (user picks).
 Open questions: Tubi/YuppTV schemes still unverified.
 Known-broken: none.
