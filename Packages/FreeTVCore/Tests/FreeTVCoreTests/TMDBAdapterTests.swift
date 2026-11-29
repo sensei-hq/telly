@@ -32,6 +32,32 @@ struct TMDBAdapterTests {
         #expect(groups?.free.map(\.name) == ["Tubi"])
     }
 
+    @Test("fills missing posters from TMDB name matches")
+    func fillsPosters() async {
+        MockURLProtocol.route("search/multi", body: tmdbSearchFixture)
+        let bare = TMDBTitle(
+            id: 999, mediaType: .movie, name: "Inception",
+            year: "2010", posterPath: nil, backdropPath: nil,
+            overview: "", genreIDs: [], rating: 0,
+            source: .watchmode)
+        let filled = await adapter().fillMissingPosters([bare], region: "US")
+        #expect(filled.first?.posterURL?.absoluteString.contains(
+            "/p.jpg") == true)
+        #expect(filled.first?.source == .watchmode)
+    }
+
+    @Test("skips poster fill without a name match")
+    func skipsMismatchedFill() async {
+        MockURLProtocol.route("search/multi", body: tmdbSearchFixture)
+        let bare = TMDBTitle(
+            id: 999, mediaType: .movie, name: "No Such Film",
+            year: "2010", posterPath: nil, backdropPath: nil,
+            overview: "", genreIDs: [], rating: 0,
+            source: .watchmode)
+        let filled = await adapter().fillMissingPosters([bare], region: "US")
+        #expect(filled.first?.posterURL == nil)
+    }
+
     @Test("availability resolves foreign titles by name")
     func foreignFallback() async {
         MockURLProtocol.route("search/multi", body: tmdbSearchFixture)

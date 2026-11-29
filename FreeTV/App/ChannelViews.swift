@@ -47,6 +47,7 @@ struct ChannelDetailView: View {
     let channel: Channel
     @EnvironmentObject private var favorites: FavoritesStore
     @EnvironmentObject private var playback: PlaybackStore
+    @Environment(\.dismiss) private var dismiss
     @State private var playing = false
 
     var body: some View {
@@ -97,6 +98,7 @@ struct ChannelDetailView: View {
         .fullScreenCover(isPresented: $playing) {
             PlayerView(channel: channel)
         }
+        .onExitCommand { dismiss() }
     }
 
     private var detailLine: String {

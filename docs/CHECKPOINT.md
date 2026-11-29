@@ -1,11 +1,11 @@
-# Checkpoint: all free adapters shipped
+# Checkpoint: device-bug pass shipped
 
-Slice: telly adapters. Repo: sensei-hq/telly.
-Done: Trakt watched/rating badges, YouTube shelves + channels,
-KMDB, OMDb (imdb ids), Fanart (detail logos). 103 core, 50 curator,
-11 UI green. Repo renamed free-tv -> telly; icon backs full-bleed.
-Remains: user keys (YouTube, KMDB, OMDb, Fanart) to light up;
-parked UX bugs (posters, detail cutoff, menu-back, stale focus).
-Next: user adds keys, or parked bug pass.
+Slice: telly ux-fixes. Repo: sensei-hq/telly.
+Done: tab bar hides on push, Menu pops every detail, grid ids
+namespaced, Watchmode posters backfilled, Watchmode ids distrusted,
+subtitle dropped. 105 core, 50 curator, 12 UI green.
+Remains: user keys (YouTube, KMDB, OMDb, Fanart); scrobble/history
+surfaces; YouTube live verify.
+Next: user adds keys or picks next slice.
 Open questions: Tubi/YuppTV schemes still unverified.
-Known-broken: none new.
+Known-broken: none.

@@ -33,6 +33,10 @@ final class TMDBStore: ObservableObject {
         resolved.map { TMDBClient(apiKey: $0.key) }
     }
 
+    private var tmdbAdapter: TMDBAdapter? {
+        client.map(TMDBAdapter.init(client:))
+    }
+
     /// TMDB first for discovery; specialists fan in behind it.
     /// Watchmode joins when its build key exists (real prices).
     private var router: MetadataRouter? {
@@ -107,13 +111,14 @@ final class TMDBStore: ObservableObject {
     }
 
     func search(media: TMDBMedia, query: String) async {
-        guard let router else { return }
+        guard let router, let tmdbAdapter else { return }
         isLoading = true
         errorMessage = nil
         defer { isLoading = false }
         let found = await router.search(query: query, media: media,
                                         region: region)
-        results[media] = found.titles
+        results[media] = await tmdbAdapter.fillMissingPosters(
+            found.titles, region: region)
         if let tmdbError = found.errors[.tmdb],
            case TMDBError.invalidKey = tmdbError {
             errorMessage = "TMDB key rejected — check Settings"
@@ -155,13 +160,14 @@ final class TMDBStore: ObservableObject {
 
     /// Mixed movies + shows for unified search, via the router.
     func titles(matching query: String) async -> [TMDBTitle] {
-        guard let router else { return [] }
+        guard let router, let tmdbAdapter else { return [] }
         async let movies = router.search(query: query, media: .movie,
                                          region: region)
         async let shows = router.search(query: query, media: .show,
                                         region: region)
         let (foundMovies, foundShows) = await (movies, shows)
-        return foundMovies.titles + foundShows.titles
+        return await tmdbAdapter.fillMissingPosters(
+            foundMovies.titles + foundShows.titles, region: region)
     }
 
     func genres(for media: TMDBMedia) -> [Int: String] {

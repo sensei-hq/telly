@@ -4,6 +4,7 @@ import FreeTVCore
 /// Personal Plex libraries, browsed inside the app.
 struct PlexView: View {
     @EnvironmentObject private var plex: PlexStore
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         List(plex.sections, id: \.key) { section in
@@ -20,6 +21,7 @@ struct PlexView: View {
         .navigationDestination(for: LibrarySection.self) { section in
             PlexSectionView(section: section)
         }
+        .onExitCommand { dismiss() }
         .onAppear { plex.refreshSections() }
     }
 }
@@ -27,6 +29,7 @@ struct PlexView: View {
 struct PlexSectionView: View {
     let section: LibrarySection
     @EnvironmentObject private var plex: PlexStore
+    @Environment(\.dismiss) private var dismiss
     @State private var items: [PlexItem] = []
 
     var body: some View {
@@ -63,6 +66,7 @@ struct PlexSectionView: View {
         .navigationDestination(for: PlexItem.self) { item in
             PlexDetailView(item: item)
         }
+        .onExitCommand { dismiss() }
         .task { await load() }
     }
 
@@ -77,6 +81,7 @@ struct PlexSectionView: View {
 struct PlexDetailView: View {
     let item: PlexItem
     @EnvironmentObject private var playback: PlaybackStore
+    @Environment(\.dismiss) private var dismiss
     @State private var playing = false
 
     private var progressID: String {
@@ -109,6 +114,7 @@ struct PlexDetailView: View {
             Spacer()
         }
         .padding(60)
+        .onExitCommand { dismiss() }
         .fullScreenCover(isPresented: $playing) {
             PlayerView(title: item.title, url: item.playURL,
                        resumeFrom: playback.progress(id: progressID)?

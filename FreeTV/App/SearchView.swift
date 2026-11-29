@@ -150,7 +150,8 @@ enum SearchHit: Identifiable {
 
     var id: String {
         switch self {
-        case .title(let title): return "t\(title.mediaType.rawValue)\(title.id)"
+        case .title(let title):
+            return "t\(title.source.rawValue)\(title.mediaType.rawValue)\(title.id)"
         case .channel(let channel): return "c\(channel.id)"
         case .plex(let item): return "p\(item.key ?? item.title)"
         }

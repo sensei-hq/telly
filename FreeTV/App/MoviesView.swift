@@ -142,7 +142,7 @@ struct MoviesView: View {
                                                      spacing: 40),
                                  count: 6),
                   alignment: .leading, spacing: 56) {
-            ForEach(titles, id: \.id) { title in
+            ForEach(titles, id: \.self) { title in
                 TitleCard(title: title)
             }
         }
@@ -313,6 +313,7 @@ struct TitleDetailView: View {
     @EnvironmentObject private var tmdb: TMDBStore
     @EnvironmentObject private var plex: PlexStore
     @EnvironmentObject private var trakt: TraktStore
+    @Environment(\.dismiss) private var dismiss
     @State private var options: [WatchOption] = []
     @State private var plexMatch: PlexItem?
     @State private var plexLocal = true
@@ -349,6 +350,7 @@ struct TitleDetailView: View {
         .fullScreenCover(isPresented: $playing) {
             PlayerView(title: title.name, url: plexMatch?.playURL)
         }
+        .onExitCommand { dismiss() }
     }
 
     private var backdrop: some View {
@@ -449,13 +451,8 @@ struct TitleDetailView: View {
     @ViewBuilder
     private var whereToWatch: some View {
         VStack(alignment: .leading, spacing: 22) {
-            HStack(alignment: .firstTextBaseline, spacing: 18) {
-                Text("Where to watch")
-                    .font(.system(size: 28, weight: .semibold))
-                Text("Apple TV app status shown on every card.")
-                    .font(.system(size: 19))
-                    .foregroundStyle(Theme.secondaryText)
-            }
+            Text("Where to watch")
+                .font(.system(size: 28, weight: .semibold))
             if plexMatch == nil && options.isEmpty {
                 Text("No streaming options found in \(tmdb.region).")
                     .font(.system(size: 22))

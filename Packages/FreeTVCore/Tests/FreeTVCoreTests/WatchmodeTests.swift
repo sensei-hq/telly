@@ -30,15 +30,15 @@ struct WatchmodeTests {
         WatchmodeProvider(apiKey: "k", session: mockSession())
     }
 
-    @Test("search reuses TMDB ids when known")
-    func searchUsesTMDBIDs() async throws {
+    @Test("search keeps Watchmode ids (their TMDB ids err)")
+    func searchKeepsWatchmodeIDs() async throws {
         MockURLProtocol.route("api.watchmode.com/v1/search",
                               body: watchmodeSearchFixture)
         let titles = try await provider().searchTitles(
             query: "inception", media: .movie, region: "US")
         #expect(titles.count == 2)
-        #expect(titles[0].id == 27205)
-        #expect(titles[0].source == .tmdb)
+        #expect(titles[0].id == 12345)
+        #expect(titles[0].source == .watchmode)
         #expect(titles[1].id == 999)
         #expect(titles[1].source == .watchmode)
         let seen = MockURLProtocol.requests(

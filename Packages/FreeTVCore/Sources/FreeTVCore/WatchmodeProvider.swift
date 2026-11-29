@@ -121,16 +121,8 @@ public final class WatchmodeProvider: MetadataProvider, Sendable {
                               media: TMDBMedia) -> TMDBTitle? {
         let isShow = hit.type.hasPrefix("tv")
         guard isShow == (media == .show) else { return nil }
-        // Reuse TMDB's id when Watchmode knows it: detail and
-        // offers then resolve through the TMDB adapter.
-        if let tmdbID = hit.tmdb_id {
-            return TMDBTitle(
-                id: tmdbID, mediaType: media, name: hit.name,
-                year: hit.year.map(String.init) ?? "",
-                posterPath: nil, backdropPath: nil, overview: "",
-                genreIDs: [], rating: 0, source: .tmdb,
-                posterFullURL: hit.image_url)
-        }
+        // Watchmode's tmdb_id errs (wrong titles observed live),
+        // so titles keep Watchmode identity and resolve by name.
         return TMDBTitle(
             id: hit.id, mediaType: media, name: hit.name,
             year: hit.year.map(String.init) ?? "",

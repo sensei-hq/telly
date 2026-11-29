@@ -119,6 +119,56 @@ final class SearchUITests: XCTestCase {
             timeout: 15))
     }
 
+    /// Shows search opens the tapped result (not a stale focused
+    /// card), and Menu returns from detail to the results.
+    func testShowsSearchOpensCorrectDetail() throws {
+        let keyFile = "/tmp/freetv-tmdb-test-key"
+        guard let key = try? String(contentsOfFile: keyFile,
+                                     encoding: .utf8)
+            .trimmingCharacters(in: .whitespacesAndNewlines),
+              !key.isEmpty else {
+            throw XCTSkip("TMDB test key file missing")
+        }
+        let app = XCUIApplication()
+        app.launchArguments += ["-resetData", "-tab", "shows",
+                                "-tmdbKey", key]
+        app.launch()
+        XCTAssertTrue(app.staticTexts["Trending shows"].waitForExistence(
+            timeout: 30))
+        let field = app.textFields["TitleSearchField"]
+        XCTAssertTrue(field.waitForExistence(timeout: 10))
+        sleep(1)
+        press(.select)
+        field.typeText("manimal")
+        XCTAssertTrue(app.staticTexts["Manimal"].waitForExistence(
+            timeout: 15),
+            "search did not find Manimal")
+        XCTAssertTrue(app.staticTexts["Results"].waitForExistence(
+            timeout: 15),
+            "grid never switched to results")
+        press(.menu)
+        let all = app.buttons["All"]
+        XCTAssertTrue(all.waitForExistence(timeout: 10))
+        for _ in 0..<12 {
+            if all.hasFocus { break }
+            press(.left)
+        }
+        press(.down)
+        press(.select)
+        XCTAssertTrue(
+            app.staticTexts["Where to watch"].waitForExistence(timeout: 20),
+            "detail never opened for the first result")
+        XCTAssertTrue(app.staticTexts["Manimal"].waitForExistence(
+            timeout: 5),
+            "detail opened a stale card instead of Manimal")
+        press(.menu)
+        XCTAssertTrue(app.staticTexts["Results"].waitForExistence(
+            timeout: 10),
+            "Menu did not return from detail to results")
+        XCTAssertEqual(field.value as? String, "manimal",
+            "search text lost across detail navigation")
+    }
+
     func testSettingsShowsYouTube() {
         let app = launch(tab: "settings")
         XCTAssertTrue(app.staticTexts["YouTube"].waitForExistence(

@@ -22,10 +22,20 @@ struct HomeView: View {
     @EnvironmentObject private var store: CatalogStore
     @State private var tab = LaunchTestHooks.initialTab
     @State private var visited: Set<Int> = []
+    @State private var paths: [Int: NavigationPath] = [:]
+
+    /// Standard tvOS behavior: the tab bar hides on pushed detail so
+    /// content gets the full screen and focus stays in context (a
+    /// visible bar steals Menu presses to the home screen).
+    private var barHidden: Bool {
+        !(paths[tab]?.isEmpty ?? true)
+    }
 
     var body: some View {
         VStack(spacing: 0) {
-            PillBar(selection: $tab)
+            if !barHidden {
+                PillBar(selection: $tab)
+            }
             ZStack {
                 if visited.contains(0) { tabPage(0) { HomeContentView() } }
                 if visited.contains(1) {
@@ -60,11 +70,15 @@ struct HomeView: View {
     }
 
     /// All tabs stay mounted (state preserved); only the selected one
-    /// is visible and focusable.
+    /// is visible and focusable. Each tab owns its navigation path so
+    /// the bar can hide on pushed detail.
     private func tabPage<Content: View>(_ tag: Int,
                                        @ViewBuilder content: () -> Content)
         -> some View {
-        NavigationStack {
+        NavigationStack(path: Binding(
+            get: { paths[tag] ?? NavigationPath() },
+            set: { paths[tag] = $0 }
+        )) {
             content()
         }
         .opacity(tab == tag ? 1 : 0)
@@ -487,6 +501,7 @@ struct YouTubeCard: View {
 /// Video details: thumbnail, meta, then handoff to the YouTube app.
 struct VideoDetailView: View {
     let video: YouTubeVideo
+    @Environment(\.dismiss) private var dismiss
     @State private var canPlay = false
 
     var body: some View {
@@ -531,6 +546,7 @@ struct VideoDetailView: View {
                 AppLauncher.canOpen($0)
             }
         }
+        .onExitCommand { dismiss() }
     }
 
     private var metaLine: String {
