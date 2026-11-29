@@ -181,13 +181,19 @@ private struct DataPane: View {
             }
         }
         SettingsGroup("Movies and shows (TMDB)") {
-            if tmdb.hasKey {
+            if tmdb.hasUserKey {
                 SettingsInfoRow(symbol: "DB", title: "TMDB API key",
                                 detail: "Region \(tmdb.region)",
                                 status: "Saved", good: true)
                 SettingsButton("Remove key") { tmdb.clearKey() }
             } else {
-                SecureField("TMDB API key", text: $keyText)
+                if tmdb.hasBundledKey {
+                    SettingsInfoRow(symbol: "DB", title: "Built-in key",
+                                    detail: "Region \(tmdb.region)",
+                                    status: "Active", good: true)
+                }
+                SecureField("Your own TMDB key (optional)",
+                            text: $keyText)
                     .padding(.horizontal, 24).padding(.top, 16)
                 SettingsButton("Save key") {
                     tmdb.saveKey(keyText)
@@ -219,6 +225,10 @@ private struct AboutPane: View {
             }
             SettingsRowLabel(title: "Playback",
                              value: "Direct play")
+            SettingsRowLabel(
+                title: "Movie data",
+                value: "TMDB: this product uses the TMDB API but is " +
+                    "not endorsed or certified by TMDB")
         }
     }
 }

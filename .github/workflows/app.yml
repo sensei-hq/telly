@@ -24,6 +24,10 @@ jobs:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
+      - name: Inject bundled TMDB key
+        run: >
+          printf 'TMDB_API_KEY = %s\n' "${{ secrets.TMDB_API_KEY }}"
+          > FreeTV/Config/Local.xcconfig
       - name: Build and UI-test tvOS app
         run: >
           xcodebuild

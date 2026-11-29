@@ -1,10 +1,11 @@
-# Checkpoint: Telly rebrand shipped
+# Checkpoint: bundled TMDB key shipped
 
-Slice: free-tv rebrand. Repo: sensei-hq/free-tv.
-Done: app renamed to Telly (display name, strings, default source),
-parallax icon + top shelf + in-app logo from telly-logo.svg, README
-badge. 45 core, 50 curator, 9 UI tests green.
-Remains: user preview on Apple TV home screen.
-Next: mock slices (YouTube shelves, IA vintage); Tubi/YuppTV schemes.
-Open questions: App Store submission (needs paid account + review).
+Slice: free-tv TMDB build key + metadata adapters. Repo: sensei-hq/free-tv.
+Done: TMDB key injected at build time (xcconfig + CI secret), BYOK
+override in Settings, TMDB attribution in About, README. 50 core, 9 UI
+green; live trending verified from bundled key on simulator.
+Remains: adapter layer (protocol + router), iTunes first, then TVMaze,
+AniList, keyed sources (KMDB/OMDb/Watchmode/Fanart), curator notes.
+Next: MetadataProvider protocol + router + iTunes adapter with tests.
+Open questions: KMDB/OMDb/Watchmode/Fanart keys need user signup.
 Known-broken: none. (/sensei:checkpoint unavailable in this runtime.)

@@ -1,10 +1,13 @@
 import Foundation
 import FreeTVCore
 
-/// TMDB state: API key in keychain, region in prefs, search/browse.
+/// TMDB state: API key (launch arg, keychain BYOK, or bundled build
+/// key), region in prefs, search/browse.
 @MainActor
 final class TMDBStore: ObservableObject {
     @Published private(set) var hasKey = false
+    @Published private(set) var hasUserKey = false
+    @Published private(set) var hasBundledKey = false
     @Published var region = "US"
     @Published private(set) var results: [TMDBMedia: [TMDBTitle]] = [:]
     @Published private(set) var trendingMovies: [TMDBTitle] = []
@@ -17,13 +20,17 @@ final class TMDBStore: ObservableObject {
     private let keychain = KeychainStore()
     private let defaults = UserDefaults.standard
     private var overrideKey: String?
+    private var bundledKey: String?
+
+    private var resolved: (key: String, source: TMDBKeySource)? {
+        TMDBKeyResolver.resolve(
+            launchOverride: overrideKey,
+            userKey: keychain.load(account: "tmdb-api-key"),
+            bundledKey: bundledKey)
+    }
 
     var client: TMDBClient? {
-        if let overrideKey {
-            return TMDBClient(apiKey: overrideKey)
-        }
-        return keychain.load(account: "tmdb-api-key")
-            .map { TMDBClient(apiKey: $0) }
+        resolved.map { TMDBClient(apiKey: $0.key) }
     }
 
     init() {
@@ -36,24 +43,35 @@ final class TMDBStore: ObservableObject {
            args.indices.contains(flag + 1) {
             overrideKey = args[flag + 1]
         }
-        hasKey = overrideKey != nil
-            || keychain.load(account: "tmdb-api-key") != nil
+        // UI tests reset to a deterministic keyless slate, so the
+        // bundled key stays masked under -resetData.
+        bundledKey = LaunchTestHooks.resetData
+            ? nil : BundledKeys.tmdbAPIKey
+        refreshKeyState()
         region = defaults.string(forKey: "free-tv-region") ?? "US"
+    }
+
+    private func refreshKeyState() {
+        hasUserKey = keychain.load(account: "tmdb-api-key") != nil
+        hasBundledKey = !(bundledKey ?? "").isEmpty
+        hasKey = resolved != nil
     }
 
     func saveKey(_ key: String) {
         let trimmed = key.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
         try? keychain.save(trimmed, account: "tmdb-api-key")
-        hasKey = true
+        refreshKeyState()
     }
 
     func clearKey() {
         try? keychain.delete(account: "tmdb-api-key")
-        hasKey = false
-        results = [:]
-        trendingMovies = []
-        trendingShows = []
+        refreshKeyState()
+        if !hasKey {
+            results = [:]
+            trendingMovies = []
+            trendingShows = []
+        }
     }
 
     func saveRegion(_ code: String) {

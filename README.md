@@ -67,7 +67,10 @@ discovery, with tokens in the keychain. The Movies tab adds TMDB search,
 year/genre browse, trending rows, and per-region where-to-watch cards
 ordered owned → free → subscription → rent → buy, with app launch
 where installed (verified schemes only) and Plex ownership matching
-(key + region in Settings, key in keychain). Plex lives under Settings
+(a key is bundled at build time from `TMDB_API_KEY` — run
+`scripts/setup-keys.sh` once after adding it to `.env`; technical users can
+still BYOK in Settings, which wins. Region in Settings, keys in keychain).
+Plex lives under Settings
 as a source, not a tab. Home opens with a hero plus continue-watching
 shelf (progress tracked in-player, resume seek for VOD, recency for
 live). Search is unified across live channels, TMDB, and Plex. The

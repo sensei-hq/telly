@@ -1,0 +1,5 @@
+// Shared build settings. Machine-local overrides (API keys) live in
+// Local.xcconfig, which is gitignored: scripts/setup-keys.sh writes it
+// from the repo-root .env, CI writes it from a secret. Never commit it.
+TMDB_API_KEY =
+#include? "Local.xcconfig"

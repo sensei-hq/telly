@@ -9,3 +9,4 @@ xcuserdata/
 .build/
 .env*
 mockups/
+FreeTV/Config/Local.xcconfig

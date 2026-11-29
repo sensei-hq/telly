@@ -36,6 +36,7 @@
 				ACBDEF1234567890ABCDEF01,
 				FFFFFFFF0000000000000012,
 				DDDDDDDD0000000000000017,
+				DDDDDDDD0000000000000028,
 				AAAAAAAA0000000000000005,
 			);
 			sourceTree = "<group>";
@@ -58,6 +59,7 @@
 				DDDDDDDD0000000000000024,
 				DDDDDDDD0000000000000025,
 				DDDDDDDD0000000000000026,
+				DDDDDDDD0000000000000027,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -111,6 +113,7 @@
 				EEEEEEEE0000000000000024,
 				EEEEEEEE0000000000000025,
 				EEEEEEEE0000000000000026,
+				EEEEEEEE0000000000000027,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -200,6 +203,7 @@
 		};
 		CCCCCCCC0000000000000005 = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = DDDDDDDD0000000000000028;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -230,6 +234,7 @@
 		};
 		CCCCCCCC0000000000000006 = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = DDDDDDDD0000000000000028;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -417,6 +422,22 @@
 		EEEEEEEE0000000000000026 = {
 			isa = PBXBuildFile;
 			fileRef = DDDDDDDD0000000000000026;
+		};
+		DDDDDDDD0000000000000027 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = BundledKeys.swift;
+			sourceTree = "<group>";
+		};
+		EEEEEEEE0000000000000027 = {
+			isa = PBXBuildFile;
+			fileRef = DDDDDDDD0000000000000027;
+		};
+		DDDDDDDD0000000000000028 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.xcconfig;
+			path = "Config/Shared.xcconfig";
+			sourceTree = "<group>";
 		};
 		FFFFFFFF0000000000000001 = {
 			isa = PBXNativeTarget;
