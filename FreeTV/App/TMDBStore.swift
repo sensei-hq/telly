@@ -45,6 +45,9 @@ final class TMDBStore: ObservableObject {
         if let key = BundledKeys.watchmodeAPIKey {
             providers.append(WatchmodeProvider(apiKey: key))
         }
+        if let key = BundledKeys.kmdbAPIKey {
+            providers.append(KMDBProvider(apiKey: key))
+        }
         return MetadataRouter(providers: providers)
     }
 

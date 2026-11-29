@@ -20,6 +20,10 @@ enum BundledKeys {
         key("YouTubeAPIKey")
     }
 
+    static var kmdbAPIKey: String? {
+        key("KMDBAPIKey")
+    }
+
     private static func key(_ name: String) -> String? {
         guard let raw = Bundle.main.object(
             forInfoDictionaryKey: name) as? String else {
