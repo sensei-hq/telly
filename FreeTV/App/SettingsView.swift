@@ -208,9 +208,15 @@ private struct AboutPane: View {
     @EnvironmentObject private var catalog: CatalogStore
 
     var body: some View {
-        SettingsGroup("Free TV") {
-            SettingsRowLabel(title: "Channels in catalog",
-                             value: "\(catalog.channels.count)")
+        SettingsGroup("Telly") {
+            HStack(spacing: 16) {
+                Image("TellyLogo")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 72, height: 72)
+                SettingsRowLabel(title: "Channels in catalog",
+                                 value: "\(catalog.channels.count)")
+            }
             SettingsRowLabel(title: "Playback",
                              value: "Direct play")
         }

@@ -1,10 +1,10 @@
-# Checkpoint: guide translation in flight
+# Checkpoint: Telly rebrand shipped
 
-Slice: free-tv EPG i18n. Repo: sensei-hq/free-tv.
-Done: offline Argos translation + memory, lang variants in guide.xml,
-locale-aware display titles. 45 core, 50 curator tests green; 17k
-variants verified on real data.
-Remains: CI publish run, Hebrew grid screenshot, commit docs.
-Next: YouTube shelves; IA vintage; provider deep-link verification.
-Open questions: Latin-script foreign titles need language ID.
+Slice: free-tv rebrand. Repo: sensei-hq/free-tv.
+Done: app renamed to Telly (display name, strings, default source),
+parallax icon + top shelf + in-app logo from telly-logo.svg, README
+badge. 45 core, 50 curator, 9 UI tests green.
+Remains: user preview on Apple TV home screen.
+Next: mock slices (YouTube shelves, IA vintage); Tubi/YuppTV schemes.
+Open questions: App Store submission (needs paid account + review).
 Known-broken: none. (/sensei:checkpoint unavailable in this runtime.)

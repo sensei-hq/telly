@@ -1,9 +1,12 @@
-# Free TV curator
+# Telly
 
-Merges free, legal IPTV playlists, probes every stream, quarantines the dead
-ones, and publishes one clean playlist plus a machine-readable catalog. Runs
-on a schedule with zero hosting cost (GitHub Actions + Pages). This is Layer 1
-of the Apple TV project; the Swift tvOS app is Layer 2.
+<img src="telly-logo.svg" width="120" alt="Telly logo">
+
+Telly is a free, legal TV app for Apple TV with a zero-cost curator behind
+it. The curator merges public IPTV playlists, probes every stream,
+quarantines the dead ones, and publishes one clean playlist plus a
+machine-readable catalog. It runs on a schedule with zero hosting cost
+(GitHub Actions + Pages).
 
 Sources today: Free-TV curated list plus iptv-org slices for Sports, News,
 Documentaries, Kids, Movies, and Music. See [research notes](RESEARCH.md).

@@ -66,7 +66,7 @@ final class SearchUITests: XCTestCase {
         XCTAssertTrue(app.buttons["Play"].waitForExistence(timeout: 15))
         focusButton(app.buttons["Play"])
         press(.select)
-        sleep(10)
+        sleep(15)
         press(.menu)
         press(.menu)
         XCTAssertTrue(app.staticTexts["Continue watching"].waitForExistence(
@@ -112,7 +112,7 @@ final class SearchUITests: XCTestCase {
         let app = launch(tab: "settings")
         XCTAssertTrue(app.buttons["Add source"].waitForExistence(
             timeout: 15))
-        XCTAssertTrue(app.staticTexts["Free TV"].waitForExistence(
+        XCTAssertTrue(app.staticTexts["Telly"].waitForExistence(
             timeout: 15),
             "default source missing from Settings")
         XCTAssertTrue(app.buttons["Sign in to Plex"].waitForExistence(

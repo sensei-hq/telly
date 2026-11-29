@@ -35,7 +35,7 @@ public struct Source: Codable, Identifiable, Equatable, Sendable {
     }
 
     public static var `default`: Source {
-        Source(name: "Free TV", kind: .catalog,
+        Source(name: "Telly", kind: .catalog,
                url: CatalogStore.defaultSource)
     }
 }
