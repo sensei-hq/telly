@@ -24,6 +24,8 @@ public struct TMDBTitle: Hashable, Sendable {
     public var source: MetadataSource = .tmdb
     /// Full artwork URL for adapters outside TMDB's image CDN.
     public var posterFullURL: String? = nil
+    /// IMDb id when a source reports one (bridging key).
+    public var imdbID: String? = nil
 
     public var posterURL: URL? {
         if let full = posterFullURL { return URL(string: full) }

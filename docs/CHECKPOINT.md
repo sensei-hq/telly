@@ -1,10 +1,11 @@
-# Checkpoint: Trakt device flow verified live
+# Checkpoint: all free adapters shipped
 
-Slice: telly trakt-auth. Repo: sensei-hq/telly.
-Done: secret-less device flow proven end to end (code, approval,
-tokens, authed history 200); CI secret set; staged creds wiped.
-81 core, 50 curator, 10 UI green.
-Remains: history/ratings surfaces in app, player scrobble wiring.
-Next: Trakt history shelf or scrobble slice (user picks).
+Slice: telly adapters. Repo: sensei-hq/telly.
+Done: Trakt watched/rating badges, YouTube shelves + channels,
+KMDB, OMDb (imdb ids), Fanart (detail logos). 103 core, 50 curator,
+11 UI green. Repo renamed free-tv -> telly; icon backs full-bleed.
+Remains: user keys (YouTube, KMDB, OMDb, Fanart) to light up;
+parked UX bugs (posters, detail cutoff, menu-back, stale focus).
+Next: user adds keys, or parked bug pass.
 Open questions: Tubi/YuppTV schemes still unverified.
-Known-broken: none.
+Known-broken: none new.

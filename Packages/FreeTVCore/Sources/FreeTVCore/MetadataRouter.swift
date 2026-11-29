@@ -29,6 +29,7 @@ public enum MetadataSource: String, Sendable, CaseIterable {
 /// Shared adapter failure (per-source errors stay in their client).
 public enum MetadataError: Error {
     case badResponse
+    case invalidKey
 }
 
 /// Guide and catalog summaries arrive as HTML fragments.
@@ -59,12 +60,31 @@ public protocol MetadataProvider: Sendable {
                       region: String) async throws -> [TMDBTitle]
     func availability(for title: TMDBTitle,
                       region: String) async -> TMDBProviderGroups?
+    func artwork(tmdbID: Int, media: TMDBMedia) async
+        -> FanartArtwork?
+}
+
+/// Extra artwork (logos, backdrops) keyed by TMDB id.
+public struct FanartArtwork: Sendable, Equatable {
+    public let logoURL: URL?
+    public let backdropURL: URL?
+
+    public init(logoURL: URL?, backdropURL: URL?) {
+        self.logoURL = logoURL
+        self.backdropURL = backdropURL
+    }
 }
 
 public extension MetadataProvider {
     /// Sources without offers (artwork-only) skip this.
     func availability(for title: TMDBTitle,
                       region: String) async -> TMDBProviderGroups? {
+        nil
+    }
+
+    /// Sources without extra artwork skip this.
+    func artwork(tmdbID: Int, media: TMDBMedia) async
+        -> FanartArtwork? {
         nil
     }
 }
@@ -139,6 +159,19 @@ public struct MetadataRouter: Sendable {
         }
         guard !found.isEmpty else { return nil }
         return Self.merge(found)
+    }
+
+    /// Extra artwork for TMDB-native titles (foreign ids would
+    /// resolve to the wrong artwork).
+    public func artwork(for title: TMDBTitle) async -> FanartArtwork? {
+        guard title.source == .tmdb else { return nil }
+        for provider in providers {
+            if let art = await provider.artwork(
+                tmdbID: title.id, media: title.mediaType) {
+                return art
+            }
+        }
+        return nil
     }
 
     private static func merge(

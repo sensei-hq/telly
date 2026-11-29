@@ -71,8 +71,14 @@ where installed (verified schemes only) and Plex ownership matching
 `scripts/setup-keys.sh` once after adding it to `.env`; technical users can
 still BYOK in Settings, which wins. Region in Settings, keys in keychain).
 Catalog search fans out through one adapter router: TMDB first, TVMaze
-and AniList behind it at no extra setup, Watchmode prices when its free
-key is added to `.env` (`WATCHMODE_API_KEY`). Plex lives under Settings
+and AniList behind it at no extra setup, plus Watchmode (prices),
+KMDB (Korean films), OMDb (IMDb ids), and Fanart (clear logos) when
+their free keys are added to `.env` (`WATCHMODE_API_KEY`,
+`KMDB_API_KEY`, `OMDB_API_KEY`, `FANART_API_KEY`). YouTube shelves
+(FitnessBlender by default, more handles in Settings) need
+`YOUTUBE_API_KEY` and hand playback to the YouTube app. Trakt sign-in
+(`TRAKT_CLIENT_ID`) syncs watched and ratings shown as badges.
+Plex lives under Settings
 as a source, not a tab. Home opens with a hero plus continue-watching
 shelf (progress tracked in-player, resume seek for VOD, recency for
 live). Search is unified across live channels, TMDB, and Plex. The

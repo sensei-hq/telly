@@ -48,6 +48,12 @@ final class TMDBStore: ObservableObject {
         if let key = BundledKeys.kmdbAPIKey {
             providers.append(KMDBProvider(apiKey: key))
         }
+        if let key = BundledKeys.omdbAPIKey {
+            providers.append(OMDbProvider(apiKey: key))
+        }
+        if let key = BundledKeys.fanartAPIKey {
+            providers.append(FanartProvider(apiKey: key))
+        }
         return MetadataRouter(providers: providers)
     }
 
@@ -165,5 +171,10 @@ final class TMDBStore: ObservableObject {
     func providers(for title: TMDBTitle) async -> TMDBProviderGroups? {
         guard let router else { return nil }
         return await router.availability(for: title, region: region)
+    }
+
+    func artwork(for title: TMDBTitle) async -> FanartArtwork? {
+        guard let router else { return nil }
+        return await router.artwork(for: title)
     }
 }

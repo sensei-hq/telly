@@ -317,6 +317,7 @@ struct TitleDetailView: View {
     @State private var plexMatch: PlexItem?
     @State private var plexLocal = true
     @State private var playing = false
+    @State private var artwork: FanartArtwork?
 
     private var genreNames: [String] {
         let names = tmdb.genres(for: title.mediaType)
@@ -339,8 +340,10 @@ struct TitleDetailView: View {
             }
         }
         .task {
-            options = WatchOption.build(
-                from: await tmdb.providers(for: title))
+            async let groups = tmdb.providers(for: title)
+            async let art = tmdb.artwork(for: title)
+            options = WatchOption.build(from: await groups)
+            artwork = await art
             await matchPlex()
         }
         .fullScreenCover(isPresented: $playing) {
@@ -388,6 +391,14 @@ struct TitleDetailView: View {
 
     private var info: some View {
         VStack(alignment: .leading, spacing: 18) {
+            if let logo = artwork?.logoURL {
+                AsyncImage(url: logo) { phase in
+                    if case .success(let image) = phase {
+                        image.resizable().scaledToFit()
+                            .frame(height: 120)
+                    }
+                }
+            }
             HStack(spacing: 10) {
                 Badge(text: title.mediaType == .movie ? "Movie" : "Show")
                 Badge(text: TitleFormat.of(title).rawValue)

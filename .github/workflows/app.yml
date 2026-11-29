@@ -36,6 +36,10 @@ jobs:
               "${{ secrets.YOUTUBE_API_KEY }}"
             printf 'KMDB_API_KEY = %s\n' \
               "${{ secrets.KMDB_API_KEY }}"
+            printf 'OMDB_API_KEY = %s\n' \
+              "${{ secrets.OMDB_API_KEY }}"
+            printf 'FANART_API_KEY = %s\n' \
+              "${{ secrets.FANART_API_KEY }}"
           } > FreeTV/Config/Local.xcconfig
       - name: Build and UI-test tvOS app
         run: >

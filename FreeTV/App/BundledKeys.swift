@@ -24,6 +24,14 @@ enum BundledKeys {
         key("KMDBAPIKey")
     }
 
+    static var omdbAPIKey: String? {
+        key("OMDbAPIKey")
+    }
+
+    static var fanartAPIKey: String? {
+        key("FanartAPIKey")
+    }
+
     private static func key(_ name: String) -> String? {
         guard let raw = Bundle.main.object(
             forInfoDictionaryKey: name) as? String else {
