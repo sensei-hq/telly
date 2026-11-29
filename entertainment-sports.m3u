@@ -1,4 +1,4 @@
-#EXTM3U
+#EXTM3U url-tvg="https://broadcastatlas.com/guide.xml.gz" x-tvg-url="https://broadcastatlas.com/guide.xml.gz"
 #EXTINF:-1 tvg-id="DongNaiTV2.vn@SD" tvg-logo="https://i.imgur.com/tNKPSkO.png" group-title="Sports" tvg-country="VN",Dong Nai TV 2 (1080p)
 https://freem3u.xyz/api/live/play.m3u8?vid=255
 #EXTINF:-1 tvg-id="ITVDeportes.mx@SD" tvg-logo="https://iili.io/J1kV1Bn.png" group-title="Sports" tvg-country="MX",ITV Deportes (720p)

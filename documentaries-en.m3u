@@ -1,4 +1,4 @@
-#EXTM3U
+#EXTM3U url-tvg="https://broadcastatlas.com/guide.xml.gz" x-tvg-url="https://broadcastatlas.com/guide.xml.gz"
 #EXTINF:-1 tvg-id="CGTNDocumentary.cn" tvg-logo="https://i.imgur.com/JHv0WxM.png" group-title="Documentaries (EN)" tvg-country="CN",CGTN Documentary English Ⓢ
 https://news.cgtn.com/resource/live/document/cgtn-doc.m3u8
 #EXTINF:-1 tvg-id="RTDoc.ru" tvg-logo="https://i.imgur.com/ZEi1Wgn.png" group-title="Documentaries (EN)" tvg-country="RU",RT Documentary English Ⓖ

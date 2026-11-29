@@ -1,4 +1,4 @@
-#EXTM3U
+#EXTM3U url-tvg="https://broadcastatlas.com/guide.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_AU1.xml.gz" x-tvg-url="https://broadcastatlas.com/guide.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_AU1.xml.gz"
 #EXTINF:-1 tvg-id="10Sydney.au" tvg-logo="https://i.imgur.com/ZjKvXPn.png" group-title="Australia" tvg-country="AU",10 HD
 https://i.mjh.nz/.r/10-nsw.m3u8
 #EXTINF:-1 tvg-id="ABCTV.au" tvg-logo="https://i.imgur.com/5CVl5EF.png" group-title="Australia" tvg-country="AU",ABC

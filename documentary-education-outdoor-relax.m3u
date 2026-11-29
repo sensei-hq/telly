@@ -1,3 +1,3 @@
-#EXTM3U url-tvg="https://epg.kanya.io/us/guide.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_ZA1.xml.gz" x-tvg-url="https://epg.kanya.io/us/guide.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_ZA1.xml.gz"
+#EXTM3U url-tvg="https://broadcastatlas.com/guide.xml.gz,https://epg.kanya.io/us/guide.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_ZA1.xml.gz" x-tvg-url="https://broadcastatlas.com/guide.xml.gz,https://epg.kanya.io/us/guide.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_ZA1.xml.gz"
 #EXTINF:-1 tvg-id="WildEarth.za@SD" tvg-logo="https://i.imgur.com/Vhv5gjN.png" group-title="Documentaries" tvg-country="ZA",WildEarth (1080p)
 https://dqga3jatxofgx.cloudfront.net/WildEarth.m3u8

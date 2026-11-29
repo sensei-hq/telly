@@ -1,4 +1,4 @@
-#EXTM3U
+#EXTM3U url-tvg="https://broadcastatlas.com/guide.xml.gz" x-tvg-url="https://broadcastatlas.com/guide.xml.gz"
 #EXTINF:-1 tvg-id="PlutoTVNaturaleza.us@LatAm" tvg-logo="https://images.pluto.tv/channels/5dd85eac039bba0009e86d1d/colorLogoPNG.png" group-title="Documentaries" tvg-country="US",Pluto TV Naturaleza
 https://jmp2.uk/plu-5dd85eac039bba0009e86d1d.m3u8
 #EXTINF:-1 tvg-id="WaterBear.ch@SD" tvg-logo="https://framerusercontent.com/images/41VQQ7F0fYlp1MX1N4Ixog5QnPI.png" group-title="Documentaries" tvg-country="CH",WaterBear (1080p)

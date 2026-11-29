@@ -1,0 +1,3 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="AlternaTV.ar@SD" tvg-logo="https://tv.alterna.ar/alternatv.png" group-title="Documentaries" tvg-country="AR",AlternaTV (720p) [Not 24/7]
+https://tv.alterna.ar/web/live.m3u8

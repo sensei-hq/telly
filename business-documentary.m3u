@@ -1,4 +1,4 @@
-#EXTM3U url-tvg="https://epg.kanya.io/us/guide.xml.gz" x-tvg-url="https://epg.kanya.io/us/guide.xml.gz"
+#EXTM3U url-tvg="https://broadcastatlas.com/guide.xml.gz,https://epg.kanya.io/us/guide.xml.gz" x-tvg-url="https://broadcastatlas.com/guide.xml.gz,https://epg.kanya.io/us/guide.xml.gz"
 #EXTINF:-1 tvg-id="BloombergOriginals.us@US" tvg-logo="https://jiotvimages.cdn.jio.com/dare_images/images/Bloomberg_Originals.png" group-title="Documentaries" tvg-country="US",Bloomberg Originals (1080p)
 https://bloomberg.com/media-manifest/streams/qt.m3u8
 #EXTINF:-1 tvg-id="BloombergOriginals.us@SD" tvg-logo="https://jiotvimages.cdn.jio.com/dare_images/images/Bloomberg_Originals.png" group-title="Documentaries" tvg-country="US",Bloomberg Originals SD (1080p)
