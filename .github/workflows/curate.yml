@@ -37,8 +37,8 @@ jobs:
 
       - name: Persist curator state
         run: |
-          git config user.name "free-tv-bot"
-          git config user.email "free-tv-bot@users.noreply.github.com"
+          git config user.name "telly-bot"
+          git config user.email "telly-bot@users.noreply.github.com"
           git add state/
           git diff --cached --quiet || git commit -m "Update curator state"
           git pull --rebase origin main

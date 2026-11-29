@@ -5,7 +5,7 @@ import FreeTVCore
 @MainActor
 final class EPGStore: ObservableObject {
     nonisolated static let defaultGuide = URL(
-        string: "https://sensei-hq.github.io/free-tv/guide.xml")!
+        string: "https://sensei-hq.github.io/telly/guide.xml")!
 
     @Published private(set) var guide: EPGGuide?
     @Published private(set) var isLoading = false

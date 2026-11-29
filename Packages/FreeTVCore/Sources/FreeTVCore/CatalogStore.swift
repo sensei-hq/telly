@@ -5,7 +5,7 @@ import Foundation
 @MainActor
 public final class CatalogStore: ObservableObject {
     nonisolated public static let defaultSource = URL(
-        string: "https://sensei-hq.github.io/free-tv/catalog.json")!
+        string: "https://sensei-hq.github.io/telly/catalog.json")!
 
     @Published public private(set) var channels: [Channel] = []
     @Published public private(set) var shelves: [Shelf] = []

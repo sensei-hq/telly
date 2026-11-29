@@ -43,9 +43,9 @@ holds URL substrings to always skip. `epg_extra` adds guide URLs.
 The `curate` workflow rebuilds daily at 06:00 UTC and publishes to
 GitHub Pages. Test in UHF on Apple TV with these URLs:
 
-- All channels: `https://sensei-hq.github.io/free-tv/curated.m3u`
-- Sports only: `https://sensei-hq.github.io/free-tv/sports.m3u`
-- News only: `https://sensei-hq.github.io/free-tv/news.m3u`
+- All channels: `https://sensei-hq.github.io/telly/curated.m3u`
+- Sports only: `https://sensei-hq.github.io/telly/sports.m3u`
+- News only: `https://sensei-hq.github.io/telly/news.m3u`
 
 In UHF: add a playlist with the M3U8 option, paste the URL, wait for
 import, then open the Live section (channels do not appear under Home).

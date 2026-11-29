@@ -1,6 +1,6 @@
 # Checkpoint: Trakt device flow verified live
 
-Slice: free-tv trakt-auth. Repo: sensei-hq/free-tv.
+Slice: telly trakt-auth. Repo: sensei-hq/telly.
 Done: secret-less device flow proven end to end (code, approval,
 tokens, authed history 200); CI secret set; staged creds wiped.
 81 core, 50 curator, 10 UI green.
