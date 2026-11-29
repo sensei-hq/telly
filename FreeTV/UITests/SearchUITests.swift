@@ -173,5 +173,9 @@ final class SearchUITests: XCTestCase {
             NSPredicate(format: "label CONTAINS 'Rent'"))
         XCTAssertTrue(rentCards.firstMatch.waitForExistence(timeout: 10),
                       "provider cards never rendered")
+        let priced = app.buttons.matching(
+            NSPredicate(format: "label CONTAINS '$'"))
+        XCTAssertTrue(priced.firstMatch.waitForExistence(timeout: 20),
+                      "no provider card showed a Watchmode price")
     }
 }
