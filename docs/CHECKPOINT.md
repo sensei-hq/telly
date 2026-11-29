@@ -1,11 +1,12 @@
-# Checkpoint: metadata adapter layer shipped
+# Checkpoint: EPG lift, Watchmode prices, Trakt client
 
-Slice: free-tv adapters. Repo: sensei-hq/free-tv.
-Done: MetadataProvider protocol + router (fan-out, dedupe, offer
-merge), TMDB/TVMaze/AniList/Watchmode adapters, Watchmode key
-plumbing, price UI, Movies focus fix. 69 core, 9 UI green (live incl).
-Remains: Watchmode free key (user signup) to light up prices; KMDB,
-OMDb, Fanart adapters; IMDb datasets + iptv-org EPG via curator.
-Next: user adds WATCHMODE_API_KEY, or next slice (YouTube shelves).
+Slice: free-tv epg+prices+trakt. Repo: sensei-hq/free-tv.
+Done: broadcastatlas EPG (+97 ch verified), Watchmode key live
+(local + CI secret, priced cards in live UI test), TraktClient
+(device auth, history, ratings, scrobble, id bridge) with 10 tests.
+79 core, 50 curator, 9 UI green.
+Remains: Trakt app registration (client id/secret) + sign-in UI +
+player scrobble; KMDB/OMDb/Fanart; curator IMDb/EPG notes.
+Next: user registers Trakt app, then sign-in UI slice.
 Open questions: Tubi/YuppTV schemes still unverified.
-Known-broken: none. iTunes Search video is dead (0 results) — parked.
+Known-broken: none.
