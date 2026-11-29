@@ -119,6 +119,15 @@ final class SearchUITests: XCTestCase {
             timeout: 15))
     }
 
+    func testSettingsShowsYouTube() {
+        let app = launch(tab: "settings")
+        XCTAssertTrue(app.staticTexts["YouTube"].waitForExistence(
+            timeout: 15),
+            "YouTube group missing from Sources settings")
+        XCTAssertTrue(app.buttons["Add channel"].waitForExistence(
+            timeout: 15))
+    }
+
     func testSettingsShowsTraktSync() {
         let app = launch(tab: "settings")
         XCTAssertTrue(app.buttons["Guide and movie data"]

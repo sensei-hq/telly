@@ -62,6 +62,8 @@ private struct SourcesPane: View {
     var refresh: () -> Void
     @EnvironmentObject private var sources: SourceStore
     @EnvironmentObject private var plex: PlexStore
+    @EnvironmentObject private var youtube: YouTubeStore
+    @State private var handleText = ""
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -120,6 +122,34 @@ private struct SourcesPane: View {
             }
             SettingsButton("Add source", symbol: "plus") {
                 addingSource = true
+            }
+        }
+        SettingsGroup("YouTube") {
+            if !youtube.keyConfigured {
+                SettingsInfoRow(symbol: "YT", title: "YouTube shelves",
+                                detail: "Add YOUTUBE_API_KEY to .env "
+                                    + "and rebuild",
+                                status: "Missing", good: false)
+            }
+            ForEach(youtube.handles, id: \.self) { handle in
+                HStack(spacing: 16) {
+                    Text(handle)
+                        .font(.system(size: 22, weight: .semibold))
+                    Spacer()
+                    Button("Remove") {
+                        youtube.removeChannel(handle)
+                    }
+                    .buttonStyle(PillStyle(selected: false))
+                }
+                .padding(.horizontal, 24)
+                .padding(.vertical, 12)
+            }
+            TextField("Channel handle (e.g. @FitnessBlender)",
+                      text: $handleText)
+                .padding(.horizontal, 24).padding(.top, 16)
+            SettingsButton("Add channel") {
+                youtube.addChannel(handleText)
+                handleText = ""
             }
         }
     }

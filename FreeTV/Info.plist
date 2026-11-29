@@ -20,6 +20,8 @@
 	<string>$(WATCHMODE_API_KEY)</string>
 	<key>TraktClientID</key>
 	<string>$(TRAKT_CLIENT_ID)</string>
+	<key>YouTubeAPIKey</key>
+	<string>$(YOUTUBE_API_KEY)</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>

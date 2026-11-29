@@ -113,6 +113,7 @@ struct HomeContentView: View {
     @EnvironmentObject private var playback: PlaybackStore
     @EnvironmentObject private var tmdb: TMDBStore
     @EnvironmentObject private var favorites: FavoritesStore
+    @EnvironmentObject private var youtube: YouTubeStore
     @State private var playing: WatchProgress?
 
     private var favoriteChannels: [Channel] {
@@ -143,6 +144,9 @@ struct HomeContentView: View {
                     ForEach(store.shelves, id: \.title) { shelf in
                         ShelfRow(shelf: shelf)
                     }
+                    ForEach(youtube.shelves) { shelf in
+                        YouTubeShelfRow(shelf: shelf)
+                    }
                 }
                 .padding(.bottom, 60)
             }
@@ -155,6 +159,9 @@ struct HomeContentView: View {
         }
         .navigationDestination(for: PlexItem.self) { item in
             PlexDetailView(item: item)
+        }
+        .navigationDestination(for: YouTubeVideo.self) { video in
+            VideoDetailView(video: video)
         }
         .fullScreenCover(item: $playing) { item in
             PlayerView(title: item.title, url: item.url,
@@ -415,6 +422,127 @@ struct ChannelTileRow: View {
                 .padding(.vertical, 20)
             }
         }
+    }
+}
+
+/// One channel's latest videos: 16:9 thumbnail, title, duration.
+struct YouTubeShelfRow: View {
+    let shelf: YouTubeShelf
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 20) {
+            SectionTitle(shelf.channelTitle)
+            ScrollView(.horizontal, showsIndicators: false) {
+                LazyHStack(spacing: 40) {
+                    ForEach(shelf.videos) { video in
+                        NavigationLink(value: video) {
+                            YouTubeCard(video: video)
+                        }
+                        .buttonStyle(TileStyle())
+                    }
+                }
+                .padding(.horizontal, 60)
+                .padding(.vertical, 20)
+            }
+        }
+    }
+}
+
+struct YouTubeCard: View {
+    let video: YouTubeVideo
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            ZStack(alignment: .bottomTrailing) {
+                RoundedRectangle(cornerRadius: 12)
+                    .fill(Color.white.opacity(0.08))
+                if let thumb = video.thumbnailURL {
+                    AsyncImage(url: thumb) { phase in
+                        if case .success(let image) = phase {
+                            image.resizable().scaledToFill()
+                        }
+                    }
+                }
+                if let duration = video.duration {
+                    Text(duration)
+                        .font(.system(size: 16, weight: .semibold))
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 5)
+                        .background(Color.black.opacity(0.7))
+                        .clipShape(RoundedRectangle(cornerRadius: 6))
+                        .padding(12)
+                }
+            }
+            .frame(width: 320, height: 180)
+            .clipped()
+            .clipShape(RoundedRectangle(cornerRadius: 12))
+            Text(video.title)
+                .font(.system(size: 20, weight: .semibold))
+                .lineLimit(2)
+                .frame(width: 320, alignment: .leading)
+        }
+    }
+}
+
+/// Video details: thumbnail, meta, then handoff to the YouTube app.
+struct VideoDetailView: View {
+    let video: YouTubeVideo
+    @State private var canPlay = false
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 28) {
+                ZStack {
+                    RoundedRectangle(cornerRadius: 18)
+                        .fill(Color.white.opacity(0.08))
+                    if let thumb = video.thumbnailURL {
+                        AsyncImage(url: thumb) { phase in
+                            if case .success(let image) = phase {
+                                image.resizable().scaledToFill()
+                            }
+                        }
+                    }
+                }
+                .frame(width: 640, height: 360)
+                .clipped()
+                .clipShape(RoundedRectangle(cornerRadius: 18))
+                Text(video.title)
+                    .font(.system(size: 44, weight: .bold))
+                    .lineLimit(3)
+                Text(metaLine)
+                    .font(.system(size: 22))
+                    .foregroundStyle(Theme.secondaryText)
+                Button("Play in YouTube") {
+                    AppLauncher.openFirst(video.playCandidates)
+                }
+                .buttonStyle(ActionStyle())
+                .disabled(!canPlay)
+                if !canPlay {
+                    Text("Requires the YouTube app on this Apple TV.")
+                        .font(.system(size: 20))
+                        .foregroundStyle(Theme.secondaryText)
+                }
+            }
+            .padding(.horizontal, 60)
+            .padding(.vertical, 60)
+        }
+        .task {
+            canPlay = video.playCandidates.contains {
+                AppLauncher.canOpen($0)
+            }
+        }
+    }
+
+    private var metaLine: String {
+        var parts = [video.channelTitle]
+        if !video.publishedAt.isEmpty {
+            parts.append(String(video.publishedAt.prefix(10)))
+        }
+        if let duration = video.duration {
+            parts.append(duration)
+        }
+        return parts.filter { !$0.isEmpty }
+            .joined(separator: " · ")
     }
 }
 

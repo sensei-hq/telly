@@ -11,6 +11,7 @@ struct FreeTVApp: App {
     @StateObject private var playback = PlaybackStore()
     @StateObject private var epg = EPGStore()
     @StateObject private var trakt = TraktStore()
+    @StateObject private var youtube = YouTubeStore()
 
     var body: some Scene {
         WindowGroup {
@@ -23,11 +24,13 @@ struct FreeTVApp: App {
                 .environmentObject(playback)
                 .environmentObject(epg)
                 .environmentObject(trakt)
+                .environmentObject(youtube)
                 .task {
                     try? await store.refresh(sources: sources.sources)
                     if trakt.isSignedIn {
                         await trakt.loadLibrary()
                     }
+                    await youtube.refresh()
                 }
         }
     }

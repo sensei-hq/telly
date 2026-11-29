@@ -32,6 +32,8 @@ jobs:
               "${{ secrets.WATCHMODE_API_KEY }}"
             printf 'TRAKT_CLIENT_ID = %s\n' \
               "${{ secrets.TRAKT_CLIENT_ID }}"
+            printf 'YOUTUBE_API_KEY = %s\n' \
+              "${{ secrets.YOUTUBE_API_KEY }}"
           } > FreeTV/Config/Local.xcconfig
       - name: Build and UI-test tvOS app
         run: >
