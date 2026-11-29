@@ -48,6 +48,33 @@ public enum TraktScrobblePhase: String, Sendable {
     case stop
 }
 
+/// The signed-in user's library: watched ids plus their ratings,
+/// keyed by TMDB id so browse and detail views can badge titles.
+public struct TraktLibrary: Sendable {
+    public let watchedIDs: Set<Int>
+    public let ratings: [Int: Int]
+
+    public init(history: [TraktEntry] = [],
+                ratings: [TraktEntry] = []) {
+        watchedIDs = Set(history.compactMap(\.tmdbID))
+        var map: [Int: Int] = [:]
+        for entry in ratings {
+            if let id = entry.tmdbID, let rating = entry.rating {
+                map[id] = rating
+            }
+        }
+        self.ratings = map
+    }
+
+    public func isWatched(id: Int) -> Bool {
+        watchedIDs.contains(id)
+    }
+
+    public func rating(id: Int) -> Int? {
+        ratings[id]
+    }
+}
+
 public enum TraktError: Error {
     case badResponse
     case denied

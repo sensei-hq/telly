@@ -153,6 +153,7 @@ struct MoviesView: View {
 /// 2:3 poster with a format badge; title and meta below (mock: Browse).
 struct TitleCard: View {
     let title: TMDBTitle
+    @EnvironmentObject private var trakt: TraktStore
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -171,6 +172,11 @@ struct TitleCard: View {
                         placeholder
                     }
                     Badge(text: TitleFormat.of(title).rawValue)
+                        .padding(16)
+                    traktBadges
+                        .frame(maxWidth: .infinity,
+                               maxHeight: .infinity,
+                               alignment: .topTrailing)
                         .padding(16)
                 }
                 .frame(width: 220, height: 330)
@@ -205,6 +211,18 @@ struct TitleCard: View {
             parts.append(String(format: "★ %.1f", title.rating))
         }
         return parts.joined(separator: " · ")
+    }
+
+    /// Watched check and the user's own rating (empty when signed out).
+    private var traktBadges: some View {
+        VStack(alignment: .trailing, spacing: 6) {
+            if trakt.library.isWatched(id: title.id) {
+                Badge(text: "✓ Watched")
+            }
+            if let mine = trakt.library.rating(id: title.id) {
+                Badge(text: "★ \(mine)")
+            }
+        }
     }
 }
 
@@ -294,6 +312,7 @@ struct TitleDetailView: View {
     let title: TMDBTitle
     @EnvironmentObject private var tmdb: TMDBStore
     @EnvironmentObject private var plex: PlexStore
+    @EnvironmentObject private var trakt: TraktStore
     @State private var options: [WatchOption] = []
     @State private var plexMatch: PlexItem?
     @State private var plexLocal = true
@@ -374,6 +393,13 @@ struct TitleDetailView: View {
                 Badge(text: TitleFormat.of(title).rawValue)
                 if title.rating > 0 {
                     Badge(text: String(format: "★ %.1f", title.rating),
+                          outlined: true)
+                }
+                if trakt.library.isWatched(id: title.id) {
+                    Badge(text: "Watched", outlined: true)
+                }
+                if let mine = trakt.library.rating(id: title.id) {
+                    Badge(text: String(format: "You ★ %d", mine),
                           outlined: true)
                 }
             }

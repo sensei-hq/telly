@@ -249,6 +249,7 @@ struct SearchHitCard: View {
 /// Compact title tile for search rows.
 struct TitleCardSmall: View {
     let title: TMDBTitle
+    @EnvironmentObject private var trakt: TraktStore
 
     var body: some View {
         VStack(spacing: 8) {
@@ -262,6 +263,17 @@ struct TitleCardSmall: View {
                         }
                     }
                 }
+                VStack(alignment: .leading, spacing: 4) {
+                    if trakt.library.isWatched(id: title.id) {
+                        Badge(text: "✓")
+                    }
+                    if let mine = trakt.library.rating(id: title.id) {
+                        Badge(text: "★\(mine)")
+                    }
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity,
+                       alignment: .topLeading)
+                .padding(8)
             }
             .frame(width: 160, height: 240)
             Text(title.name).font(.caption).lineLimit(1).frame(width: 160)

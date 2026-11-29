@@ -25,6 +25,9 @@ struct FreeTVApp: App {
                 .environmentObject(trakt)
                 .task {
                     try? await store.refresh(sources: sources.sources)
+                    if trakt.isSignedIn {
+                        await trakt.loadLibrary()
+                    }
                 }
         }
     }

@@ -12,6 +12,7 @@ final class TraktStore: ObservableObject {
     @Published private(set) var linkCode: String?
     @Published private(set) var verificationURL = ""
     @Published private(set) var linkError: String?
+    @Published private(set) var library = TraktLibrary()
 
     private let keychain = KeychainStore()
     private var pollTask: Task<Void, Never>?
@@ -59,6 +60,7 @@ final class TraktStore: ObservableObject {
         isLinking = false
         linkCode = nil
         linkError = nil
+        library = TraktLibrary()
     }
 
     private func link(client: TraktClient) async {
@@ -105,5 +107,54 @@ final class TraktStore: ObservableObject {
         isLinking = false
         linkCode = nil
         linkError = nil
+        Task { await loadLibrary() }
+    }
+
+    /// Watched ids and ratings for badging. Retries once through a
+    /// token refresh (access tokens live 7 days).
+    func loadLibrary() async {
+        guard let client else { return }
+        if let library = await fetch(client: client) {
+            self.library = library
+            return
+        }
+        guard let refresh = keychain.load(
+            account: "trakt-refresh-token"),
+            let tokens = try? await client.refreshTokens(
+                refreshToken: refresh) else {
+            return
+        }
+        try? keychain.save(tokens.accessToken,
+                           account: "trakt-access-token")
+        try? keychain.save(tokens.refreshToken,
+                           account: "trakt-refresh-token")
+        if let library = await fetch(client: client) {
+            self.library = library
+        }
+    }
+
+    private func fetch(client: TraktClient) async -> TraktLibrary? {
+        guard let token = keychain.load(
+            account: "trakt-access-token") else {
+            return nil
+        }
+        async let movies = try? client.history(
+            media: .movie, token: token)
+        async let shows = try? client.history(
+            media: .show, token: token)
+        async let movieRatings = try? client.ratings(
+            media: .movie, token: token)
+        async let showRatings = try? client.ratings(
+            media: .show, token: token)
+        let (historyMovies, historyShows, ratingsMovies,
+             ratingsShows) = await (movies, shows, movieRatings,
+                                    showRatings)
+        guard historyMovies != nil || historyShows != nil
+            || ratingsMovies != nil || ratingsShows != nil else {
+            return nil
+        }
+        return TraktLibrary(
+            history: (historyMovies ?? []) + (historyShows ?? []),
+            ratings: (ratingsMovies ?? []) + (ratingsShows ?? []))
     }
 }
