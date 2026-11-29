@@ -9,4 +9,4 @@ xcuserdata/
 .build/
 .env*
 mockups/
-FreeTV/Config/Local.xcconfig
+Telly/Config/Local.xcconfig

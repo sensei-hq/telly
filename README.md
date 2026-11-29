@@ -57,9 +57,9 @@ fast. Full guide work (iptv-org EPG integration) is on the roadmap.
 
 ## tvOS app (Layer 2)
 
-Native SwiftUI app in `FreeTV/`, with shared logic in
-`Packages/FreeTVCore` (tested: `swift test --package-path Packages/FreeTVCore`).
-Open `FreeTV/FreeTV.xcodeproj` in Xcode 16+, select an Apple TV simulator or
+Native SwiftUI app in `Telly/`, with shared logic in
+`Packages/TellyCore` (tested: `swift test --package-path Packages/TellyCore`).
+Open `Telly/Telly.xcodeproj` in Xcode 16+, select an Apple TV simulator or
 your Apple TV as destination, and run. Nothing is hardcoded: Settings holds
 any number of catalog or M3U sources (the curated catalog is just the
 default), and the Plex tab signs in via plex.tv/link plus local GDM
@@ -87,5 +87,5 @@ Channels tab renders a 3-hour EPG grid from the published `guide.xml`
 titles translated offline into language variants the app picks by
 device locale). Direct-play only
 in v1; no prices exist in TMDB.
-CI builds the app and runs core + UI tests on every push touching `FreeTV/`
+CI builds the app and runs core + UI tests on every push touching `Telly/`
 or `Packages/`.

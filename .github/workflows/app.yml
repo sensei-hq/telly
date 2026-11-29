@@ -3,12 +3,12 @@ name: app
 on:
   push:
     paths:
-      - "FreeTV/**"
+      - "Telly/**"
       - "Packages/**"
       - ".github/workflows/app.yml"
   pull_request:
     paths:
-      - "FreeTV/**"
+      - "Telly/**"
       - "Packages/**"
   workflow_dispatch:
 
@@ -17,8 +17,8 @@ jobs:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
-      - name: Run FreeTVCore tests
-        run: swift test --package-path Packages/FreeTVCore
+      - name: Run TellyCore tests
+        run: swift test --package-path Packages/TellyCore
 
   tvos-build:
     runs-on: macos-15
@@ -40,11 +40,11 @@ jobs:
               "${{ secrets.OMDB_API_KEY }}"
             printf 'FANART_API_KEY = %s\n' \
               "${{ secrets.FANART_API_KEY }}"
-          } > FreeTV/Config/Local.xcconfig
+          } > Telly/Config/Local.xcconfig
       - name: Build and UI-test tvOS app
         run: >
           xcodebuild
-          -project FreeTV/FreeTV.xcodeproj
-          -scheme FreeTV
+          -project Telly/Telly.xcodeproj
+          -scheme Telly
           -destination 'platform=tvOS Simulator,name=Apple TV 4K (3rd generation)'
           test CODE_SIGNING_ALLOWED=NO

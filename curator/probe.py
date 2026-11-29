@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-USER_AGENT = "FreeTV-Curator/1.0 (+https://github.com/iptv-org/iptv)"
+USER_AGENT = "Telly-Curator/1.0 (+https://github.com/iptv-org/iptv)"
 SAMPLE_BYTES = 16384
 
 PLAYLIST_TYPES = {

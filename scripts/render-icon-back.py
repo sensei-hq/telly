@@ -13,7 +13,7 @@ from PIL import Image
 TOP = (0x20, 0x2F, 0x53)
 BOTTOM = (0x10, 0x18, 0x2D)
 
-ROOT = Path(__file__).resolve().parent.parent / "FreeTV/Assets.xcassets" \
+ROOT = Path(__file__).resolve().parent.parent / "Telly/Assets.xcassets" \
     / "App Icon & Top Shelf Image.brandassets"
 
 TARGETS = [

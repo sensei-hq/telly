@@ -1,6 +1,6 @@
 #!/bin/sh
 # One-time setup: copy API keys from the repo-root .env into the
-# gitignored FreeTV/Config/Local.xcconfig so local builds get bundled
+# gitignored Telly/Config/Local.xcconfig so local builds get bundled
 # keys. Only TMDB is required; the rest enable extra adapters.
 set -eu
 root="$(cd "$(dirname "$0")/.." && pwd)"
@@ -19,7 +19,7 @@ youtube="$(read_key YOUTUBE_API_KEY)"
 kmdb="$(read_key KMDB_API_KEY)"
 omdb="$(read_key OMDB_API_KEY)"
 fanart="$(read_key FANART_API_KEY)"
-mkdir -p "$root/FreeTV/Config"
+mkdir -p "$root/Telly/Config"
 {
     echo "// Local overrides. DO NOT COMMIT."
     printf 'TMDB_API_KEY = %s\n' "$tmdb"
@@ -29,5 +29,5 @@ mkdir -p "$root/FreeTV/Config"
     printf 'KMDB_API_KEY = %s\n' "$kmdb"
     printf 'OMDB_API_KEY = %s\n' "$omdb"
     printf 'FANART_API_KEY = %s\n' "$fanart"
-} > "$root/FreeTV/Config/Local.xcconfig"
-echo "Wrote FreeTV/Config/Local.xcconfig"
+} > "$root/Telly/Config/Local.xcconfig"
+echo "Wrote Telly/Config/Local.xcconfig"

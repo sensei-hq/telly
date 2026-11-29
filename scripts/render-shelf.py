@@ -14,7 +14,7 @@ WHITE = (0xF6, 0xF7, 0xFC)
 CORAL_TOP = (0xFF, 0x96, 0x73)
 CORAL_BOTTOM = (0xFF, 0x59, 0x69)
 
-ROOT = Path(__file__).resolve().parent.parent / "FreeTV/Assets.xcassets" \
+ROOT = Path(__file__).resolve().parent.parent / "Telly/Assets.xcassets" \
     / "App Icon & Top Shelf Image.brandassets"
 
 TARGETS = [
