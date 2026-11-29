@@ -1,6 +1,8 @@
 {
   "blocklist": [],
-  "epg_extra": [],
+  "epg_extra": [
+    "https://broadcastatlas.com/guide.xml.gz"
+  ],
   "group_strategy": "category",
   "probe": {
     "max_fails": 2,
