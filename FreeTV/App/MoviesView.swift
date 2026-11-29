@@ -1,19 +1,35 @@
 import SwiftUI
 import FreeTVCore
 
-/// Unified movies/shows: TMDB search, year/genre browse, trending,
-/// where-to-watch providers, and Plex ownership matching.
+/// Browse for movies or shows (mock: Browse). Format chips filter the
+/// grid; genre and search sit on the same row. TMDB-backed, with
+/// where-to-watch and Plex matching on the detail screen.
 struct MoviesView: View {
     let media: TMDBMedia
     @EnvironmentObject private var tmdb: TMDBStore
     @State private var query = ""
-    @State private var year = ""
     @State private var genreID: Int?
+    @State private var format: TitleFormat = .all
     @State private var searchTask: Task<Void, Never>?
-    @FocusState private var fieldFocused: Bool
 
     private var trending: [TMDBTitle] {
         media == .movie ? tmdb.trendingMovies : tmdb.trendingShows
+    }
+
+    private var noun: String { media == .movie ? "movies" : "shows" }
+
+    /// Search or genre results when present, otherwise trending.
+    private var baseTitles: [TMDBTitle] {
+        let results = tmdb.results[media] ?? []
+        return results.isEmpty ? trending : results
+    }
+
+    private var shown: [TMDBTitle] {
+        baseTitles.filter { format.matches($0) }
+    }
+
+    private var heading: String {
+        (tmdb.results[media] ?? []).isEmpty ? "Trending \(noun)" : "Results"
     }
 
     var body: some View {
@@ -22,204 +38,283 @@ struct MoviesView: View {
                 Text("TMDB key needed")
                     .font(.title2)
                 Text("Add your free TMDB API key in Settings")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.secondaryText)
             }
             .frame(maxWidth: .infinity, minHeight: 400)
         } else {
             ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
-                    filtersRow
-                    genreRow
-                    TextField("Search titles", text: $query)
-                        .focused($fieldFocused)
-                        .accessibilityIdentifier("TitleSearchField")
-                        .frame(maxWidth: 600)
-                        .padding(.horizontal, 60)
-                        .onSubmit { Task { await tmdb.search(media: media, query: query) } }
-                        .onChange(of: query) { _, new in
-                            searchTask?.cancel()
-                            let trimmed = new.trimmingCharacters(
-                                in: .whitespaces)
-                            guard !trimmed.isEmpty else { return }
-                            searchTask = Task {
-                                try? await Task.sleep(for: .seconds(0.6))
-                                guard !Task.isCancelled else { return }
-                                await tmdb.search(media: media, query: trimmed)
-                            }
-                        }
+                VStack(alignment: .leading, spacing: 32) {
+                    controlsRow
+                    HStack(alignment: .firstTextBaseline, spacing: 16) {
+                        Text(heading)
+                            .font(.system(size: 28, weight: .semibold))
+                        Text("\(shown.count) \(noun)")
+                            .font(.system(size: 22))
+                            .foregroundStyle(Theme.secondaryText)
+                    }
+                    .padding(.horizontal, 60)
                     if tmdb.isLoading {
                         ProgressView().padding(.horizontal, 60)
-                    } else if !(tmdb.results[media] ?? []).isEmpty {
-                        titleGrid(tmdb.results[media] ?? [])
-                    } else if !trending.isEmpty {
-                        titleShelf(title: "Trending this week",
-                                   titles: trending)
+                    } else if shown.isEmpty {
+                        Text("Nothing in this format yet. Try another chip.")
+                            .font(.system(size: 24))
+                            .foregroundStyle(Theme.secondaryText)
+                            .padding(.horizontal, 60)
+                    } else {
+                        titleGrid(shown)
                     }
                     if let message = tmdb.errorMessage {
-                        Text(message).foregroundStyle(.red)
+                        Text(message).foregroundStyle(Theme.caution)
                             .padding(.horizontal, 60)
                     }
                 }
-                .padding(.vertical, 32)
+                .padding(.vertical, 24)
             }
             .navigationDestination(for: TMDBTitle.self) { title in
                 TitleDetailView(title: title)
             }
             .task { await tmdb.loadTrending() }
-            .onAppear { fieldFocused = true }
         }
     }
 
-    private var filtersRow: some View {
-        HStack(spacing: 16) {
-            TextField("Year", text: $year)
-                .frame(maxWidth: 140)
-            Button("Browse") {
-                Task { await tmdb.browse(media: media, year: year, genreID: genreID) }
+    private var controlsRow: some View {
+        HStack(spacing: 14) {
+            ForEach(TitleFormat.allCases, id: \.self) { item in
+                Button(item.rawValue) { format = item }
+                    .buttonStyle(PillStyle(selected: format == item))
             }
-            if genreID != nil || !year.isEmpty {
-                Button("Clear") {
-                    genreID = nil
-                    year = ""
-                    Task { await tmdb.loadTrending() }
+            Spacer(minLength: 24)
+            genreMenu
+            TextField("Search \(noun)", text: $query)
+                .accessibilityIdentifier("TitleSearchField")
+                .frame(width: 380)
+                .onSubmit {
+                    Task { await tmdb.search(media: media, query: query) }
                 }
-            }
+                .onChange(of: query) { _, new in runSearch(new) }
         }
         .padding(.horizontal, 60)
     }
 
-    private var genreRow: some View {
-        Group {
-            if !tmdb.genres(for: media).isEmpty {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 12) {
-                        genreChip(id: nil, name: "All")
-                        ForEach(tmdb.genres(for: media).sorted(by: {
-                            $0.value < $1.value
-                        }), id: \.key) { id, name in
-                            genreChip(id: id, name: name)
-                        }
-                    }
-                    .padding(.horizontal, 60)
-                }
+    private var genreMenu: some View {
+        Menu {
+            Button("All genres") { pickGenre(nil) }
+            ForEach(tmdb.genres(for: media).sorted(by: {
+                $0.value < $1.value
+            }), id: \.key) { id, name in
+                Button(name) { pickGenre(id) }
+            }
+        } label: {
+            Text(genreID.flatMap { tmdb.genres(for: media)[$0] }
+                ?? "All genres")
+        }
+        .menuStyle(.button)
+        .buttonStyle(PillStyle(selected: genreID != nil))
+    }
+
+    private func pickGenre(_ id: Int?) {
+        genreID = id
+        Task {
+            if id == nil {
+                await tmdb.loadTrending()
+            } else {
+                await tmdb.browse(media: media, year: "", genreID: id)
             }
         }
     }
 
-    private func genreChip(id: Int?, name: String) -> some View {
-        Button(name) { genreID = id }
-            .buttonStyle(.card)
-            .opacity(genreID == id ? 1.0 : 0.6)
-    }
-
-    private func titleShelf(title: String, titles: [TMDBTitle]) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text(title).font(.title2).bold().padding(.horizontal, 60)
-            ScrollView(.horizontal, showsIndicators: false) {
-                LazyHStack(spacing: 32) {
-                    ForEach(titles, id: \.id) { title in
-                        NavigationLink(value: title) {
-                            TitleCard(title: title)
-                        }
-                        .buttonStyle(.card)
-                    }
-                }
-                .padding(.horizontal, 60)
-            }
+    private func runSearch(_ text: String) {
+        searchTask?.cancel()
+        let trimmed = text.trimmingCharacters(in: .whitespaces)
+        guard !trimmed.isEmpty else { return }
+        searchTask = Task {
+            try? await Task.sleep(for: .seconds(0.6))
+            guard !Task.isCancelled else { return }
+            await tmdb.search(media: media, query: trimmed)
         }
     }
 
     private func titleGrid(_ titles: [TMDBTitle]) -> some View {
-        LazyVGrid(columns: Array(repeating: GridItem(.fixed(300),
-                                                     spacing: 32),
-                                 count: 4),
-                  spacing: 40) {
+        LazyVGrid(columns: Array(repeating: GridItem(.fixed(220),
+                                                     spacing: 40),
+                                 count: 6),
+                  alignment: .leading, spacing: 56) {
             ForEach(titles, id: \.id) { title in
-                NavigationLink(value: title) {
-                    TitleCard(title: title)
-                }
-                .buttonStyle(.card)
+                TitleCard(title: title)
             }
         }
         .padding(.horizontal, 60)
     }
 }
 
+/// 2:3 poster with a format badge; title and meta below (mock: Browse).
 struct TitleCard: View {
     let title: TMDBTitle
 
     var body: some View {
-        VStack(spacing: 10) {
-            ZStack {
-                RoundedRectangle(cornerRadius: 16)
-                    .fill(Color.white.opacity(0.08))
-                if let poster = title.posterURL {
-                    AsyncImage(url: poster) { phase in
-                        if case .success(let image) = phase {
-                            image.resizable().scaledToFit()
-                        } else {
-                            Text(title.name.prefix(1))
-                                .font(.system(size: 72, weight: .bold))
-                                .foregroundStyle(.secondary)
+        VStack(alignment: .leading, spacing: 14) {
+            NavigationLink(value: title) {
+                ZStack(alignment: .topLeading) {
+                    Theme.surface
+                    if let poster = title.posterURL {
+                        AsyncImage(url: poster) { phase in
+                            if case .success(let image) = phase {
+                                image.resizable().scaledToFill()
+                            } else {
+                                placeholder
+                            }
                         }
+                    } else {
+                        placeholder
                     }
+                    Badge(text: TitleFormat.of(title).rawValue)
+                        .padding(16)
                 }
+                .frame(width: 220, height: 330)
+                .clipped()
             }
-            .frame(width: 300, height: 450)
-            Text(title.name).font(.headline).lineLimit(1).frame(width: 300)
-            Text(yearLine).font(.caption).foregroundStyle(.secondary)
+            .buttonStyle(.card)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(title.name)
+                    .font(.system(size: 22, weight: .semibold))
+                    .lineLimit(1)
+                Text(metaLine)
+                    .font(.system(size: 18))
+                    .foregroundStyle(Theme.secondaryText)
+                    .lineLimit(1)
+            }
+            .frame(width: 220, alignment: .leading)
         }
     }
 
-    private var yearLine: String {
-        var parts = [title.mediaType == .movie ? "Movie" : "TV"]
+    private var placeholder: some View {
+        Text(title.name)
+            .font(.system(size: 26, weight: .bold))
+            .padding(20)
+            .frame(maxWidth: .infinity, maxHeight: .infinity,
+                   alignment: .bottomLeading)
+    }
+
+    private var metaLine: String {
+        var parts = [title.mediaType == .movie ? "Movie" : "Show"]
         if !title.year.isEmpty { parts.append(title.year) }
         if title.rating > 0 {
             parts.append(String(format: "★ %.1f", title.rating))
         }
-        return parts.joined(separator: " • ")
+        return parts.joined(separator: " · ")
     }
 }
 
+/// Small dark label used on artwork.
+struct Badge: View {
+    let text: String
+    var outlined = false
+
+    var body: some View {
+        Text(text)
+            .font(.system(size: 16, weight: .semibold))
+            .foregroundStyle(Theme.primaryText)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 5)
+            .background(outlined ? Color.clear : Color.black.opacity(0.45))
+            .overlay(RoundedRectangle(cornerRadius: 6)
+                .stroke(Color.white.opacity(outlined ? 0.35 : 0),
+                        lineWidth: 1.5))
+            .clipShape(RoundedRectangle(cornerRadius: 6))
+    }
+}
+
+/// One place to watch: a provider with every way it offers the title.
+struct WatchOption: Identifiable {
+    let id: Int
+    let provider: TMDBProvider
+    let costs: [WatchCost]
+    let adSupported: Bool
+
+    var bestCost: WatchCost { costs.min { $0.rank < $1.rank } ?? .buy }
+
+    /// "Free", "Free with ads", "Subscription", "Rent · Buy" …
+    var offerText: String {
+        costs.sorted { $0.rank < $1.rank }.map { cost in
+            switch cost {
+            case .owned: return "Owned"
+            case .free: return adSupported ? "Free with ads" : "Free"
+            case .subscription: return "Subscription"
+            case .rent: return "Rent"
+            case .buy: return "Buy"
+            }
+        }.joined(separator: " · ")
+    }
+
+    /// Merge TMDB's per-cost lists into one card per provider,
+    /// ordered free → subscription → rent → buy.
+    static func build(from groups: TMDBProviderGroups?) -> [WatchOption] {
+        guard let groups else { return [] }
+        var order: [Int] = []
+        var costs: [Int: [WatchCost]] = [:]
+        var providers: [Int: TMDBProvider] = [:]
+        var ads: Set<Int> = []
+        let lists: [(WatchCost, [TMDBProvider], Bool)] = [
+            (.free, groups.free, false), (.free, groups.ads, true),
+            (.subscription, groups.flatrate, false),
+            (.rent, groups.rent, false), (.buy, groups.buy, false),
+        ]
+        for (cost, list, isAds) in lists {
+            for provider in list {
+                if providers[provider.id] == nil {
+                    providers[provider.id] = provider
+                    order.append(provider.id)
+                }
+                if isAds { ads.insert(provider.id) }
+                if !(costs[provider.id] ?? []).contains(cost) {
+                    costs[provider.id, default: []].append(cost)
+                }
+            }
+        }
+        return order.compactMap { id in
+            guard let provider = providers[id] else { return nil }
+            return WatchOption(id: id, provider: provider,
+                               costs: costs[id] ?? [],
+                               adSupported: ads.contains(id))
+        }
+        .sorted { $0.bestCost.rank < $1.bestCost.rank }
+    }
+}
+
+/// Title details (mock: Details): backdrop, poster, chips, title,
+/// summary, actions, then one "Where to watch" card per provider.
 struct TitleDetailView: View {
     let title: TMDBTitle
     @EnvironmentObject private var tmdb: TMDBStore
     @EnvironmentObject private var plex: PlexStore
-    @State private var providers: TMDBProviderGroups?
+    @State private var options: [WatchOption] = []
     @State private var plexMatch: PlexItem?
     @State private var plexLocal = true
     @State private var playing = false
 
+    private var genreNames: [String] {
+        let names = tmdb.genres(for: title.mediaType)
+        return title.genreIDs.compactMap { names[$0] }
+    }
+
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 0) {
-                backdrop
-                VStack(alignment: .leading, spacing: 20) {
-                    Text(title.name).font(.largeTitle).bold()
-                    Text(title.overview).font(.body)
-                        .foregroundStyle(.secondary)
-                    if let match = plexMatch, match.playURL != nil {
-                        Button("Play on your Plex" +
-                            (plexLocal ? " (local)" : " (remote)")) {
-                            playing = true
-                        }
+        ZStack(alignment: .topLeading) {
+            backdrop
+            ScrollView {
+                VStack(alignment: .leading, spacing: 56) {
+                    HStack(alignment: .top, spacing: 56) {
+                        poster
+                        info
                     }
-                    providerSection(cost: .free,
-                                    providers: (providers?.free ?? [])
-                                        + (providers?.ads ?? []))
-                    providerSection(cost: .subscription,
-                                    providers: providers?.flatrate ?? [])
-                    providerSection(cost: .rent,
-                                    providers: providers?.rent ?? [])
-                    providerSection(cost: .buy,
-                                    providers: providers?.buy ?? [])
+                    whereToWatch
                 }
-                .padding(60)
+                .padding(.horizontal, 60)
+                .padding(.vertical, 60)
             }
         }
-
         .task {
-            providers = await tmdb.providers(for: title)
+            options = WatchOption.build(
+                from: await tmdb.providers(for: title))
             await matchPlex()
         }
         .fullScreenCover(isPresented: $playing) {
@@ -227,60 +322,134 @@ struct TitleDetailView: View {
         }
     }
 
-    @ViewBuilder
     private var backdrop: some View {
-        if let url = title.backdropURL {
-            AsyncImage(url: url) { phase in
-                if case .success(let image) = phase {
-                    image.resizable().scaledToFill()
-                        .frame(height: 420)
-                        .clipped()
-                        .overlay(LinearGradient(
-                            colors: [.clear, .black.opacity(0.85)],
-                            startPoint: .center, endPoint: .bottom))
+        ZStack {
+            Theme.background
+            if let url = title.backdropURL {
+                AsyncImage(url: url) { phase in
+                    if case .success(let image) = phase {
+                        image.resizable().scaledToFill()
+                    }
                 }
             }
-            .frame(height: 420)
+            LinearGradient(colors: [Theme.background,
+                                    Theme.background.opacity(0.55),
+                                    Theme.background.opacity(0.2)],
+                           startPoint: .leading, endPoint: .trailing)
+            LinearGradient(colors: [.clear, Theme.background],
+                           startPoint: .center, endPoint: .bottom)
         }
+        .ignoresSafeArea()
     }
 
-    private func providerSection(cost: WatchCost,
-                                 providers: [TMDBProvider]) -> some View {
-        Group {
-            if !providers.isEmpty {
-                VStack(alignment: .leading, spacing: 12) {
-                    Text(sectionName(cost)).font(.title3).bold()
-                    providerRows(cost: cost, providers: providers)
+    private var poster: some View {
+        ZStack(alignment: .bottomLeading) {
+            Theme.surface
+            Text(title.name)
+                .font(.system(size: 30, weight: .bold))
+                .padding(24)
+            if let url = title.posterURL {
+                AsyncImage(url: url) { phase in
+                    if case .success(let image) = phase {
+                        image.resizable().scaledToFill()
+                    }
                 }
             }
+        }
+        .frame(width: 300, height: 450)
+        .clipShape(RoundedRectangle(cornerRadius: 18))
+    }
+
+    private var info: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            HStack(spacing: 10) {
+                Badge(text: title.mediaType == .movie ? "Movie" : "Show")
+                Badge(text: TitleFormat.of(title).rawValue)
+                if title.rating > 0 {
+                    Badge(text: String(format: "★ %.1f", title.rating),
+                          outlined: true)
+                }
+            }
+            Text(title.name)
+                .font(.system(size: 72, weight: .bold))
+                .lineLimit(2)
+            Text(metaLine)
+                .font(.system(size: 22))
+                .foregroundStyle(Theme.secondaryText)
+            Text(title.overview)
+                .font(.system(size: 26))
+                .foregroundStyle(Theme.bodyText)
+                .lineLimit(4)
+            HStack(spacing: 18) {
+                if let match = plexMatch, match.playURL != nil {
+                    Button {
+                        playing = true
+                    } label: {
+                        Label("Play on Plex", systemImage: "play.fill")
+                    }
+                    .buttonStyle(ActionStyle())
+                }
+            }
+            .padding(.top, 10)
+        }
+        .frame(maxWidth: 1000, alignment: .leading)
+    }
+
+    private var metaLine: String {
+        var parts: [String] = []
+        if !title.year.isEmpty { parts.append(title.year) }
+        parts += genreNames.prefix(3)
+        return parts.joined(separator: " · ")
+    }
+
+    @ViewBuilder
+    private var whereToWatch: some View {
+        VStack(alignment: .leading, spacing: 22) {
+            HStack(alignment: .firstTextBaseline, spacing: 18) {
+                Text("Where to watch")
+                    .font(.system(size: 28, weight: .semibold))
+                Text("Apple TV app status shown on every card.")
+                    .font(.system(size: 19))
+                    .foregroundStyle(Theme.secondaryText)
+            }
+            if plexMatch == nil && options.isEmpty {
+                Text("No streaming options found in \(tmdb.region).")
+                    .font(.system(size: 22))
+                    .foregroundStyle(Theme.secondaryText)
+            }
+            optionRows
         }
     }
 
     /// Eager rows (not LazyVGrid): every card exists for focus,
     /// so remote navigation and scrolling always work.
-    private func providerRows(cost: WatchCost,
-                              providers: [TMDBProvider]) -> some View {
-        let rows = stride(from: 0, to: providers.count, by: 4).map {
-            Array(providers[$0 ..< min($0 + 4, providers.count)])
+    private var optionRows: some View {
+        let perRow = 5
+        let total = options.count + (plexMatch == nil ? 0 : 1)
+        let rows = stride(from: 0, to: total, by: perRow).map {
+            Array($0 ..< min($0 + perRow, total))
         }
-        return VStack(alignment: .leading, spacing: 20) {
-            ForEach(rows.indices, id: \.self) { index in
-                HStack(spacing: 20) {
-                    ForEach(rows[index], id: \.id) { provider in
-                        ProviderCard(provider: provider, cost: cost)
+        return VStack(alignment: .leading, spacing: 32) {
+            ForEach(rows.indices, id: \.self) { row in
+                HStack(spacing: 32) {
+                    ForEach(rows[row], id: \.self) { index in
+                        card(at: index)
                     }
                 }
             }
         }
     }
 
-    private func sectionName(_ cost: WatchCost) -> String {
-        switch cost {
-        case .owned: return "Owned"
-        case .free: return "Stream free"
-        case .subscription: return "Subscription"
-        case .rent: return "Rent"
-        case .buy: return "Buy"
+    @ViewBuilder
+    private func card(at index: Int) -> some View {
+        if let match = plexMatch, index == 0 {
+            PlexWatchCard(local: plexLocal,
+                          playable: match.playURL != nil) {
+                playing = true
+            }
+        } else {
+            let offset = plexMatch == nil ? index : index - 1
+            ProviderCard(option: options[offset])
         }
     }
 
@@ -299,64 +468,147 @@ struct TitleDetailView: View {
     }
 }
 
-/// One provider: logo card with cost badge. Launches the provider app
-/// when installed, otherwise renders disabled.
+/// Shared card body for "Where to watch".
+struct WatchCardBody<Logo: View>: View {
+    let name: String
+    let offer: String
+    let headline: String
+    let status: AppStatus
+    @ViewBuilder let logo: () -> Logo
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 14) {
+                logo()
+                    .frame(width: 52, height: 52)
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(name)
+                        .font(.system(size: 23, weight: .semibold))
+                        .lineLimit(1)
+                    Text(offer)
+                        .font(.system(size: 17))
+                        .foregroundStyle(Theme.secondaryText)
+                        .lineLimit(1)
+                }
+            }
+            Text(headline)
+                .font(.system(size: 28, weight: .bold))
+                .lineLimit(1)
+                .padding(.top, 14)
+            Label(status.text, systemImage: status.symbol)
+                .font(.system(size: 17, weight: .semibold))
+                .foregroundStyle(status.isGood ? Theme.positive
+                    : Theme.caution)
+        }
+        .padding(22)
+        .frame(width: 300, height: 210, alignment: .topLeading)
+    }
+}
+
+/// Whether the provider can be opened on this Apple TV.
+enum AppStatus {
+    case inThisApp
+    case installed
+    case notInstalled
+    case noKnownApp
+
+    var text: String {
+        switch self {
+        case .inThisApp: return "Plays in this app"
+        case .installed: return "Apple TV app"
+        case .notInstalled: return "App not installed"
+        case .noKnownApp: return "No Apple TV app"
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .inThisApp, .installed: return "checkmark"
+        case .notInstalled: return "arrow.down.circle"
+        case .noKnownApp: return "xmark"
+        }
+    }
+
+    var isGood: Bool { self == .inThisApp || self == .installed }
+}
+
+struct PlexWatchCard: View {
+    let local: Bool
+    let playable: Bool
+    var onPlay: () -> Void
+
+    var body: some View {
+        Button(action: onPlay) {
+            WatchCardBody(name: "Plex",
+                          offer: local ? "Your server (local)"
+                              : "Your server (remote)",
+                          headline: "Owned",
+                          status: .inThisApp) {
+                ZStack {
+                    Color(red: 138 / 255, green: 106 / 255, blue: 18 / 255)
+                    Text("PX").font(.system(size: 18, weight: .bold))
+                }
+            }
+        }
+        .buttonStyle(TileStyle(dimmed: !playable))
+        .accessibilityLabel("Plex, owned, plays in this app")
+    }
+}
+
+/// One provider card. Opens the provider's app when installed;
+/// cards without an app stay focusable but dimmed.
 struct ProviderCard: View {
-    let provider: TMDBProvider
-    let cost: WatchCost
-    @State private var available: Bool?
+    let option: WatchOption
+    @State private var status: AppStatus = .noKnownApp
 
     var body: some View {
         Button(action: open) {
-            ZStack(alignment: .topTrailing) {
+            WatchCardBody(name: option.provider.name,
+                          offer: option.offerText,
+                          headline: headline,
+                          status: status) {
                 ZStack {
-                    RoundedRectangle(cornerRadius: 14)
-                        .fill(Color.white.opacity(0.08))
-                    if let logo = provider.logoURL {
+                    Color.white.opacity(0.1)
+                    if let logo = option.provider.logoURL {
                         AsyncImage(url: logo) { phase in
                             if case .success(let image) = phase {
-                                image.resizable().scaledToFit().padding(20)
+                                image.resizable().scaledToFit()
                             }
                         }
                     }
                 }
-                .frame(width: 200, height: 120)
-                Text(cost.badge)
-                    .font(.caption2).bold()
-                    .padding(.horizontal, 10).padding(.vertical, 4)
-                    .background(badgeColor)
-                    .clipShape(Capsule())
-                    .padding(8)
             }
         }
-        .buttonStyle(.card)
-        .disabled(available == false)
-        .opacity(available == false ? 0.45 : 1.0)
-        .accessibilityLabel("\(provider.name), \(cost.badge.lowercased())")
-        .task { await checkAvailability() }
+        .buttonStyle(TileStyle(dimmed: !status.isGood))
+        .accessibilityLabel(
+            "\(option.provider.name), \(option.offerText), \(status.text)")
+        .task { checkAvailability() }
     }
 
-    private var badgeColor: Color {
-        switch cost {
-        case .owned, .free: return .green
-        case .subscription: return .blue
-        case .rent: return .orange
-        case .buy: return .gray
+    /// TMDB carries no prices, so the headline is the cheapest offer.
+    private var headline: String {
+        switch option.bestCost {
+        case .owned: return "Owned"
+        case .free: return "Free"
+        case .subscription: return "Included"
+        case .rent: return "Rent"
+        case .buy: return "Buy"
         }
     }
 
     private func open() {
-        guard let links = ProviderLink.links(for: provider.id) else { return }
+        guard let links = ProviderLink.links(for: option.provider.id)
+        else { return }
         AppLauncher.openFirst(links.candidates)
     }
 
-    private func checkAvailability() async {
-        guard let links = ProviderLink.links(for: provider.id) else {
-            available = false
+    private func checkAvailability() {
+        guard let links = ProviderLink.links(for: option.provider.id) else {
+            status = .noKnownApp
             return
         }
-        available = links.candidates.contains {
-            AppLauncher.canOpen($0)
-        }
+        status = links.candidates.contains { AppLauncher.canOpen($0) }
+            ? .installed : .notInstalled
     }
 }

@@ -159,9 +159,11 @@ final class SearchUITests: XCTestCase {
         press(.down)
         press(.select)
         XCTAssertTrue(
-            app.staticTexts["Rent"].waitForExistence(timeout: 20),
-            "provider sections never rendered on detail")
-        XCTAssertTrue(app.staticTexts["RENT"].waitForExistence(timeout: 10),
-                      "cost badges never rendered")
+            app.staticTexts["Where to watch"].waitForExistence(timeout: 20),
+            "where-to-watch section never rendered on detail")
+        let rentCards = app.buttons.matching(
+            NSPredicate(format: "label CONTAINS 'Rent'"))
+        XCTAssertTrue(rentCards.firstMatch.waitForExistence(timeout: 10),
+                      "provider cards never rendered")
     }
 }

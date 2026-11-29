@@ -70,11 +70,10 @@ struct ChannelDetailView: View {
 
             VStack(alignment: .leading, spacing: 16) {
                 Text(channel.name)
-                    .font(.largeTitle)
-                    .bold()
+                    .font(.system(size: 56, weight: .bold))
                 Text(detailLine)
-                    .font(.title3)
-                    .foregroundStyle(.secondary)
+                    .font(.system(size: 22))
+                    .foregroundStyle(Theme.secondaryText)
                 HStack(spacing: 20) {
                     Button("Play") {
                         playback.record(WatchProgress(
@@ -89,6 +88,7 @@ struct ChannelDetailView: View {
                         favorites.toggle(channel)
                     }
                 }
+                .buttonStyle(ActionStyle())
                 .padding(.top, 12)
             }
             Spacer()

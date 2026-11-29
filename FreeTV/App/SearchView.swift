@@ -1,13 +1,15 @@
 import SwiftUI
 import FreeTVCore
 
-/// One search across live channels, TMDB titles, and Plex items.
+/// One search across live channels, TMDB titles, and Plex items
+/// (mock: Search). Type and format chips filter one result grid.
 struct SearchView: View {
     @EnvironmentObject private var store: CatalogStore
     @EnvironmentObject private var tmdb: TMDBStore
     @EnvironmentObject private var plex: PlexStore
     @State private var query = ""
     @State private var scope: SearchScope = .all
+    @State private var format: TitleFormat = .all
     @State private var tmdbTitles: [TMDBTitle] = []
     @State private var plexHits: [PlexItem] = []
     @State private var searchTask: Task<Void, Never>?
@@ -25,75 +27,86 @@ struct SearchView: View {
         return results
     }
 
-    private var resultCount: Int {
-        scoped.channels.count + scoped.titles.count + scoped.plexItems.count
+    /// Format chips only describe titles: picking one hides channels
+    /// and Plex items, which carry no format.
+    private var hits: [SearchHit] {
+        let results = scoped
+        let titles = results.titles.filter { format.matches($0) }
+            .map(SearchHit.title)
+        guard format == .all else { return titles }
+        return titles
+            + results.channels.map(SearchHit.channel)
+            + results.plexItems.map(SearchHit.plex)
+    }
+
+    private var trimmedQuery: String {
+        query.trimmingCharacters(in: .whitespaces)
     }
 
     var body: some View {
-        VStack(spacing: 0) {
-            TextField("Movies, shows, channels", text: $query)
-                .focused($fieldFocused)
-                .frame(maxWidth: 900)
-                .padding(.top, 32)
-                .onChange(of: query) { _, new in runSearch(query: new) }
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 12) {
-                    ForEach(SearchScope.allCases, id: \.self) { item in
-                        Button(item.rawValue) { scope = item }
-                            .buttonStyle(.card)
-                            .opacity(scope == item ? 1.0 : 0.6)
-                    }
-                }
-                .padding(.horizontal, 60)
-                .padding(.vertical, 16)
+        VStack(alignment: .leading, spacing: 24) {
+            HStack(spacing: 18) {
+                Image(systemName: "magnifyingglass")
+                    .font(.system(size: 30))
+                    .foregroundStyle(Theme.secondaryText)
+                TextField("Movies, shows, channels", text: $query)
+                    .focused($fieldFocused)
+                    .onChange(of: query) { _, new in runSearch(query: new) }
             }
-            if !query.trimmingCharacters(in: .whitespaces).isEmpty {
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 28) {
-                        Text("\(resultCount) results for “\(query)”")
-                            .font(.title3)
-                            .foregroundStyle(.secondary)
-                        if !scoped.channels.isEmpty {
-                            resultShelf(title: "Live channels") {
-                                ForEach(scoped.channels) { channel in
-                                    NavigationLink(value: channel) {
-                                        ChannelCard(channel: channel)
-                                    }
-                                    .buttonStyle(.card)
-                                }
-                            }
-                        }
-                        if !scoped.titles.isEmpty {
-                            resultShelf(title: "Movies & shows") {
-                                ForEach(scoped.titles, id: \.id) { title in
-                                    NavigationLink(value: title) {
-                                        TitleCardSmall(title: title)
-                                    }
-                                    .buttonStyle(.card)
-                                }
-                            }
-                        }
-                        if !scoped.plexItems.isEmpty {
-                            resultShelf(title: "On your Plex") {
-                                ForEach(scoped.plexItems, id: \.title) { item in
-                                    NavigationLink(value: item) {
-                                        PlexCardSmall(item: item)
-                                    }
-                                    .buttonStyle(.card)
-                                }
-                            }
-                        }
+            .padding(.horizontal, 60)
+            .padding(.top, 16)
+            HStack(spacing: 12) {
+                ForEach(SearchScope.allCases, id: \.self) { item in
+                    Button(item.rawValue) { scope = item }
+                        .buttonStyle(PillStyle(selected: scope == item))
+                }
+                Rectangle()
+                    .fill(Color.white.opacity(0.15))
+                    .frame(width: 2, height: 36)
+                    .padding(.horizontal, 16)
+                ForEach(TitleFormat.allCases.filter { $0 != .all },
+                        id: \.self) { item in
+                    Button(item.rawValue) {
+                        format = format == item ? .all : item
                     }
+                    .buttonStyle(PillStyle(selected: format == item))
+                }
+            }
+            .padding(.horizontal, 60)
+            if !trimmedQuery.isEmpty {
+                Text("\(hits.count) results for “\(trimmedQuery)”")
+                    .font(.system(size: 22))
+                    .foregroundStyle(Theme.secondaryText)
                     .padding(.horizontal, 60)
-                    .padding(.bottom, 40)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                ScrollView {
+                    if hits.isEmpty {
+                        Text("Nothing matches. Try another word or "
+                            + "clear a filter.")
+                            .font(.system(size: 26))
+                            .foregroundStyle(Theme.secondaryText)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.horizontal, 60)
+                    } else {
+                        LazyVGrid(columns: Array(
+                            repeating: GridItem(.fixed(360), spacing: 40),
+                            count: 4),
+                                  alignment: .leading, spacing: 40) {
+                            ForEach(hits) { hit in
+                                SearchHitCard(hit: hit)
+                            }
+                        }
+                        .padding(.horizontal, 60)
+                        .padding(.vertical, 20)
+                    }
                 }
             } else {
                 Text("Type to search \(store.channels.count) channels" +
                     (tmdb.hasKey ? ", movies and shows" : ""))
-                    .foregroundStyle(.secondary)
+                    .font(.system(size: 24))
+                    .foregroundStyle(Theme.secondaryText)
                     .frame(maxWidth: .infinity, minHeight: 300)
             }
+            Spacer(minLength: 0)
         }
         .onAppear { fieldFocused = true }
     }
@@ -128,18 +141,109 @@ struct SearchView: View {
         return (try? await plex.client.searchTitles(
             server: server, query: query, token: token)) ?? []
     }
+}
 
-    private func resultShelf<Content: View>(title: String,
-                                           @ViewBuilder rows: () -> Content)
-        -> some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text(title).font(.title2).bold()
-            ScrollView(.horizontal, showsIndicators: false) {
-                LazyHStack(spacing: 24) {
-                    rows()
-                }
-            }
+/// A search result of any kind, for one mixed grid.
+enum SearchHit: Identifiable {
+    case title(TMDBTitle)
+    case channel(Channel)
+    case plex(PlexItem)
+
+    var id: String {
+        switch self {
+        case .title(let title): return "t\(title.mediaType.rawValue)\(title.id)"
+        case .channel(let channel): return "c\(channel.id)"
+        case .plex(let item): return "p\(item.key ?? item.title)"
         }
+    }
+}
+
+/// 16:9 result card: artwork with type and format badges, name below.
+struct SearchHitCard: View {
+    let hit: SearchHit
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            link
+            VStack(alignment: .leading, spacing: 4) {
+                Text(name)
+                    .font(.system(size: 22, weight: .semibold))
+                    .lineLimit(1)
+                Text(meta)
+                    .font(.system(size: 18))
+                    .foregroundStyle(Theme.secondaryText)
+                    .lineLimit(1)
+            }
+            .frame(width: 360, alignment: .leading)
+        }
+    }
+
+    @ViewBuilder
+    private var link: some View {
+        switch hit {
+        case .title(let title):
+            NavigationLink(value: title) {
+                art(url: title.backdropURL ?? title.posterURL, fill: true,
+                    badges: [title.mediaType == .movie ? "Movie" : "Show",
+                             TitleFormat.of(title).rawValue])
+            }
+            .buttonStyle(.card)
+        case .channel(let channel):
+            NavigationLink(value: channel) {
+                art(url: channel.logoURL, fill: false,
+                    badges: ["Channel", channel.category])
+            }
+            .buttonStyle(.card)
+        case .plex(let item):
+            NavigationLink(value: item) {
+                art(url: item.thumbURL, fill: true,
+                    badges: ["On your Plex"])
+            }
+            .buttonStyle(.card)
+        }
+    }
+
+    private var name: String {
+        switch hit {
+        case .title(let title): return title.name
+        case .channel(let channel): return channel.name
+        case .plex(let item): return item.title
+        }
+    }
+
+    private var meta: String {
+        switch hit {
+        case .title(let title):
+            return title.year.isEmpty ? "TMDB" : title.year
+        case .channel(let channel):
+            return channel.country.map { "Live · \($0)" } ?? "Live"
+        case .plex:
+            return "Plex"
+        }
+    }
+
+    private func art(url: URL?, fill: Bool, badges: [String]) -> some View {
+        ZStack(alignment: .topLeading) {
+            Theme.surface
+            if let url {
+                AsyncImage(url: url) { phase in
+                    if case .success(let image) = phase {
+                        if fill {
+                            image.resizable().scaledToFill()
+                        } else {
+                            image.resizable().scaledToFit().padding(44)
+                        }
+                    }
+                }
+                .frame(width: 360, height: 203)
+            }
+            HStack(spacing: 8) {
+                ForEach(badges, id: \.self) { Badge(text: $0) }
+            }
+            .padding(16)
+        }
+        .frame(width: 360, height: 203)
+        .clipped()
     }
 }
 

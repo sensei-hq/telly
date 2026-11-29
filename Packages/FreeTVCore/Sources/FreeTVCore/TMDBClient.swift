@@ -18,6 +18,8 @@ public struct TMDBTitle: Hashable, Sendable {
     public let overview: String
     public let genreIDs: [Int]
     public let rating: Double
+    /// ISO 639-1 code; drives the anime vs CGI split in `TitleFormat`.
+    public var originalLanguage: String = ""
 
     public var posterURL: URL? {
         guard let posterPath else { return nil }
@@ -107,6 +109,7 @@ public final class TMDBClient: Sendable {
         let overview: String?
         let genre_ids: [Int]?
         let vote_average: Double?
+        let original_language: String?
     }
 
     private struct TitleList: Decodable {
@@ -134,7 +137,8 @@ public final class TMDBClient: Sendable {
                 backdropPath: item.backdrop_path,
                 overview: item.overview ?? "",
                 genreIDs: item.genre_ids ?? [],
-                rating: item.vote_average ?? 0)
+                rating: item.vote_average ?? 0,
+                originalLanguage: item.original_language ?? "")
         }
     }
 
