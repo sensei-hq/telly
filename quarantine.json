@@ -409,6 +409,20 @@
     "has_guide": false
   },
   {
+    "name": "Telefe",
+    "url": "http://45.134.141.161:2200/ARG/TELEFE_HD/index.m3u8",
+    "logo": "https://i.imgur.com/wrZfMXn.png",
+    "tvg_id": "Telefe.ar",
+    "category": "Argentina",
+    "country": "AR",
+    "sources": [
+      "free-tv"
+    ],
+    "status": "blocked",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
     "name": "A24 \u24ce",
     "url": "https://www.youtube.com/c/A24com/live",
     "logo": "https://i.imgur.com/OdhF7ym.png",
@@ -1642,34 +1656,6 @@
     "has_guide": false
   },
   {
-    "name": "\u010cT sport Plus",
-    "url": "https://sktv.mxnticek.eu/new/stream.php?ch=%C4%8CT%20sport%20Plus",
-    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/czech-republic/ct-sport-cz.png",
-    "tvg_id": "",
-    "category": "Czech Republic",
-    "country": "CZ",
-    "sources": [
-      "free-tv"
-    ],
-    "status": "error",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
-    "name": "TV Nova \u24c8",
-    "url": "https://sktv.mxnticek.eu/new/stream.php?ch=Nova",
-    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/czech-republic/nova-cz.png",
-    "tvg_id": "tvnova.cz",
-    "category": "Czech Republic",
-    "country": "CZ",
-    "sources": [
-      "free-tv"
-    ],
-    "status": "error",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
     "name": "CNN Prima News",
     "url": "https://sktv.mxnticek.eu/new/stream.php?ch=PrimaNews",
     "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/czech-republic/cnn-prima-news-cz.png",
@@ -1939,6 +1925,34 @@
     "has_guide": false
   },
   {
+    "name": "Star Channel Finland",
+    "url": "https://live-fi.tvkaista.net/star-channel/live.m3u8?src=freetv",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Star_Channel_2020.svg/500px-Star_Channel_2020.svg.png",
+    "tvg_id": "StarChannel.fi",
+    "category": "Finland",
+    "country": "FI",
+    "sources": [
+      "free-tv"
+    ],
+    "status": "error",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
+    "name": "MTV Ava",
+    "url": "https://live-fi.tvkaista.net/ava/live.m3u8?src=freetv",
+    "logo": "https://i.imgur.com/rtyJVgB.png",
+    "tvg_id": "AVA.fi",
+    "category": "Finland",
+    "country": "FI",
+    "sources": [
+      "free-tv"
+    ],
+    "status": "error",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
     "name": "National Geographic Finland \u24bc",
     "url": "https://live-fi.tvkaista.net/national-geographic/live.m3u8?src=freetv",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/500px-Natgeologo.svg.png",
@@ -2034,7 +2048,7 @@
     "sources": [
       "free-tv"
     ],
-    "status": "error",
+    "status": "timeout",
     "quarantined": true,
     "has_guide": false
   },
@@ -2190,7 +2204,7 @@
     ],
     "status": "blocked",
     "quarantined": true,
-    "has_guide": false
+    "has_guide": true
   },
   {
     "name": "TMC",
@@ -2838,6 +2852,20 @@
     "has_guide": false
   },
   {
+    "name": "Egnatia",
+    "url": "https://video.streams.ovh:1936/egnatiatv/egnatiatv/index.m3u",
+    "logo": "https://i.imgur.com/zuyYIca.png",
+    "tvg_id": "egnatiatv.gr",
+    "category": "Greece",
+    "country": "GR",
+    "sources": [
+      "free-tv"
+    ],
+    "status": "blocked",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
     "name": "Euro",
     "url": "https://live20.bozztv.com/akamaissh101/ssh101/eurotvlive/playlist.m3u8",
     "logo": "https://i.imgur.com/mHCk05E.png",
@@ -3340,7 +3368,7 @@
     ],
     "status": "error",
     "quarantined": true,
-    "has_guide": false
+    "has_guide": true
   },
   {
     "name": "TV9 Bharatvarsh \u24ce",
@@ -4576,6 +4604,20 @@
     "has_guide": false
   },
   {
+    "name": "Castrovillari Tv",
+    "url": "http://msh0062.stream.seeweb.it/live/flv:stream00.sdp/playlist.m3u8",
+    "logo": "https://i.imgur.com/V0kjYNG.png",
+    "tvg_id": "",
+    "category": "Italy",
+    "country": "IT",
+    "sources": [
+      "free-tv"
+    ],
+    "status": "error",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
     "name": "Cusano News 7",
     "url": "https://router.xdevel.com/video1s975363-1596/stream/playlist.m3u8",
     "logo": "https://i.imgur.com/L49Ie1Q.png",
@@ -4980,6 +5022,20 @@
       "free-tv"
     ],
     "status": "blocked",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
+    "name": "Nuova Tv 1",
+    "url": "https://nuovatv.net:8443/tv/stream.m3u8",
+    "logo": "https://i.imgur.com/1yqTZhR.png",
+    "tvg_id": "",
+    "category": "Italy",
+    "country": "IT",
+    "sources": [
+      "free-tv"
+    ],
+    "status": "error",
     "quarantined": true,
     "has_guide": false
   },
@@ -5609,7 +5665,7 @@
     "sources": [
       "free-tv"
     ],
-    "status": "timeout",
+    "status": "error",
     "quarantined": true,
     "has_guide": false
   },
@@ -6057,7 +6113,7 @@
     "sources": [
       "free-tv"
     ],
-    "status": "timeout",
+    "status": "error",
     "quarantined": true,
     "has_guide": false
   },
@@ -6522,7 +6578,7 @@
     ],
     "status": "error",
     "quarantined": true,
-    "has_guide": false
+    "has_guide": true
   },
   {
     "name": "KBS Korea \u24ce",
@@ -7682,7 +7738,7 @@
     ],
     "status": "error",
     "quarantined": true,
-    "has_guide": false
+    "has_guide": true
   },
   {
     "name": "RTP2 \u24bc",
@@ -8522,7 +8578,7 @@
     ],
     "status": "blocked",
     "quarantined": true,
-    "has_guide": false
+    "has_guide": true
   },
   {
     "name": "Rotana Comedy",
@@ -9874,53 +9930,10 @@
     "has_guide": false
   },
   {
-    "name": "TRT M\u00fczik",
-    "url": "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8",
-    "logo": "https://i.imgur.com/fIVFCEd.png",
-    "tvg_id": "TRTMuzik.tr@SD",
-    "category": "Turkey",
-    "country": "TR",
-    "sources": [
-      "free-tv",
-      "music"
-    ],
-    "status": "error",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
     "name": "TRT Belgesel",
     "url": "https://tv-trtbelgesel-dai.medya.trt.com.tr/master.m3u8",
     "logo": "https://i.imgur.com/MGO87pe.png",
     "tvg_id": "TRTBelgesel.tr",
-    "category": "Turkey",
-    "country": "TR",
-    "sources": [
-      "free-tv"
-    ],
-    "status": "error",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
-    "name": "TRT Kurd\u00ee",
-    "url": "https://tv-trtkurdi.medya.trt.com.tr/master.m3u8",
-    "logo": "https://i.imgur.com/6BpymfB.png",
-    "tvg_id": "TRTKurdi.tr",
-    "category": "Turkey",
-    "country": "TR",
-    "sources": [
-      "free-tv"
-    ],
-    "status": "error",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
-    "name": "TRT World",
-    "url": "https://tv-trtworld.medya.trt.com.tr/master.m3u8",
-    "logo": "https://i.imgur.com/JEA2xpv.png",
-    "tvg_id": "TRTWorld.tr",
     "category": "Turkey",
     "country": "TR",
     "sources": [
@@ -9942,7 +9955,7 @@
     ],
     "status": "blocked",
     "quarantined": true,
-    "has_guide": false
+    "has_guide": true
   },
   {
     "name": "BBC Two \u24bc",
@@ -11236,7 +11249,7 @@
     ],
     "status": "error",
     "quarantined": true,
-    "has_guide": false
+    "has_guide": true
   },
   {
     "name": "DD India \u24ce",
@@ -12191,6 +12204,20 @@
     "has_guide": false
   },
   {
+    "name": "Canal+ Sport (1080p) [Geo-blocked]",
+    "url": "http://tv.streambox.fr/live/testlivestream/testlivestream/31.m3u8",
+    "logo": "https://i.imgur.com/EOXnU15.png",
+    "tvg_id": "CanalPlusSport.fr@SD",
+    "category": "Sports",
+    "country": "FR",
+    "sources": [
+      "sports"
+    ],
+    "status": "blocked",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
     "name": "Canal+ Sport SK",
     "url": "http://rpprod.hbbtv.cdn.cra.cz:8080/hbbTV/cme-sk-canal-plus-sport/live_fullhd?offsetSeconds=0",
     "logo": "https://static.wikia.nocookie.net/logopedia/images/2/25/Canal%2B_Sport_2023.svg/revision/latest?cb=20230901182304",
@@ -12303,6 +12330,20 @@
     "has_guide": false
   },
   {
+    "name": "DAZN F1 (1080p)",
+    "url": "http://45.134.141.161:2200/ARG/Formula_1_HD/index.m3u8",
+    "logo": "https://i.imgur.com/yFCr5XX.png",
+    "tvg_id": "DAZNF1.uk@Spain",
+    "category": "Sports",
+    "country": "UK",
+    "sources": [
+      "sports"
+    ],
+    "status": "blocked",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
     "name": "DeporTV (1080p)",
     "url": "http://158.172.155.130:8000/play/a09y/index.m3u8",
     "logo": "https://i.imgur.com/THk9ARS.png",
@@ -12317,34 +12358,6 @@
     "has_guide": false
   },
   {
-    "name": "Digi Sport 1 (576i)",
-    "url": "https://rundle.tv/proxy5.php?src=https%3A%2F%2Fkuruk1.xn--okq6e.shop%2Fkuk1%2Fusergendx419snx12kdgwqrnd.m3u8",
-    "logo": "https://i.imgur.com/5zMxDYq.png",
-    "tvg_id": "DigiSport1.ro@SD",
-    "category": "Sports",
-    "country": "RO",
-    "sources": [
-      "sports"
-    ],
-    "status": "error",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
-    "name": "Digi Sport 2 (576i)",
-    "url": "https://rundle.tv/proxy5.php?src=https%3A%2F%2Fkuruk1.xn--okq6e.shop%2Fkuk2%2Fusergendx0ul1ltsDx9lgcdwqrnd-got.htm",
-    "logo": "https://i.imgur.com/KWDUi3v.png",
-    "tvg_id": "DigiSport2.ro@SD",
-    "category": "Sports",
-    "country": "RO",
-    "sources": [
-      "sports"
-    ],
-    "status": "error",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
     "name": "Digi Sport 3 (576i)",
     "url": "https://rundle.tv/proxy5.php?src=https%3A%2F%2Fpulse1.sanseny001.shop%2Fkuk3%2Fusergendxt1v7slq2rnd-got.htm",
     "logo": "https://i.imgur.com/T1ci5UK.png",
@@ -12354,7 +12367,7 @@
     "sources": [
       "sports"
     ],
-    "status": "timeout",
+    "status": "error",
     "quarantined": true,
     "has_guide": false
   },
@@ -12379,6 +12392,20 @@
     "tvg_id": "DiviSport.ua@SD",
     "category": "Sports",
     "country": "UA",
+    "sources": [
+      "sports"
+    ],
+    "status": "blocked",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
+    "name": "DSports 2",
+    "url": "http://45.134.141.161:2200/ARG/DTV_SP2/tracks-v1a1/mono.m3u8",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/DIRECTV_Sports_2_Latin_America_%282018%29.svg/960px-DIRECTV_Sports_2_Latin_America_%282018%29.svg.png",
+    "tvg_id": "DSports2.us@Panregional",
+    "category": "Sports",
+    "country": "US",
     "sources": [
       "sports"
     ],
@@ -12485,10 +12512,52 @@
     "has_guide": false
   },
   {
+    "name": "ESPN 3 Latin America (1080p)",
+    "url": "https://360tv-live1.boldmss.com/ESPN_3/ESPN_3.isml/ESPN_3.m3u8",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/ESPN3_Logo.png/960px-ESPN3_Logo.png",
+    "tvg_id": "ESPN3LatinAmerica.us@South",
+    "category": "Sports",
+    "country": "US",
+    "sources": [
+      "sports"
+    ],
+    "status": "blocked",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
     "name": "ESPN 3 Latin America Argentina",
     "url": "https://bantel-cdn1.iptvperu.tv:1936/btnscrtn/espn3-mux/playlist.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/ESPN3_Logo.png/960px-ESPN3_Logo.png",
     "tvg_id": "ESPN3LatinAmerica.us@Argentina",
+    "category": "Sports",
+    "country": "US",
+    "sources": [
+      "sports"
+    ],
+    "status": "blocked",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
+    "name": "ESPN 4 Latin America (1080p)",
+    "url": "https://360tv-live1.boldmss.com/ESPN_4/ESPN_4.isml/ESPN_4.m3u8",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/ESPN_4_logo.svg/960px-ESPN_4_logo.svg.png",
+    "tvg_id": "ESPN4LatinAmerica.us@South",
+    "category": "Sports",
+    "country": "US",
+    "sources": [
+      "sports"
+    ],
+    "status": "blocked",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
+    "name": "ESPN 6 Latin America (1080p)",
+    "url": "https://360tv-live1.boldmss.com/ESPN_6/ESPN_6.isml/ESPN_6.m3u8",
+    "logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/ESPN_6_logo.svg/960px-ESPN_6_logo.svg.png",
+    "tvg_id": "ESPN6LatinAmerica.us@SD",
     "category": "Sports",
     "country": "US",
     "sources": [
@@ -12541,6 +12610,20 @@
     "has_guide": false
   },
   {
+    "name": "ESPN Latin America (1080p)",
+    "url": "https://360tv-live1.boldmss.com/ESPN/ESPN.isml/ESPN.m3u8",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/960px-ESPN_wordmark.svg.png",
+    "tvg_id": "ESPNLatinAmerica.us@South",
+    "category": "Sports",
+    "country": "US",
+    "sources": [
+      "sports"
+    ],
+    "status": "blocked",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
     "name": "ESPN Latin America Argentina",
     "url": "https://bantel-cdn1.iptvperu.tv:1936/btnscrtn/espn-mux/chunks.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/960px-ESPN_wordmark.svg.png",
@@ -12561,6 +12644,20 @@
     "tvg_id": "ESPNLatinAmerica.us@Mexico",
     "category": "Sports",
     "country": "US",
+    "sources": [
+      "sports"
+    ],
+    "status": "blocked",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
+    "name": "ESPN Premium",
+    "url": "http://45.134.141.161:2200/ARG/ESPN_Premium_Argentina_HD/tracks-v1a1/mono.m3u8",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/ESPN_Premium_logo.svg/960px-ESPN_Premium_logo.svg.png",
+    "tvg_id": "ESPNPremium.ar@SD",
+    "category": "Sports",
+    "country": "AR",
     "sources": [
       "sports"
     ],
@@ -12625,6 +12722,20 @@
     "has_guide": false
   },
   {
+    "name": "Eurosport 1 Spain (576p)",
+    "url": "http://45.134.141.161:2200/ARG/Eurosport_1_HD/index.m3u8",
+    "logo": "https://i.imgur.com/olQJgm7.png",
+    "tvg_id": "Eurosport1.fr@Spain",
+    "category": "Sports",
+    "country": "FR",
+    "sources": [
+      "sports"
+    ],
+    "status": "blocked",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
     "name": "Eurosport 1 Polska (1080p)",
     "url": "http://57.128.210.196:8080/264/index.m3u8",
     "logo": "https://static.wikia.nocookie.net/logopedia/images/e/e7/Eurosport_1_2022.svg/revision/latest?cb=20220806090310",
@@ -12649,6 +12760,20 @@
       "sports"
     ],
     "status": "timeout",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
+    "name": "Eurosport 2 Spain (1080p)",
+    "url": "http://45.134.141.161:2200/ARG/Eurosport_2_HD/index.m3u8",
+    "logo": "https://i.imgur.com/f56dHgR.png",
+    "tvg_id": "Eurosport2.fr@Spain",
+    "category": "Sports",
+    "country": "FR",
+    "sources": [
+      "sports"
+    ],
+    "status": "blocked",
     "quarantined": true,
     "has_guide": false
   },
@@ -12709,6 +12834,20 @@
     "has_guide": false
   },
   {
+    "name": "Fast Sports 1 (1080p)",
+    "url": "http://s7.merlive.am/Fastsports/index.m3u8",
+    "logo": "https://i.imgur.com/VmaYUcq.png",
+    "tvg_id": "FastSports1.am@SD",
+    "category": "Sports",
+    "country": "AM",
+    "sources": [
+      "sports"
+    ],
+    "status": "timeout",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
     "name": "FB TV (720p)",
     "url": "http://1hskrdto.rocketcdn.com/fenerbahcetv.smil/playlist.m3u8",
     "logo": "https://i.imgur.com/qBVqtYd.png",
@@ -12734,7 +12873,7 @@
     ],
     "status": "timeout",
     "quarantined": true,
-    "has_guide": true
+    "has_guide": false
   },
   {
     "name": "FightBox (720p)",
@@ -12841,6 +12980,20 @@
     "tvg_id": "Go3Sport1.ee@SD",
     "category": "Sports",
     "country": "EE",
+    "sources": [
+      "sports"
+    ],
+    "status": "blocked",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
+    "name": "Golf + (1080p) [Geo-blocked]",
+    "url": "http://tv.streambox.fr/live/testlivestream/testlivestream/49.m3u8",
+    "logo": "https://i.imgur.com/WHnddkg.png",
+    "tvg_id": "GolfPlus.fr@SD",
+    "category": "Sports",
+    "country": "FR",
     "sources": [
       "sports"
     ],
@@ -13101,6 +13254,20 @@
     "has_guide": false
   },
   {
+    "name": "MRTV Sports [Not 24/7]",
+    "url": "https://mrtvott.com/cache/MRTV-SPORT/master.m3u8",
+    "logo": "https://i.imgur.com/cFTR4kC.png",
+    "tvg_id": "MRTVSports.mm@SD",
+    "category": "Sports",
+    "country": "MM",
+    "sources": [
+      "sports"
+    ],
+    "status": "timeout",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
     "name": "Multivision Sports (720p) [Not 24/7]",
     "url": "https://stream.digitalgt.com:3605/live/multivisionsportslive.m3u8",
     "logo": "https://i.imgur.com/wLjSSo2.jpg",
@@ -13213,62 +13380,6 @@
     "has_guide": false
   },
   {
-    "name": "Prima Sport 1 HD",
-    "url": "https://rundle.tv/proxy5.php?src=https%3A%2F%2Firon1.xn--x2rw19a.space%2Fpuk1%2Fusergenrx0cir27aq-got.htm",
-    "logo": "https://static.wikia.nocookie.net/tvfanon6528/images/5/52/Prima_Sport_1_%282022-.n.v.%29.png/revision/latest/scale-to-width-down/1000?cb=20240205121905",
-    "tvg_id": "PrimaSport1.ro@HD",
-    "category": "Sports",
-    "country": "RO",
-    "sources": [
-      "sports"
-    ],
-    "status": "error",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
-    "name": "Prima Sport 2 HD",
-    "url": "https://rundle.tv/proxy5.php?src=https%3A%2F%2Firon1.xn--x2rw19a.space%2Fpuk2%2Fusergenrnd0clv03fyt-got.htm",
-    "logo": "https://i.imgur.com/hROcepe.png",
-    "tvg_id": "PrimaSport2.ro@HD",
-    "category": "Sports",
-    "country": "RO",
-    "sources": [
-      "sports"
-    ],
-    "status": "error",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
-    "name": "Prima Sport 3 HD",
-    "url": "https://rundle.tv/proxy5.php?src=https%3A%2F%2Firon1.xn--x2rw19a.space%2Fpuk3%2Fusergenrx4t0l8sybkr-got.htm",
-    "logo": "https://static.wikia.nocookie.net/tvfanon6528/images/9/9a/Prima_Sport_3_%282022-.n.v.%29.png/revision/latest/scale-to-width-down/1000?cb=20240205122802",
-    "tvg_id": "PrimaSport3.ro@HD",
-    "category": "Sports",
-    "country": "RO",
-    "sources": [
-      "sports"
-    ],
-    "status": "error",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
-    "name": "Prima Sport 5 HD",
-    "url": "https://rundle.tv/proxy5.php?src=https%3A%2F%2Fpulse1.sanseny001.shop%2Fpuk5%2Fusergen0grnd8l2y6gw-got.htm",
-    "logo": "https://www.media-max.ro/wp-content/uploads/2022/11/Prima-Sport-5-HD-disponibil-in-grila-Vodafone.jpg",
-    "tvg_id": "PrimaSport5.ro@HD",
-    "category": "Sports",
-    "country": "RO",
-    "sources": [
-      "sports"
-    ],
-    "status": "error",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
     "name": "Prima Sport Czechia",
     "url": "http://rpprod.hbbtv.cdn.cra.cz:8080/hbbTV/prima_sport/live_mq?offsetSeconds=0",
     "logo": "https://static.wikia.nocookie.net/logopedia/images/6/69/Prima_Sport_%28Czech_Republic%29.svg/revision/latest?cb=20260728085614",
@@ -13279,34 +13390,6 @@
       "sports"
     ],
     "status": "error",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
-    "name": "Prima Sport PPV 1",
-    "url": "https://rundle.tv/proxy5.php?src=https%3A%2F%2Fpulse1.sanseny001.shop%2Fpuki1%2Fusergendx6kal0r2bsm-got.htm",
-    "logo": "https://www.primaplay.ro/uploads/thumb/publisher/b05ce5d64523401d0fc3225c5b629019.png",
-    "tvg_id": "PrimaSportPPV1.ro@SD",
-    "category": "Sports",
-    "country": "RO",
-    "sources": [
-      "sports"
-    ],
-    "status": "error",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
-    "name": "Prima Sport PPV 2",
-    "url": "https://rundle.tv/proxy5.php?src=https%3A%2F%2Fpulse1.sanseny001.shop%2Fpuki2%2Fusergendxpk2s6utg0l-got.htm",
-    "logo": "https://www.primaplay.ro/uploads/thumb/publisher/a8c4cd410038eab9d207fd2f15d4d1ce.png",
-    "tvg_id": "PrimaSportPPV2.ro@SD",
-    "category": "Sports",
-    "country": "RO",
-    "sources": [
-      "sports"
-    ],
-    "status": "timeout",
     "quarantined": true,
     "has_guide": false
   },
@@ -13391,20 +13474,6 @@
       "sports"
     ],
     "status": "timeout",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
-    "name": "Russian Extreme Ultra (1440p)",
-    "url": "http://46.53.200.153:7777/play/test_krask1/index.m3u8",
-    "logo": "https://i.imgur.com/Dk8VbAc.png",
-    "tvg_id": "RussianExtremeUltra.ru@SD",
-    "category": "Sports",
-    "country": "RU",
-    "sources": [
-      "sports"
-    ],
-    "status": "error",
     "quarantined": true,
     "has_guide": false
   },
@@ -13535,104 +13604,6 @@
     "has_guide": true
   },
   {
-    "name": "Sky Sport 1",
-    "url": "http://37.49.224.5/stream/44/index.m3u8",
-    "logo": "https://i.imgur.com/ThJHEuN.png",
-    "tvg_id": "SkySport1.nz@SD",
-    "category": "Sports",
-    "country": "NZ",
-    "sources": [
-      "sports"
-    ],
-    "status": "error",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
-    "name": "Sky Sport 2",
-    "url": "http://37.49.224.5/stream/45/index.m3u8",
-    "logo": "https://i.imgur.com/cu8yB69.png",
-    "tvg_id": "SkySport2.nz@SD",
-    "category": "Sports",
-    "country": "NZ",
-    "sources": [
-      "sports"
-    ],
-    "status": "error",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
-    "name": "Sky Sport 3",
-    "url": "http://37.49.224.5/stream/46/index.m3u8",
-    "logo": "https://i.imgur.com/XYp3Ua3.png",
-    "tvg_id": "SkySport3.nz@SD",
-    "category": "Sports",
-    "country": "NZ",
-    "sources": [
-      "sports"
-    ],
-    "status": "error",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
-    "name": "Sky Sport 4",
-    "url": "http://37.49.224.5/stream/51/index.m3u8",
-    "logo": "https://i.imgur.com/KUXs7SQ.png",
-    "tvg_id": "SkySport4.nz@SD",
-    "category": "Sports",
-    "country": "NZ",
-    "sources": [
-      "sports"
-    ],
-    "status": "error",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
-    "name": "Sky Sport 7",
-    "url": "http://37.49.224.5/stream/50/index.m3u8",
-    "logo": "https://i.imgur.com/iuTNWh4.png",
-    "tvg_id": "SkySport7.nz@SD",
-    "category": "Sports",
-    "country": "NZ",
-    "sources": [
-      "sports"
-    ],
-    "status": "error",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
-    "name": "Sky Sport 8",
-    "url": "http://37.49.224.5/stream/70/index.m3u8",
-    "logo": "https://i.imgur.com/8YjqlRv.png",
-    "tvg_id": "SkySport8.nz@SD",
-    "category": "Sports",
-    "country": "NZ",
-    "sources": [
-      "sports"
-    ],
-    "status": "error",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
-    "name": "Sky Sport 9",
-    "url": "http://37.49.224.5/stream/52/index.m3u8",
-    "logo": "https://i.imgur.com/9fLRHSg.png",
-    "tvg_id": "SkySport9.nz@SD",
-    "category": "Sports",
-    "country": "NZ",
-    "sources": [
-      "sports"
-    ],
-    "status": "error",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
     "name": "Sky Sport F1 (Germany)",
     "url": "http://94.130.48.67:8042/stream/51/index.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Sky_Sport_F1_-_Logo_2020.svg/960px-Sky_Sport_F1_-_Logo_2020.svg.png",
@@ -13685,20 +13656,6 @@
       "sports"
     ],
     "status": "blocked",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
-    "name": "Sky Sport Select",
-    "url": "http://37.49.224.5/stream/53/index.m3u8",
-    "logo": "https://i.imgur.com/6x2anTA.png",
-    "tvg_id": "SkySportSelect.nz@SD",
-    "category": "Sports",
-    "country": "NZ",
-    "sources": [
-      "sports"
-    ],
-    "status": "error",
     "quarantined": true,
     "has_guide": false
   },
@@ -13799,6 +13756,20 @@
     "status": "blocked",
     "quarantined": true,
     "has_guide": false
+  },
+  {
+    "name": "Sony Sports Ten 3 Hindi (1080p)",
+    "url": "https://r2.amml.in/sony-ten-3-hd/live.m3u8",
+    "logo": "https://dtil.tmsimg.com/assets/GNLZZGG0025TCMR.png?lock=720x540",
+    "tvg_id": "SonySportsTen3Hindi.in@SD",
+    "category": "Sports",
+    "country": "IN",
+    "sources": [
+      "sports"
+    ],
+    "status": "blocked",
+    "quarantined": true,
+    "has_guide": true
   },
   {
     "name": "SOS Kanal Plus (720p)",
@@ -14291,62 +14262,6 @@
     "has_guide": false
   },
   {
-    "name": "TNT Sports 1",
-    "url": "http://37.49.224.5/stream/1/index.m3u8",
-    "logo": "https://github.com/tv-logo/tv-logos/blob/main/countries/united-kingdom/tnt-sports-1-uk.png?raw=true",
-    "tvg_id": "TNTSports1.uk@SD",
-    "category": "Sports",
-    "country": "UK",
-    "sources": [
-      "sports"
-    ],
-    "status": "error",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
-    "name": "TNT Sports 2",
-    "url": "http://37.49.224.5/stream/2/index.m3u8",
-    "logo": "https://github.com/tv-logo/tv-logos/blob/main/countries/united-kingdom/tnt-sports-2-uk.png?raw=true",
-    "tvg_id": "TNTSports2.uk@SD",
-    "category": "Sports",
-    "country": "UK",
-    "sources": [
-      "sports"
-    ],
-    "status": "error",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
-    "name": "TNT Sports 3",
-    "url": "http://37.49.224.5/stream/3/index.m3u8",
-    "logo": "https://github.com/tv-logo/tv-logos/blob/main/countries/united-kingdom/tnt-sports-3-uk.png?raw=true",
-    "tvg_id": "TNTSports3.uk@SD",
-    "category": "Sports",
-    "country": "UK",
-    "sources": [
-      "sports"
-    ],
-    "status": "error",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
-    "name": "TNT Sports 4",
-    "url": "http://37.49.224.5/stream/4/index.m3u8",
-    "logo": "https://github.com/tv-logo/tv-logos/blob/main/countries/united-kingdom/tnt-sports-4-uk.png?raw=true",
-    "tvg_id": "TNTSports4.uk@SD",
-    "category": "Sports",
-    "country": "UK",
-    "sources": [
-      "sports"
-    ],
-    "status": "error",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
     "name": "TNT Sports (Argentina) SD (576p)",
     "url": "http://181.78.79.131:8000/play/a0mo",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/TNT_Sports_2021_logo.svg/960px-TNT_Sports_2021_logo.svg.png",
@@ -14502,40 +14417,12 @@
     "has_guide": true
   },
   {
-    "name": "viju+ Sport HD (1080p)",
-    "url": "http://46.53.200.153:7777/play/a01l/index.m3u8",
-    "logo": "https://i.imgur.com/fXESG0l.png",
-    "tvg_id": "vijuPlusSport.ru@HD",
-    "category": "Sports",
-    "country": "RU",
-    "sources": [
-      "sports"
-    ],
-    "status": "error",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
     "name": "Vital Drive",
     "url": "https://autopilot.catcast.tv/content/37909/index.m3u8",
     "logo": "https://i.imgur.com/XoR9zLh.png",
     "tvg_id": "VitalDrive.ru@HD",
     "category": "Sports",
     "country": "RU",
-    "sources": [
-      "sports"
-    ],
-    "status": "error",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
-    "name": "Voyo Events (576i) [Not 24/7]",
-    "url": "http://rpprod.hbbtv.cdn.cra.cz:8080/hbbTV/cme-ro-protv-plus5/live_fullhd?offsetSeconds=0",
-    "logo": "https://static.wikia.nocookie.net/logopedia/images/d/df/Voyo_2026.svg/revision/latest/scale-to-width-down/1000?cb=20261006171646",
-    "tvg_id": "VoyoEvents.ro@SD",
-    "category": "Sports",
-    "country": "RO",
     "sources": [
       "sports"
     ],
@@ -14624,6 +14511,20 @@
       "news"
     ],
     "status": "blocked",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
+    "name": "4Dmas Noticias TV (1080p) [Not 24/7]",
+    "url": "https://rds3.desdeparaguay.net/4dmasnoticiastv/4dmasnoticiastv/playlist.m3u8",
+    "logo": "https://i.ibb.co/1fb5BtN/unnamed.png",
+    "tvg_id": "4DmasNoticiasTV.py@SD",
+    "category": "News",
+    "country": "PY",
+    "sources": [
+      "news"
+    ],
+    "status": "error",
     "quarantined": true,
     "has_guide": false
   },
@@ -14931,7 +14832,7 @@
     "sources": [
       "news"
     ],
-    "status": "timeout",
+    "status": "blocked",
     "quarantined": true,
     "has_guide": false
   },
@@ -15230,20 +15131,6 @@
     "has_guide": false
   },
   {
-    "name": "BN Channel (1080p)",
-    "url": "http://ikitv.sqn.at:8000/play/a01l/index.m3u8",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/BN_Channel.png/960px-BN_Channel.png",
-    "tvg_id": "BNChannel.id@SD",
-    "category": "News",
-    "country": "ID",
-    "sources": [
-      "news"
-    ],
-    "status": "error",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
     "name": "BR8 TV",
     "url": "https://cdn.live.br1.jmvstream.com/w/LVW-11668/ngrp:LVW11668_wiJpjbMrks_all/playlist.m3u8",
     "logo": "https://i.ibb.co/1QZv2q1/Br8-fb-graph.png",
@@ -15254,6 +15141,20 @@
       "news"
     ],
     "status": "error",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
+    "name": "BRK News (576p)",
+    "url": "https://mumt03.tangotv.in/Dsly5z3HBRKNEWS/index.m3u8",
+    "logo": "https://d229kpbsb5jevy.cloudfront.net/yuppfast/content/common/channel/logos/brk-news.png",
+    "tvg_id": "BRKNews.in@SD",
+    "category": "News",
+    "country": "IN",
+    "sources": [
+      "news"
+    ],
+    "status": "blocked",
     "quarantined": true,
     "has_guide": false
   },
@@ -15692,20 +15593,6 @@
     "has_guide": false
   },
   {
-    "name": "France 24 English HD (1080p)",
-    "url": "http://nmk.ioapk.com:5050/4gtv-live146/index.m3u8",
-    "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_FRANCE_24/images/LOGO_HD/image.png",
-    "tvg_id": "France24.fr@EnglishHD",
-    "category": "News",
-    "country": "FR",
-    "sources": [
-      "news"
-    ],
-    "status": "error",
-    "quarantined": true,
-    "has_guide": true
-  },
-  {
     "name": "FuegoTV (1080p)",
     "url": "http://bantel-cdn1.iptvperu.tv:1935/btnscrtn/fuegotv.stream/playlist.m3u8",
     "logo": "https://i.imgur.com/1LuNEX4.png",
@@ -15841,7 +15728,7 @@
     "sources": [
       "news"
     ],
-    "status": "blocked",
+    "status": "timeout",
     "quarantined": true,
     "has_guide": false
   },
@@ -16140,6 +16027,20 @@
     "has_guide": false
   },
   {
+    "name": "Lolwe TV (576p) [Not 24/7]",
+    "url": "https://goliveafrica.media:9998/live/62580e144eb43/index.m3u8",
+    "logo": "https://i.imgur.com/tjZ1cOP.png",
+    "tvg_id": "LolweTV.ke@SD",
+    "category": "News",
+    "country": "KE",
+    "sources": [
+      "news"
+    ],
+    "status": "error",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
     "name": "M-Net Info",
     "url": "https://live.mnet.mk/hls/mnet-info.m3u8",
     "logo": "https://i.ibb.co/0fnY2cj/IMG-20230419-161527.jpg",
@@ -16219,7 +16120,7 @@
     "sources": [
       "news"
     ],
-    "status": "blocked",
+    "status": "error",
     "quarantined": true,
     "has_guide": false
   },
@@ -16262,6 +16163,20 @@
       "news"
     ],
     "status": "error",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
+    "name": "MRTV News",
+    "url": "https://mrtvott.com/cache/MRTV-NEWS-HD/master.m3u8",
+    "logo": "https://i.imgur.com/5eK8Bc4.png",
+    "tvg_id": "MRTVNews.mm@SD",
+    "category": "News",
+    "country": "MM",
+    "sources": [
+      "news"
+    ],
+    "status": "timeout",
     "quarantined": true,
     "has_guide": false
   },
@@ -16331,7 +16246,7 @@
     "sources": [
       "news"
     ],
-    "status": "blocked",
+    "status": "timeout",
     "quarantined": true,
     "has_guide": false
   },
@@ -16785,20 +16700,6 @@
     "has_guide": false
   },
   {
-    "name": "PROTV News",
-    "url": "http://rpprod.hbbtv.cdn.cra.cz:8080/hbbTV/cme-ro-voyo-news/live_fullhd?offsetSeconds=0",
-    "logo": "https://static.wikia.nocookie.net/logopedia/images/8/85/Pro_TV_News_%282017%29.png/revision/latest?cb=20171005155753",
-    "tvg_id": "PROTVNews.ro@SD",
-    "category": "News",
-    "country": "RO",
-    "sources": [
-      "news"
-    ],
-    "status": "error",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
     "name": "PSM News",
     "url": "https://customer-ujex1meek7koqd9x.cloudflarestream.com/21262545317dadfa20dab4f9bd37c7c2/manifest/video.m3u8",
     "logo": "https://i.imgur.com/mGuBbPv.png",
@@ -16935,6 +16836,20 @@
       "news"
     ],
     "status": "timeout",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
+    "name": "RNN (720p) [Not 24/7]",
+    "url": "https://2-fss-2.streamhoster.com/pl_138/206532-6829902-1/playlist.m3u8",
+    "logo": "https://i.imgur.com/12Z9qPw.png",
+    "tvg_id": "RNN.do@SD",
+    "category": "News",
+    "country": "DO",
+    "sources": [
+      "news"
+    ],
+    "status": "error",
     "quarantined": true,
     "has_guide": false
   },
@@ -17089,6 +17004,20 @@
       "news"
     ],
     "status": "timeout",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
+    "name": "Sadhna Plus News (576p)",
+    "url": "https://mumt03.tangotv.in/Dsly5z3HSADHNAPLUSNEWS/index.m3u8",
+    "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Sadhna_News_Plus.png",
+    "tvg_id": "SadhnaPlusNews.in@SD",
+    "category": "News",
+    "country": "IN",
+    "sources": [
+      "news"
+    ],
+    "status": "blocked",
     "quarantined": true,
     "has_guide": false
   },
@@ -17287,6 +17216,20 @@
     "status": "blocked",
     "quarantined": true,
     "has_guide": false
+  },
+  {
+    "name": "Times Now Navbharat HD (1080p)",
+    "url": "https://yupprestreamliveus.akamaized.net/v1/vglive-sk-717514/main.m3u8",
+    "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_TIMES_NOW_NAVBHARAT_HD/images/LOGO_HD/image.png",
+    "tvg_id": "TimesNowNavbharat.in@HD",
+    "category": "News",
+    "country": "IN",
+    "sources": [
+      "news"
+    ],
+    "status": "error",
+    "quarantined": true,
+    "has_guide": true
   },
   {
     "name": "TN (1080p)",
@@ -17555,20 +17498,6 @@
     "has_guide": false
   },
   {
-    "name": "Animal Planet (United Kingdom)",
-    "url": "http://37.49.224.5/stream/10/index.m3u8",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/2018_Animal_Planet_logo.svg/960px-2018_Animal_Planet_logo.svg.png",
-    "tvg_id": "AnimalPlanet.uk@SD",
-    "category": "Documentary",
-    "country": "UK",
-    "sources": [
-      "documentaries"
-    ],
-    "status": "error",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
     "name": "Animal Planet Latin America (1080p)",
     "url": "http://190.128.214.97:64333/play/a01n/index.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/2018_Animal_Planet_logo.svg/960px-2018_Animal_Planet_logo.svg.png",
@@ -17578,7 +17507,7 @@
     "sources": [
       "documentaries"
     ],
-    "status": "blocked",
+    "status": "timeout",
     "quarantined": true,
     "has_guide": false
   },
@@ -17635,20 +17564,6 @@
       "documentaries"
     ],
     "status": "timeout",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
-    "name": "Discovery History",
-    "url": "http://37.49.224.5/stream/12/index.m3u8",
-    "logo": "https://d2n0069hmnqmmx.cloudfront.net/epgdata/1.0/newchanlogos/512/512/skychb2407.png",
-    "tvg_id": "DiscoveryHistory.uk@SD",
-    "category": "Documentary",
-    "country": "UK",
-    "sources": [
-      "documentaries"
-    ],
-    "status": "error",
     "quarantined": true,
     "has_guide": false
   },
@@ -17821,6 +17736,20 @@
     "has_guide": false
   },
   {
+    "name": "Investigation Discovery (France)",
+    "url": "http://192.99.186.30/stream/81/index.m3u8",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/InvestigationDiscoveryLogo2020.svg/960px-InvestigationDiscoveryLogo2020.svg.png",
+    "tvg_id": "InvestigationDiscovery.fr@SD",
+    "category": "Documentary",
+    "country": "FR",
+    "sources": [
+      "documentaries"
+    ],
+    "status": "error",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
     "name": "Investigation Discovery (Russia) (1080p)",
     "url": "http://stream.mcquack.net/205/index.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/InvestigationDiscoveryLogo2020.svg/960px-InvestigationDiscoveryLogo2020.svg.png",
@@ -17831,6 +17760,20 @@
       "documentaries"
     ],
     "status": "blocked",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
+    "name": "Istoriya (576p)",
+    "url": "http://s7.merlive.am/History2/index.m3u8",
+    "logo": "https://i.imgur.com/eEjPail.png",
+    "tvg_id": "Istoriya.ru@SD",
+    "category": "Documentary",
+    "country": "RU",
+    "sources": [
+      "documentaries"
+    ],
+    "status": "timeout",
     "quarantined": true,
     "has_guide": false
   },
@@ -17887,6 +17830,20 @@
       "documentaries"
     ],
     "status": "blocked",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
+    "name": "MRTV Farmer",
+    "url": "https://mrtvott.com/cache/MRTV-FARMER/master.m3u8",
+    "logo": "https://i.imgur.com/f4PWvrW.jpg",
+    "tvg_id": "MRTVFarmer.mm@SD",
+    "category": "Documentary;Lifestyle",
+    "country": "MM",
+    "sources": [
+      "documentaries"
+    ],
+    "status": "timeout",
     "quarantined": true,
     "has_guide": false
   },
@@ -17957,20 +17914,6 @@
       "documentaries"
     ],
     "status": "timeout",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
-    "name": "National Geographic (United Kingdom)",
-    "url": "http://82.47.42.44/stream/405/index.m3u8",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png",
-    "tvg_id": "NationalGeographic.uk@SD",
-    "category": "Documentary",
-    "country": "UK",
-    "sources": [
-      "documentaries"
-    ],
-    "status": "error",
     "quarantined": true,
     "has_guide": false
   },
@@ -18059,6 +18002,76 @@
     "has_guide": false
   },
   {
+    "name": "Tayny Galaktiki (576p)",
+    "url": "http://s7.merlive.am/tainigalaktiki/index.m3u8",
+    "logo": "https://i.imgur.com/fR3abSD.png",
+    "tvg_id": "TaynyGalaktiki.ru@SD",
+    "category": "Documentary",
+    "country": "RU",
+    "sources": [
+      "documentaries"
+    ],
+    "status": "timeout",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
+    "name": "TERRA (1080p)",
+    "url": "http://s7.merlive.am/TerraHD/index.m3u8",
+    "logo": "https://i.imgur.com/ZxUjCpF.png",
+    "tvg_id": "TERRA.ru@SD",
+    "category": "Documentary",
+    "country": "RU",
+    "sources": [
+      "documentaries"
+    ],
+    "status": "timeout",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
+    "name": "Tochka.rf (1080p)",
+    "url": "http://s7.merlive.am/HDLife/index.m3u8",
+    "logo": "https://cdn2.red-media.ru/wp-content/uploads/2016/08/TochkaRF-Logo.png",
+    "tvg_id": "Tochkarf.ru@HD",
+    "category": "Documentary;Travel",
+    "country": "RU",
+    "sources": [
+      "documentaries"
+    ],
+    "status": "timeout",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
+    "name": "Top Secret (576p)",
+    "url": "http://s7.merlive.am/sovershennosekretno/index.m3u8",
+    "logo": "https://i.imgur.com/HM4xy4G.png",
+    "tvg_id": "TopSecret.ru@SD",
+    "category": "Documentary",
+    "country": "RU",
+    "sources": [
+      "documentaries"
+    ],
+    "status": "timeout",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
+    "name": "Total Crime (1080p)",
+    "url": "https://aegis-cloudfront-1.tubi.video/b062c287-a170-47df-99e4-f5dcd441ee59/playlist.m3u8",
+    "logo": "https://images.pluto.tv/channels/62e93b8eb8e02600071f8b1d/colorLogoPNG_1731000193486.png",
+    "tvg_id": "TotalCrime.ca@CA",
+    "category": "Documentary",
+    "country": "CA",
+    "sources": [
+      "documentaries"
+    ],
+    "status": "error",
+    "quarantined": true,
+    "has_guide": true
+  },
+  {
     "name": "TRT Belgesel (720p)",
     "url": "https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/TRT_Belgesel_logo_%282019-%29.svg/960px-TRT_Belgesel_logo_%282019-%29.svg.png",
@@ -18125,34 +18138,6 @@
       "documentaries"
     ],
     "status": "timeout",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
-    "name": "viju Explore (576p)",
-    "url": "http://46.53.200.153:7777/play/a01i/index.m3u8",
-    "logo": "https://i.imgur.com/EGIpLPu.png",
-    "tvg_id": "vijuExplore.ru@SD",
-    "category": "Documentary",
-    "country": "RU",
-    "sources": [
-      "documentaries"
-    ],
-    "status": "error",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
-    "name": "viju History (576p)",
-    "url": "http://46.53.200.153:7777/play/a01j/index.m3u8",
-    "logo": "https://i.imgur.com/FqWkeXb.png",
-    "tvg_id": "vijuHistory.ru@SD",
-    "category": "Documentary",
-    "country": "RU",
-    "sources": [
-      "documentaries"
-    ],
-    "status": "error",
     "quarantined": true,
     "has_guide": false
   },
@@ -18311,6 +18296,20 @@
     "has_guide": false
   },
   {
+    "name": "Boing (Spain)",
+    "url": "http://digisat.ddns.net:4022/udp/239.0.5.177:8208",
+    "logo": "https://i.imgur.com/nUYuCAP.png",
+    "tvg_id": "Boing.es@SD",
+    "category": "Kids",
+    "country": "ES",
+    "sources": [
+      "kids"
+    ],
+    "status": "timeout",
+    "quarantined": true,
+    "has_guide": true
+  },
+  {
     "name": "Boing Plus",
     "url": "http://95.141.36.9:8080/stream/181/index.m3u8",
     "logo": "https://i.imgur.com/STbfHwE.png",
@@ -18359,6 +18358,20 @@
     "tvg_id": "BRTVKakuChildrensChannel.cn@SD",
     "category": "Kids",
     "country": "CN",
+    "sources": [
+      "kids"
+    ],
+    "status": "timeout",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
+    "name": "Carousel (1080p)",
+    "url": "http://s7.merlive.am/Karusel/index.m3u8",
+    "logo": "https://i.imgur.com/4wmnx1W.png",
+    "tvg_id": "Carousel.ru@SD",
+    "category": "Kids",
+    "country": "RU",
     "sources": [
       "kids"
     ],
@@ -18447,6 +18460,20 @@
       "kids"
     ],
     "status": "blocked",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
+    "name": "Cartoon Network CEE Russia (576p)",
+    "url": "http://s7.merlive.am/CartoonNetwork/index.m3u8",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Cartoon_Network_2010_logo.svg/960px-Cartoon_Network_2010_logo.svg.png",
+    "tvg_id": "CartoonNetworkCEE.uk@Russia",
+    "category": "Animation;Kids",
+    "country": "UK",
+    "sources": [
+      "kids"
+    ],
+    "status": "timeout",
     "quarantined": true,
     "has_guide": false
   },
@@ -18549,20 +18576,6 @@
     "has_guide": false
   },
   {
-    "name": "Cine+ Kids (576p)",
-    "url": "http://dtv.vol.net.ua/Cine_plus_Kids_HD/index.m3u8",
-    "logo": "https://i.imgur.com/lmfc2u4.png",
-    "tvg_id": "CinePlusKids.ua@SD",
-    "category": "Kids",
-    "country": "UA",
-    "sources": [
-      "kids"
-    ],
-    "status": "timeout",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
     "name": "Clan Internacional (1080p)",
     "url": "http://168.228.44.241:9999/play/a04j/index.m3u8",
     "logo": "https://i.ibb.co/vv3FC2Nv/clan.png",
@@ -18605,6 +18618,20 @@
     "has_guide": true
   },
   {
+    "name": "Detski mir (576p)",
+    "url": "http://s7.merlive.am/DetskiMir/index.m3u8",
+    "logo": "https://xml-epgservice.cdnvideo.ru/EPGService/hs/xmldata/852f4b92-cae5-463e-aad6-cd8844c5a49/logo/51.png",
+    "tvg_id": "Detskimir.ru@SD",
+    "category": "Kids",
+    "country": "RU",
+    "sources": [
+      "kids"
+    ],
+    "status": "timeout",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
     "name": "Detvora+ (1080p)",
     "url": "https://cdn.rostelekom-tv.xyz/live/WAYU4PTJ_VVz4wAQ.m3u8",
     "logo": "https://interra-cdn-europe1.b-cdn.net/logo-detvora.png",
@@ -18629,6 +18656,20 @@
       "kids"
     ],
     "status": "timeout",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
+    "name": "Disney Channel Latin America Panregional HD (1080p)",
+    "url": "http://45.134.141.161:2200/ARG/Disney_Channel/index.m3u8",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/f/ff/2024_Disney_Channel_text_logo.svg",
+    "tvg_id": "DisneyChannelLatinAmerica.ar@PanregionalHD",
+    "category": "Animation;Kids",
+    "country": "AR",
+    "sources": [
+      "kids"
+    ],
+    "status": "blocked",
     "quarantined": true,
     "has_guide": false
   },
@@ -18717,20 +18758,6 @@
     "has_guide": true
   },
   {
-    "name": "Doraemon (720p)",
-    "url": "https://live20.bozztv.com/giatvplayout7/giatv-209902/tracks-v1a1/mono.ts.m3u8",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/0/01/Doraemon_Merch_EN_Logo.svg",
-    "tvg_id": "Doraemon.us@SD",
-    "category": "Animation;Kids",
-    "country": "US",
-    "sources": [
-      "kids"
-    ],
-    "status": "error",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
     "name": "DR Ramasjang (720p) [Geo-blocked]",
     "url": "https://drlive03hls.akamaized.net/hls/live/2014190/drlive03/master.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/8/82/DR_Ramasjang_2020.svg/960px-DR_Ramasjang_2020.svg.png",
@@ -18769,6 +18796,20 @@
       "kids"
     ],
     "status": "blocked",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
+    "name": "FMH Kids (720p)",
+    "url": "http://38.87.224.19:2220/play/a03u/index.m3u8",
+    "logo": "https://img-evg3.tv360.bitel.com.pe/peru-image/2024/12/31/22/1735657792230/b870c45f862d_480_270.png",
+    "tvg_id": "FMHKids.us@SD",
+    "category": "Kids",
+    "country": "US",
+    "sources": [
+      "kids"
+    ],
+    "status": "timeout",
     "quarantined": true,
     "has_guide": false
   },
@@ -18955,6 +18996,20 @@
     "has_guide": false
   },
   {
+    "name": "Ketchup TV (720p)",
+    "url": "https://stream.ads.ottera.tv/playlist.m3u8?network_id=13171",
+    "logo": "https://i.imgur.com/XRGioQX.png",
+    "tvg_id": "KetchupTV.us@SD",
+    "category": "Kids",
+    "country": "US",
+    "sources": [
+      "kids"
+    ],
+    "status": "error",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
     "name": "KidOO (1080p) [Geo-blocked]",
     "url": "http://15.204.246.24:8080/KidooHD/index.m3u8",
     "logo": "https://digitaltv.prensariozone.com/wp-content/uploads/2022/11/Logo-KidOO.png",
@@ -19090,7 +19145,7 @@
     "sources": [
       "kids"
     ],
-    "status": "timeout",
+    "status": "blocked",
     "quarantined": true,
     "has_guide": false
   },
@@ -19114,6 +19169,20 @@
     "url": "http://31.148.48.15/Mult_HD/index.m3u8",
     "logo": "https://i.imgur.com/xi351Fx.png",
     "tvg_id": "Mult.ru@SD",
+    "category": "Kids",
+    "country": "RU",
+    "sources": [
+      "kids"
+    ],
+    "status": "timeout",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
+    "name": "Mult HD (576p)",
+    "url": "http://s7.merlive.am/Mult/index.m3u8",
+    "logo": "https://i.imgur.com/xi351Fx.png",
+    "tvg_id": "Mult.ru@HD",
     "category": "Kids",
     "country": "RU",
     "sources": [
@@ -19250,6 +19319,20 @@
     "has_guide": true
   },
   {
+    "name": "Nickelodeon (India)",
+    "url": "http://103.148.210.190:8000/play/a0zu",
+    "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_NICK/images/LOGO_HD/image.png",
+    "tvg_id": "Nickelodeon.in@SD",
+    "category": "Kids",
+    "country": "IN",
+    "sources": [
+      "kids"
+    ],
+    "status": "error",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
     "name": "Nickelodeon (Italy)",
     "url": "http://185.227.34.104/stream/117/index.m3u8",
     "logo": "https://i.imgur.com/E84jnP8.png",
@@ -19278,6 +19361,20 @@
     "has_guide": true
   },
   {
+    "name": "Nickelodeon (Russia) (576p)",
+    "url": "http://s7.merlive.am/Nickelodeon/index.m3u8",
+    "logo": "https://i.imgur.com/w8iE8dV.png",
+    "tvg_id": "Nickelodeon.ru@SD",
+    "category": "Kids",
+    "country": "RU",
+    "sources": [
+      "kids"
+    ],
+    "status": "timeout",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
     "name": "Nickelodeon (United States)",
     "url": "https://cache0.wonvt.st/live/1ewxgzu023dos60vlh62k/master.m3u8",
     "logo": "https://i.imgur.com/E84jnP8.png",
@@ -19290,6 +19387,20 @@
     "status": "blocked",
     "quarantined": true,
     "has_guide": true
+  },
+  {
+    "name": "Nickelodeon Asia Indonesia (720p)",
+    "url": "http://103.165.207.108:8000/play/a00v/index.m3u8",
+    "logo": "https://i.imgur.com/E84jnP8.png",
+    "tvg_id": "NickelodeonAsia.sg@Indonesia",
+    "category": "Kids",
+    "country": "SG",
+    "sources": [
+      "kids"
+    ],
+    "status": "error",
+    "quarantined": true,
+    "has_guide": false
   },
   {
     "name": "NickOnline HD (720p)",
@@ -19754,6 +19865,20 @@
     "has_guide": false
   },
   {
+    "name": "ZB Cartoon (1080p)",
+    "url": "https://server.zillarbarta.com/zbcatun/video.m3u8",
+    "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/zbcatun.png",
+    "tvg_id": "ZBCartoon.in@HD",
+    "category": "Kids",
+    "country": "IN",
+    "sources": [
+      "kids"
+    ],
+    "status": "error",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
     "name": "Zhejiang Children's Channel",
     "url": "rtmp://splay-qukan.cztv.com/live/1792055184232041?auth_key=1886663369-8067bfcb3c684fe98dc7e8ab4b018582-0-3adb461e15e39f56e7a75b9b7f80377d",
     "logo": "https://i.imgur.com/MbJUmZS.png",
@@ -19950,6 +20075,20 @@
     "has_guide": false
   },
   {
+    "name": "AXN Asia Indonesia (720p)",
+    "url": "http://103.165.207.108:8000/play/a00n/index.m3u8",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/AXN_logo_%282015%29.svg/960px-AXN_logo_%282015%29.svg.png",
+    "tvg_id": "AXNAsia.sg@Indonesia",
+    "category": "Movies;Series",
+    "country": "SG",
+    "sources": [
+      "movies"
+    ],
+    "status": "error",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
     "name": "AXN Asia Taiwan (1080p)",
     "url": "http://125.227.210.55:4050/VideoInput/play.ts",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/AXN_logo_%282015%29.svg/960px-AXN_logo_%282015%29.svg.png",
@@ -19960,20 +20099,6 @@
       "movies"
     ],
     "status": "timeout",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
-    "name": "AXN Asia Thailand",
-    "url": "http://103.253.74.210:7070/stream/89/index.m3u8",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/AXN_logo_%282015%29.svg/960px-AXN_logo_%282015%29.svg.png",
-    "tvg_id": "AXNAsia.sg@Thailand",
-    "category": "Movies;Series",
-    "country": "SG",
-    "sources": [
-      "movies"
-    ],
-    "status": "blocked",
     "quarantined": true,
     "has_guide": false
   },
@@ -20020,6 +20145,34 @@
     "has_guide": false
   },
   {
+    "name": "B4U Kadak (1080p)",
+    "url": "https://amg01408-amg01408c6-amgplt0747.playout.now3.amagi.tv/b4ua001/playlist.m3u8",
+    "logo": "https://dtil.tmsimg.com/assets/s142695_ld_h15_aa.png?lock=720x540",
+    "tvg_id": "B4UKadak.in@SD",
+    "category": "Movies",
+    "country": "IN",
+    "sources": [
+      "movies"
+    ],
+    "status": "error",
+    "quarantined": true,
+    "has_guide": true
+  },
+  {
+    "name": "B4U Movies (1080p)",
+    "url": "https://amg01408-amg01408c7-amgplt0747.playout.now3.amagi.tv/b4umo001/playlist.m3u8",
+    "logo": "https://i.imgur.com/M9kMFJl.png",
+    "tvg_id": "B4UMovies.in@India",
+    "category": "Movies",
+    "country": "IN",
+    "sources": [
+      "movies"
+    ],
+    "status": "error",
+    "quarantined": true,
+    "has_guide": true
+  },
+  {
     "name": "BIZ Cinema (1080p)",
     "url": "https://fl.biztv.media/cinema_720_EMfSyXgoRdiIHgldXTZICucKTIeCKO/index.m3u8",
     "logo": "https://biztv.uz/static/media/biz-cinema.286b83dc.png",
@@ -20029,7 +20182,7 @@
     "sources": [
       "movies"
     ],
-    "status": "timeout",
+    "status": "blocked",
     "quarantined": true,
     "has_guide": false
   },
@@ -20366,6 +20519,20 @@
       "movies"
     ],
     "status": "timeout",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
+    "name": "De Pelicula Latin America (1080p)",
+    "url": "http://15.204.196.147:22880/RECEPCION-DPELICULA-LATAM-FHD/video.m3u8",
+    "logo": "https://i.imgur.com/aksM8pa.png",
+    "tvg_id": "DePeliculaLatinAmerica.mx@SD",
+    "category": "Movies",
+    "country": "MX",
+    "sources": [
+      "movies"
+    ],
+    "status": "error",
     "quarantined": true,
     "has_guide": false
   },
@@ -20874,6 +21041,20 @@
     "has_guide": false
   },
   {
+    "name": "Goldmines Bollywood (576p)",
+    "url": "https://mumt03.tangotv.in/Dsly5z3HGOLDMINESBOLLYWOOD/index.m3u8",
+    "logo": "https://i.imgur.com/6mNQ9mM.png",
+    "tvg_id": "GoldminesBollywood.in@SD",
+    "category": "Movies",
+    "country": "IN",
+    "sources": [
+      "movies"
+    ],
+    "status": "blocked",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
     "name": "HBO (United States) (720p)",
     "url": "http://tvsen7.aynascope.net/hbo/index.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/HBO_logo.svg/960px-HBO_logo.svg.png",
@@ -20886,6 +21067,20 @@
     "status": "timeout",
     "quarantined": true,
     "has_guide": true
+  },
+  {
+    "name": "HBO Asia SD (576p)",
+    "url": "http://103.148.210.190:8000/play/a0s8/index.m3u8",
+    "logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/HBO_Asia.png/960px-HBO_Asia.png",
+    "tvg_id": "HBOAsia.sg@SD",
+    "category": "Movies",
+    "country": "SG",
+    "sources": [
+      "movies"
+    ],
+    "status": "error",
+    "quarantined": true,
+    "has_guide": false
   },
   {
     "name": "HBO Asia Taiwan (1080p)",
@@ -21051,7 +21246,7 @@
     "sources": [
       "movies"
     ],
-    "status": "timeout",
+    "status": "error",
     "quarantined": true,
     "has_guide": false
   },
@@ -21074,6 +21269,20 @@
     "url": "http://31.148.48.15/Kineko_HD/index.m3u8",
     "logo": "https://i.imgur.com/Otfvlmf.png",
     "tvg_id": "Kineko.ru@SD",
+    "category": "Movies",
+    "country": "RU",
+    "sources": [
+      "movies"
+    ],
+    "status": "timeout",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
+    "name": "Kineko HD (1080p)",
+    "url": "http://s7.merlive.am/kineko/index.m3u8",
+    "logo": "https://i.imgur.com/Otfvlmf.png",
+    "tvg_id": "Kineko.ru@HD",
     "category": "Movies",
     "country": "RU",
     "sources": [
@@ -21182,10 +21391,80 @@
     "has_guide": false
   },
   {
+    "name": "Kinomix HD (1080p)",
+    "url": "http://s7.merlive.am/Kinomix/index.m3u8",
+    "logo": "https://i.imgur.com/D4q2XUT.png",
+    "tvg_id": "Kinomix.ru@HD",
+    "category": "Movies",
+    "country": "RU",
+    "sources": [
+      "movies"
+    ],
+    "status": "timeout",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
+    "name": "Kinopremyera (1080p)",
+    "url": "http://s7.merlive.am/Kinopremera/index.m3u8",
+    "logo": "https://i.imgur.com/s0UYT8T.png",
+    "tvg_id": "Kinopremyera.ru@HD",
+    "category": "Movies",
+    "country": "RU",
+    "sources": [
+      "movies"
+    ],
+    "status": "timeout",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
     "name": "KinoSat (576p)",
     "url": "http://31.148.48.15/Kineko/index.m3u8",
     "logo": "https://i.imgur.com/7KsNvBz.png",
     "tvg_id": "KinoSat.ru@SD",
+    "category": "Movies",
+    "country": "RU",
+    "sources": [
+      "movies"
+    ],
+    "status": "timeout",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
+    "name": "Kinosemja (576p)",
+    "url": "http://s7.merlive.am/Kinosemya/index.m3u8",
+    "logo": "https://i.imgur.com/4BF5VeK.png",
+    "tvg_id": "Kinosemja.ru@SD",
+    "category": "Movies",
+    "country": "RU",
+    "sources": [
+      "movies"
+    ],
+    "status": "timeout",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
+    "name": "Kinoseriya (576p)",
+    "url": "http://s7.merlive.am/Kinoseria/index.m3u8",
+    "logo": "https://i.imgur.com/iao7zLZ.png",
+    "tvg_id": "Kinoseriya.ru@SD",
+    "category": "Movies",
+    "country": "RU",
+    "sources": [
+      "movies"
+    ],
+    "status": "timeout",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
+    "name": "Kinouzhas (1080p)",
+    "url": "http://s7.merlive.am/Kinoujas/index.m3u8",
+    "logo": "https://i.imgur.com/mAcAAQF.png",
+    "tvg_id": "Kinouzhas.ru@SD",
     "category": "Movies",
     "country": "RU",
     "sources": [
@@ -21364,20 +21643,6 @@
     "has_guide": false
   },
   {
-    "name": "Nash Kinopokaz HD (576p)",
-    "url": "http://46.53.200.153:7777/play/SRT_Nash_kinopokaz/index.m3u8",
-    "logo": "https://i.imgur.com/iwTMl8O.png",
-    "tvg_id": "NashKinopokaz.ru@HD",
-    "category": "Movies",
-    "country": "RU",
-    "sources": [
-      "movies"
-    ],
-    "status": "error",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
     "name": "Nashe HD (576p)",
     "url": "http://stream.mcquack.net/217/index.m3u8",
     "logo": "https://i.imgur.com/KO8dhi9.png",
@@ -21388,6 +21653,20 @@
       "movies"
     ],
     "status": "blocked",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
+    "name": "Nashe Lubimoe Kino (576p)",
+    "url": "http://s7.merlive.am/lubimoekino/index.m3u8",
+    "logo": "https://i.imgur.com/iKPfM5K.png",
+    "tvg_id": "NasheLubimoeKino.ru@SD",
+    "category": "Movies",
+    "country": "RU",
+    "sources": [
+      "movies"
+    ],
+    "status": "timeout",
     "quarantined": true,
     "has_guide": false
   },
@@ -21542,20 +21821,6 @@
       "movies"
     ],
     "status": "blocked",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
-    "name": "Pro Cinema (1080p)",
-    "url": "http://rpprod.hbbtv.cdn.cra.cz:8080/hbbTV/cme-ro-procinema/live_fullhd?offsetSeconds=0",
-    "logo": "https://static.wikia.nocookie.net/logopedia/images/a/a6/Pro_Cinema_logo_2022.svg/revision/latest/scale-to-width-down/1000?cb=20220419100521",
-    "tvg_id": "ProCinema.ro@SD",
-    "category": "Movies",
-    "country": "RO",
-    "sources": [
-      "movies"
-    ],
-    "status": "error",
     "quarantined": true,
     "has_guide": false
   },
@@ -21728,6 +21993,20 @@
     "has_guide": false
   },
   {
+    "name": "ServusTV (576p)",
+    "url": "https://s6.hopslan.com/servuz1/index.m3u8",
+    "logo": "https://i.imgur.com/6W637Gn.png",
+    "tvg_id": "ServusTV.at@SD",
+    "category": "Movies",
+    "country": "AT",
+    "sources": [
+      "movies"
+    ],
+    "status": "error",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
     "name": "Shemaroo Filmi Gaane (1080p)",
     "url": "https://prod-runn.cdn.runn.tv/shemaroo/stream/smrfgn/playlist.m3u8",
     "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/channel/0d5b07555b2d4415aa9f145273095ed7.png",
@@ -21753,6 +22032,20 @@
       "movies"
     ],
     "status": "blocked",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
+    "name": "Shot TV (576p)",
+    "url": "http://s7.merlive.am/SHOTTV/index.m3u8",
+    "logo": "https://i.imgur.com/MLSG7tA.png",
+    "tvg_id": "ShotTV.ru@SD",
+    "category": "Movies",
+    "country": "RU",
+    "sources": [
+      "movies"
+    ],
+    "status": "timeout",
     "quarantined": true,
     "has_guide": false
   },
@@ -21911,6 +22204,20 @@
     "has_guide": false
   },
   {
+    "name": "Star Cinema (576p)",
+    "url": "http://s7.merlive.am/starsinema/index.m3u8",
+    "logo": "https://i.imgur.com/5sis895.png",
+    "tvg_id": "StarCinema.ru@SD",
+    "category": "Movies",
+    "country": "RU",
+    "sources": [
+      "movies"
+    ],
+    "status": "timeout",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
     "name": "Star Movies (Portugal)",
     "url": "http://znty.dyndns.org:5010/hls/foxm.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Star_Movies_2023.svg/960px-Star_Movies_2023.svg.png",
@@ -22037,20 +22344,6 @@
     "has_guide": false
   },
   {
-    "name": "TV 21 International (576p)",
-    "url": "http://46.53.200.153:7777/play/TV-21M/index.m3u8",
-    "logo": "https://ibb.co/BH6CZx3K",
-    "tvg_id": "TV21International.ru@SD",
-    "category": "Movies",
-    "country": "RU",
-    "sources": [
-      "movies"
-    ],
-    "status": "error",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
     "name": "TV1000",
     "url": "http://stream.mcquack.net/100/tracks-v1a1/mono.ts.m3u8?ads=1&filter.tracks=v1a1",
     "logo": "https://i.imgur.com/GHNsctR.png",
@@ -22163,20 +22456,6 @@
     "has_guide": false
   },
   {
-    "name": "Viasat Kino (Ukraine) (576p)",
-    "url": "http://dtv.vol.net.ua/Viasat_Kino/index.m3u8",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Viasat_Kino_Logo_2025.svg",
-    "tvg_id": "ViasatKino.ua@SD",
-    "category": "Movies",
-    "country": "UA",
-    "sources": [
-      "movies"
-    ],
-    "status": "timeout",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
     "name": "Viasat Kino (Ukraine) Balkan (1080p)",
     "url": "http://176.61.157.250/TV1000/index.m3u8",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Viasat_Kino_Logo_2025.svg",
@@ -22187,90 +22466,6 @@
       "movies"
     ],
     "status": "blocked",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
-    "name": "Viasat Kino (Ukraine) Romania",
-    "url": "https://flash1.bogulus1.cfd/tivi10/usergenrxs4f7zc.m3u8",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Viasat_Kino_Logo_2025.svg",
-    "tvg_id": "ViasatKino.ua@Romania",
-    "category": "Movies",
-    "country": "UA",
-    "sources": [
-      "movies"
-    ],
-    "status": "error",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
-    "name": "Viasat Kino Action (576p)",
-    "url": "http://dtv.vol.net.ua/Viasat_Kino_Action_HD/index.m3u8",
-    "logo": "https://i.imgur.com/HwsNIDK.png",
-    "tvg_id": "ViasatKinoAction.ua@SD",
-    "category": "Movies",
-    "country": "UA",
-    "sources": [
-      "movies"
-    ],
-    "status": "timeout",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
-    "name": "viju TV1000 (576p)",
-    "url": "http://46.53.200.153:7777/play/TV_1000/index.m3u8",
-    "logo": "https://i.imgur.com/ZMsyjSr.png",
-    "tvg_id": "vijuTV1000.ru@SD",
-    "category": "Movies",
-    "country": "RU",
-    "sources": [
-      "movies"
-    ],
-    "status": "error",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
-    "name": "viju TV1000 novella HD (1080p)",
-    "url": "http://46.53.200.153:7777/play/VIJU_TV_1000_novella/index.m3u8",
-    "logo": "https://www.cableman.ru/sites/default/files/viju_TV1000_%D0%BD%D0%BE%D0%B2%D0%B5%D0%BB%D0%BB%D0%B0_color_rgb_02%20%281%29.png",
-    "tvg_id": "vijuTV1000novella.ru@HD",
-    "category": "Movies",
-    "country": "RU",
-    "sources": [
-      "movies"
-    ],
-    "status": "error",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
-    "name": "viju+ Megahit HD (1080p)",
-    "url": "http://46.53.200.153:7777/play/Viju_Megahit_HD/index.m3u8",
-    "logo": "https://i.imgur.com/oIQNddV.png",
-    "tvg_id": "vijuPlusMegahit.ru@HD",
-    "category": "Movies",
-    "country": "RU",
-    "sources": [
-      "movies"
-    ],
-    "status": "error",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
-    "name": "viju+ Premiere HD (1080p)",
-    "url": "http://46.53.200.153:7777/play/Viju_Premiere/index.m3u8",
-    "logo": "https://i.imgur.com/klRvhR5.png",
-    "tvg_id": "vijuPlusPremiere.ru@HD",
-    "category": "Movies",
-    "country": "RU",
-    "sources": [
-      "movies"
-    ],
-    "status": "error",
     "quarantined": true,
     "has_guide": false
   },
@@ -22415,6 +22610,20 @@
     "has_guide": false
   },
   {
+    "name": "A1 (576p)",
+    "url": "http://s7.merlive.am/Amedia1/index.m3u8",
+    "logo": "https://i.imgur.com/2pAHdAi.png",
+    "tvg_id": "A1.ru@SD",
+    "category": "Music",
+    "country": "RU",
+    "sources": [
+      "music"
+    ],
+    "status": "timeout",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
     "name": "ACW UG TV (480p)",
     "url": "https://live.acwugtv.com/hls/stream.m3u8",
     "logo": "https://i.imgur.com/8pzEmcJ.jpeg",
@@ -22435,6 +22644,20 @@
     "tvg_id": "AERadioTV.cl@SD",
     "category": "Music",
     "country": "CL",
+    "sources": [
+      "music"
+    ],
+    "status": "error",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
+    "name": "Alcance FM PLAY TV",
+    "url": "https://video.wilohosting.com:19360/alcancefmtv/alcancefmtv.m3u8",
+    "logo": "https://i.imgur.com/ymcWecA.png",
+    "tvg_id": "AlcanceFMPLAYTV.py@SD",
+    "category": "Music",
+    "country": "PY",
     "sources": [
       "music"
     ],
@@ -22569,6 +22792,20 @@
     "has_guide": false
   },
   {
+    "name": "B4U Music (1080p)",
+    "url": "https://amg01408-amg01408c5-amgplt0747.playout.now3.amagi.tv/b4um001/playlist.m3u8",
+    "logo": "https://dtil.tmsimg.com/assets/s158141_ld_h15_aa.png?lock=720x540",
+    "tvg_id": "B4UMusic.in@India",
+    "category": "Music",
+    "country": "IN",
+    "sources": [
+      "music"
+    ],
+    "status": "error",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
     "name": "Bel RTL (1080p)",
     "url": "https://bel-live-hls.akamaized.net/hls/live/2038650/BEL-Live-HLS/master.m3u8",
     "logo": "https://i.imgur.com/0DUprIW.png",
@@ -22592,7 +22829,7 @@
     "sources": [
       "music"
     ],
-    "status": "timeout",
+    "status": "blocked",
     "quarantined": true,
     "has_guide": false
   },
@@ -22989,20 +23226,6 @@
     "has_guide": false
   },
   {
-    "name": "Europa Plus TV Belarus (576p)",
-    "url": "http://46.53.200.153:7777/play/EuropaPlus/index.m3u8",
-    "logo": "https://i.imgur.com/GLc4qrc.png",
-    "tvg_id": "EuropaPlusTV.ru@Belarus",
-    "category": "Music",
-    "country": "RU",
-    "sources": [
-      "music"
-    ],
-    "status": "error",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
     "name": "Famatv (1080p) [Not 24/7]",
     "url": "https://tv2.fastcast4u.com:3310/live/famatvlive.m3u8",
     "logo": "https://i.ibb.co/tMmRp18/Fama-TV-cor-whitebg-hotizontal.jpg",
@@ -23069,6 +23292,20 @@
       "music"
     ],
     "status": "error",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
+    "name": "FON Music (576p)",
+    "url": "http://s7.merlive.am/TNTMusic/index.m3u8",
+    "logo": "https://i.imgur.com/tXABQDE.png",
+    "tvg_id": "FONMusic.ru@SD",
+    "category": "Music",
+    "country": "RU",
+    "sources": [
+      "music"
+    ],
+    "status": "timeout",
     "quarantined": true,
     "has_guide": false
   },
@@ -23348,7 +23585,7 @@
     "sources": [
       "music"
     ],
-    "status": "error",
+    "status": "blocked",
     "quarantined": true,
     "has_guide": false
   },
@@ -23409,20 +23646,6 @@
     "has_guide": false
   },
   {
-    "name": "Live Music Channel HD (1080p)",
-    "url": "http://46.53.200.153:7777/play/Live_music_channel/index.m3u8",
-    "logo": "https://i.imgur.com/9qJkxV9.png",
-    "tvg_id": "LiveMusicChannel.ru@HD",
-    "category": "Music",
-    "country": "RU",
-    "sources": [
-      "music"
-    ],
-    "status": "error",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
     "name": "M1 (Ukraine) (1080p)",
     "url": "http://dtv.vol.net.ua/M1-HD/index.m3u8",
     "logo": "https://i.imgur.com/wbRdUw8.png",
@@ -23474,7 +23697,7 @@
     "sources": [
       "music"
     ],
-    "status": "error",
+    "status": "blocked",
     "quarantined": true,
     "has_guide": false
   },
@@ -23519,6 +23742,20 @@
     "status": "error",
     "quarantined": true,
     "has_guide": false
+  },
+  {
+    "name": "Mezzo (576p)",
+    "url": "http://s7.merlive.am/Mezzo/index.m3u8",
+    "logo": "https://i.imgur.com/auNdGeW.png",
+    "tvg_id": "Mezzo.fr@SD",
+    "category": "Music",
+    "country": "FR",
+    "sources": [
+      "music"
+    ],
+    "status": "timeout",
+    "quarantined": true,
+    "has_guide": true
   },
   {
     "name": "Mezzo Live (1080p)",
@@ -23591,20 +23828,6 @@
     "has_guide": false
   },
   {
-    "name": "Mooz Dance HD (1080i) [Geo-blocked]",
-    "url": "https://meta.vcdn.biz/bb45aeed3156b62f01b6ca222920d46b_megogo/live/hls/b/700_2500/u_sid/0/o/183161921/rsid/20877e0c-fb47-4c47-a29d-19fadadbccb7/u_uid/2260062697/u_vod/0/u_device/cms_html5/u_devicekey/_site/lip/81.196.174.41*asn/u_srvc/109126/u_did/web_c02d0d195494991ada83b5ae2a2f87d6041c11b1b8f79fc86ae5b7b557894fa0/type.live/playlist.m3u8",
-    "logo": "https://i.imgur.com/aX70RD2.png",
-    "tvg_id": "MoozDance.ro@HD",
-    "category": "Music",
-    "country": "RO",
-    "sources": [
-      "music"
-    ],
-    "status": "blocked",
-    "quarantined": true,
-    "has_guide": false
-  },
-  {
     "name": "Music (480p) [Not 24/7]",
     "url": "https://st2.mediabay.tv/KG_KTRK-Muzika/index.m3u8",
     "logo": "https://www.utrk.kg/img/stream/45.png",
@@ -23642,7 +23865,7 @@
     "sources": [
       "music"
     ],
-    "status": "blocked",
+    "status": "timeout",
     "quarantined": true,
     "has_guide": false
   },
@@ -24006,7 +24229,7 @@
     "sources": [
       "music"
     ],
-    "status": "blocked",
+    "status": "timeout",
     "quarantined": true,
     "has_guide": false
   },
@@ -24067,12 +24290,12 @@
     "has_guide": false
   },
   {
-    "name": "Shanson TV SD (576p)",
-    "url": "http://46.53.200.153:7777/play/Shanson_TV/index.m3u8",
-    "logo": "https://i.imgur.com/Fk4sd8t.png",
-    "tvg_id": "ShansonTV.ru@SD",
+    "name": "Smart Radio (576p)",
+    "url": "https://streamw.m.ro/Regie/radio.stream/chunklist.m3u8",
+    "logo": "https://www.smartradio.ro/wp-content/themes/smart-radio/img/Logo_SmartRadio.png",
+    "tvg_id": "SmartRadio.ro@SD",
     "category": "Music",
-    "country": "RU",
+    "country": "RO",
     "sources": [
       "music"
     ],
@@ -24161,6 +24384,20 @@
       "music"
     ],
     "status": "error",
+    "quarantined": true,
+    "has_guide": false
+  },
+  {
+    "name": "Top Latino TV",
+    "url": "http://38.87.224.20:2220/play/a02b/index.m3u8",
+    "logo": "https://i.imgur.com/VRl8nPZ.png",
+    "tvg_id": "TopLatinoTV.pe@SD",
+    "category": "Music",
+    "country": "PE",
+    "sources": [
+      "music"
+    ],
+    "status": "timeout",
     "quarantined": true,
     "has_guide": false
   },

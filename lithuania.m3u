@@ -1,4 +1,4 @@
-#EXTM3U
+#EXTM3U url-tvg="https://broadcastatlas.com/guide.xml.gz" x-tvg-url="https://broadcastatlas.com/guide.xml.gz"
 #EXTINF:-1 tvg-id="LRTLituanica.lt" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/LRT_Lituanica_Logo_2022.svg/500px-LRT_Lituanica_Logo_2022.svg.png" group-title="Lithuania" tvg-country="LT",LRT Lituanica
 https://stream-live.lrt.lt/lituanica/master.m3u8
 #EXTINF:-1 tvg-id="LietuvosRytasTV.lt" tvg-logo="https://i.imgur.com/5wpxVI0.png" group-title="Lithuania" tvg-country="LT",Lietuvos Rytas TV

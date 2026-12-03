@@ -7,7 +7,7 @@ http://194.163.157.137:8080/hls/radiomulhouse.m3u8
 http://194.163.157.137:8080/hls/radioalsace.m3u8
 #EXTINF:-1 tvg-id="HandicapTV.fr" group-title="France" tvg-country="FR",Handicap TV
 https://srv.webtvmanager.fr:3697/stream/play.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="onnectTV.f" group-title="France" tvg-country="FR",Air Connect TV
+#EXTINF:-1 tvg-id="AirConnectTV.fr@SD" tvg-logo="onnectTV.f" group-title="France" tvg-country="FR",Air Connect TV
 https://tv.airconnectradio.com/live.m3u8
 #EXTINF:-1 tvg-id="France3.fr" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/France_3_2018.svg/960px-France_3_2018.svg.png" group-title="France" tvg-country="FR",France 3
 http://89.187.185.76:8080/France3/index.m3u8
