@@ -5,6 +5,8 @@ https://i.mjh.nz/.r/10-nsw.m3u8
 https://c.mjh.nz/abc-nsw.m3u8
 #EXTINF:-1 tvg-id="SevenNetwork.au" tvg-logo="https://i.imgur.com/6zwKJaa.png" group-title="Australia" tvg-country="AU",Seven
 https://i.mjh.nz/.r/seven-syd.m3u8
+#EXTINF:-1 tvg-id="NineNetwork.au" tvg-logo="https://i.imgur.com/SMXwfr5.png" group-title="Australia" tvg-country="AU",Nine
+https://i.mjh.nz/.r/channel-9-nsw.m3u8
 #EXTINF:-1 tvg-id="10Peach.au" tvg-logo="https://i.imgur.com/NlZLut8.png" group-title="Australia" tvg-country="AU",10 Peach
 https://i.mjh.nz/.r/10peach-nsw.m3u8
 #EXTINF:-1 tvg-id="10Bold.au" tvg-logo="https://i.imgur.com/2cq3fY1.png" group-title="Australia" tvg-country="AU",10 Bold
@@ -23,5 +25,13 @@ https://i.mjh.nz/.r/7two-syd.m3u8
 https://i.mjh.nz/.r/7mate-syd.m3u8
 #EXTINF:-1 tvg-id="7flix.au" tvg-logo="https://i.imgur.com/6iIYCyC.png" group-title="Australia" tvg-country="AU",7flix
 https://i.mjh.nz/.r/7flix-syd.m3u8
+#EXTINF:-1 tvg-id="9Gem.au" tvg-logo="https://i.imgur.com/sWmE1kq.png" group-title="Australia" tvg-country="AU",9Gem Ⓖ
+https://i.mjh.nz/.r/gem-nsw.m3u8
+#EXTINF:-1 tvg-id="9Go.au" tvg-logo="https://i.imgur.com/1CFGu5O.png" group-title="Australia" tvg-country="AU",9Go! Ⓖ
+https://i.mjh.nz/.r/go-nsw.m3u8
+#EXTINF:-1 tvg-id="9Life.au" tvg-logo="https://i.imgur.com/ZCUiqlL.png" group-title="Australia" tvg-country="AU",9Life Ⓖ
+https://i.mjh.nz/.r/life-nsw.m3u8
+#EXTINF:-1 tvg-id="9Rush.au" tvg-logo="https://upload.wikimedia.org/wikipedia/en/c/c2/Logo_of_9RUSH.png" group-title="Australia" tvg-country="AU",9Rush Ⓖ
+https://i.mjh.nz/.r/rush-nsw.m3u8
 #EXTINF:-1 tvg-id="C31Melbourne.au" tvg-logo="https://i.imgur.com/dXwkFei.png" group-title="Australia" tvg-country="AU",C31 Melbourne
 https://d1k6kax80wecy5.cloudfront.net/RLnAKY/index.m3u8

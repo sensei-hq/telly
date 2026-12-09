@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T17:48:17+00:00",
+  "generated_at": "2026-12-09T20:06:31+00:00",
   "epg_urls": [
     "https://broadcastatlas.com/guide.xml.gz",
     "https://epg.kanya.io/us/guide.xml.gz",
@@ -9,7 +9,6 @@
     "https://epgshare01.online/epgshare01/epg_ripper_DE1.xml.gz",
     "https://epgshare01.online/epgshare01/epg_ripper_ES1.xml.gz",
     "https://epgshare01.online/epgshare01/epg_ripper_IN1.xml.gz",
-    "https://epgshare01.online/epgshare01/epg_ripper_CZ1.xml.gz",
     "https://epgshare01.online/epgshare01/epg_ripper_AU1.xml.gz",
     "https://epgshare01.online/epgshare01/epg_ripper_BG1.xml.gz",
     "https://epgshare01.online/epgshare01/epg_ripper_FI1.xml.gz",
@@ -41,9 +40,9 @@
     "https://epgshare01.online/epgshare01/epg_ripper_viva-russia.ru.xml.gz"
   ],
   "stats": {
-    "total": 5732,
-    "online": 3888,
-    "quarantined": 1756
+    "total": 5734,
+    "online": 3879,
+    "quarantined": 1765
   },
   "channels": [
     {
@@ -156,7 +155,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "error",
+      "status": "online",
       "quarantined": false,
       "has_guide": false
     },
@@ -299,7 +298,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "online",
+      "status": "blocked",
       "quarantined": false,
       "has_guide": false
     },
@@ -776,8 +775,8 @@
       "sources": [
         "free-tv"
       ],
-      "status": "error",
-      "quarantined": true,
+      "status": "online",
+      "quarantined": false,
       "has_guide": false
     },
     {
@@ -1017,8 +1016,8 @@
       "sources": [
         "free-tv"
       ],
-      "status": "error",
-      "quarantined": true,
+      "status": "online",
+      "quarantined": false,
       "has_guide": false
     },
     {
@@ -1031,8 +1030,8 @@
       "sources": [
         "free-tv"
       ],
-      "status": "error",
-      "quarantined": true,
+      "status": "online",
+      "quarantined": false,
       "has_guide": false
     },
     {
@@ -1045,8 +1044,8 @@
       "sources": [
         "free-tv"
       ],
-      "status": "error",
-      "quarantined": true,
+      "status": "online",
+      "quarantined": false,
       "has_guide": false
     },
     {
@@ -1059,8 +1058,8 @@
       "sources": [
         "free-tv"
       ],
-      "status": "error",
-      "quarantined": true,
+      "status": "online",
+      "quarantined": false,
       "has_guide": false
     },
     {
@@ -1269,7 +1268,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "online",
+      "status": "timeout",
       "quarantined": false,
       "has_guide": false
     },
@@ -1383,7 +1382,7 @@
         "free-tv"
       ],
       "status": "error",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": false
     },
     {
@@ -2700,7 +2699,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "error",
+      "status": "online",
       "quarantined": false,
       "has_guide": false
     },
@@ -2971,7 +2970,7 @@
       ],
       "status": "online",
       "quarantined": false,
-      "has_guide": true
+      "has_guide": false
     },
     {
       "name": "CCTV-10 \u79d1\u6559",
@@ -3466,7 +3465,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "timeout",
+      "status": "error",
       "quarantined": true,
       "has_guide": false
     },
@@ -3480,7 +3479,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "timeout",
+      "status": "error",
       "quarantined": true,
       "has_guide": false
     },
@@ -3494,7 +3493,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "timeout",
+      "status": "error",
       "quarantined": true,
       "has_guide": false
     },
@@ -3537,7 +3536,7 @@
         "free-tv"
       ],
       "status": "error",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": false
     },
     {
@@ -3578,8 +3577,8 @@
       "sources": [
         "free-tv"
       ],
-      "status": "error",
-      "quarantined": true,
+      "status": "online",
+      "quarantined": false,
       "has_guide": false
     },
     {
@@ -3620,7 +3619,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "error",
+      "status": "online",
       "quarantined": false,
       "has_guide": false
     },
@@ -3690,8 +3689,8 @@
       "sources": [
         "free-tv"
       ],
-      "status": "error",
-      "quarantined": true,
+      "status": "online",
+      "quarantined": false,
       "has_guide": false
     },
     {
@@ -3920,7 +3919,7 @@
       ],
       "status": "online",
       "quarantined": false,
-      "has_guide": true
+      "has_guide": false
     },
     {
       "name": "UTV",
@@ -4114,7 +4113,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -4299,7 +4298,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "error",
+      "status": "online",
       "quarantined": false,
       "has_guide": false
     },
@@ -4327,7 +4326,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -4593,8 +4592,8 @@
       "sources": [
         "free-tv"
       ],
-      "status": "error",
-      "quarantined": true,
+      "status": "online",
+      "quarantined": false,
       "has_guide": false
     },
     {
@@ -5879,7 +5878,7 @@
       ],
       "status": "online",
       "quarantined": false,
-      "has_guide": false
+      "has_guide": true
     },
     {
       "name": "SWR Baden-W\u00fcrttemberg \u24bc",
@@ -6371,7 +6370,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "online",
+      "status": "blocked",
       "quarantined": false,
       "has_guide": false
     },
@@ -6824,7 +6823,7 @@
         "free-tv"
       ],
       "status": "blocked",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": true
     },
     {
@@ -7737,7 +7736,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "error",
+      "status": "online",
       "quarantined": false,
       "has_guide": false
     },
@@ -8607,7 +8606,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "timeout",
+      "status": "error",
       "quarantined": true,
       "has_guide": false
     },
@@ -9222,7 +9221,7 @@
       ],
       "status": "online",
       "quarantined": false,
-      "has_guide": true
+      "has_guide": false
     },
     {
       "name": "Houses of the Oireachtas Channel",
@@ -9543,7 +9542,7 @@
         "free-tv",
         "news"
       ],
-      "status": "online",
+      "status": "blocked",
       "quarantined": false,
       "has_guide": false
     },
@@ -10360,7 +10359,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "online",
+      "status": "timeout",
       "quarantined": false,
       "has_guide": false
     },
@@ -10726,7 +10725,7 @@
         "free-tv",
         "sports"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -11850,7 +11849,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "online",
+      "status": "timeout",
       "quarantined": false,
       "has_guide": false
     },
@@ -11934,7 +11933,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "error",
+      "status": "timeout",
       "quarantined": true,
       "has_guide": false
     },
@@ -12089,7 +12088,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "online",
+      "status": "timeout",
       "quarantined": false,
       "has_guide": false
     },
@@ -12371,7 +12370,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "error",
+      "status": "timeout",
       "quarantined": true,
       "has_guide": false
     },
@@ -12637,7 +12636,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "error",
+      "status": "online",
       "quarantined": false,
       "has_guide": false
     },
@@ -12665,7 +12664,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "error",
+      "status": "online",
       "quarantined": false,
       "has_guide": false
     },
@@ -13703,7 +13702,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "error",
+      "status": "timeout",
       "quarantined": true,
       "has_guide": false
     },
@@ -13843,7 +13842,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -13983,8 +13982,8 @@
       "sources": [
         "free-tv"
       ],
-      "status": "blocked",
-      "quarantined": true,
+      "status": "online",
+      "quarantined": false,
       "has_guide": false
     },
     {
@@ -14614,7 +14613,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "error",
+      "status": "timeout",
       "quarantined": true,
       "has_guide": false
     },
@@ -14964,7 +14963,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "error",
+      "status": "timeout",
       "quarantined": true,
       "has_guide": false
     },
@@ -15133,8 +15132,8 @@
       "sources": [
         "free-tv"
       ],
-      "status": "timeout",
-      "quarantined": true,
+      "status": "online",
+      "quarantined": false,
       "has_guide": false
     },
     {
@@ -16341,7 +16340,7 @@
       ],
       "status": "error",
       "quarantined": true,
-      "has_guide": true
+      "has_guide": false
     },
     {
       "name": "KBS Korea \u24ce",
@@ -16423,7 +16422,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "online",
+      "status": "blocked",
       "quarantined": false,
       "has_guide": false
     },
@@ -16510,7 +16509,7 @@
         "news"
       ],
       "status": "error",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": false
     },
     {
@@ -16651,7 +16650,7 @@
         "free-tv",
         "news"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -16848,7 +16847,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "timeout",
+      "status": "error",
       "quarantined": true,
       "has_guide": false
     },
@@ -18411,7 +18410,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "error",
+      "status": "timeout",
       "quarantined": true,
       "has_guide": false
     },
@@ -18552,7 +18551,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "error",
+      "status": "timeout",
       "quarantined": true,
       "has_guide": false
     },
@@ -18566,7 +18565,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "timeout",
+      "status": "error",
       "quarantined": true,
       "has_guide": false
     },
@@ -18911,7 +18910,7 @@
         "free-tv",
         "music"
       ],
-      "status": "error",
+      "status": "timeout",
       "quarantined": true,
       "has_guide": false
     },
@@ -20413,7 +20412,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -21118,7 +21117,7 @@
         "free-tv"
       ],
       "status": "error",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": false
     },
     {
@@ -21667,7 +21666,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "error",
+      "status": "timeout",
       "quarantined": true,
       "has_guide": false
     },
@@ -21835,7 +21834,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "error",
+      "status": "timeout",
       "quarantined": true,
       "has_guide": false
     },
@@ -21992,7 +21991,7 @@
       ],
       "status": "online",
       "quarantined": false,
-      "has_guide": false
+      "has_guide": true
     },
     {
       "name": "\u0412\u0435\u0442\u0442\u0430 24",
@@ -22497,7 +22496,7 @@
         "free-tv"
       ],
       "status": "error",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": false
     },
     {
@@ -22778,7 +22777,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "error",
+      "status": "online",
       "quarantined": false,
       "has_guide": false
     },
@@ -24046,7 +24045,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "timeout",
+      "status": "error",
       "quarantined": true,
       "has_guide": false
     },
@@ -24060,7 +24059,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "timeout",
+      "status": "error",
       "quarantined": true,
       "has_guide": false
     },
@@ -24355,7 +24354,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "online",
+      "status": "blocked",
       "quarantined": false,
       "has_guide": false
     },
@@ -24369,7 +24368,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "online",
+      "status": "blocked",
       "quarantined": false,
       "has_guide": false
     },
@@ -24427,8 +24426,8 @@
         "free-tv",
         "kids"
       ],
-      "status": "error",
-      "quarantined": true,
+      "status": "online",
+      "quarantined": false,
       "has_guide": false
     },
     {
@@ -24442,7 +24441,7 @@
         "free-tv",
         "music"
       ],
-      "status": "error",
+      "status": "online",
       "quarantined": false,
       "has_guide": false
     },
@@ -24484,7 +24483,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -24555,7 +24554,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -24569,7 +24568,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "error",
+      "status": "online",
       "quarantined": false,
       "has_guide": false
     },
@@ -24725,7 +24724,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "timeout",
+      "status": "error",
       "quarantined": true,
       "has_guide": false
     },
@@ -24753,8 +24752,8 @@
       "sources": [
         "free-tv"
       ],
-      "status": "blocked",
-      "quarantined": true,
+      "status": "online",
+      "quarantined": false,
       "has_guide": true
     },
     {
@@ -24781,7 +24780,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "timeout",
+      "status": "error",
       "quarantined": true,
       "has_guide": false
     },
@@ -24837,7 +24836,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "timeout",
+      "status": "error",
       "quarantined": true,
       "has_guide": false
     },
@@ -24893,7 +24892,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "timeout",
+      "status": "error",
       "quarantined": true,
       "has_guide": false
     },
@@ -25331,7 +25330,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -25345,7 +25344,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "error",
+      "status": "online",
       "quarantined": false,
       "has_guide": false
     },
@@ -25415,7 +25414,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -25443,7 +25442,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -28331,7 +28330,7 @@
         "free-tv"
       ],
       "status": "error",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": false
     },
     {
@@ -28429,7 +28428,7 @@
       "sources": [
         "free-tv"
       ],
-      "status": "error",
+      "status": "blocked",
       "quarantined": true,
       "has_guide": false
     },
@@ -31134,7 +31133,7 @@
         "sports"
       ],
       "status": "error",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": true
     },
     {
@@ -31357,7 +31356,7 @@
       "sources": [
         "sports"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -31667,7 +31666,7 @@
       ],
       "status": "online",
       "quarantined": false,
-      "has_guide": false
+      "has_guide": true
     },
     {
       "name": "CRTV (Chile) (720p)",
@@ -31866,6 +31865,34 @@
       "has_guide": false
     },
     {
+      "name": "Digi Sport 1 HD (1080i)",
+      "url": "http://92.83.151.161:8808/play/a041/index.m3u8",
+      "logo": "https://i.imgur.com/5zMxDYq.png",
+      "tvg_id": "DigiSport1.ro@HD",
+      "category": "Sports",
+      "country": "RO",
+      "sources": [
+        "sports"
+      ],
+      "status": "online",
+      "quarantined": false,
+      "has_guide": false
+    },
+    {
+      "name": "Digi Sport 2 (1080i)",
+      "url": "http://92.83.151.161:8808/play/a046/index.m3u8",
+      "logo": "https://i.imgur.com/KWDUi3v.png",
+      "tvg_id": "DigiSport2.ro@SD",
+      "category": "Sports",
+      "country": "RO",
+      "sources": [
+        "sports"
+      ],
+      "status": "online",
+      "quarantined": false,
+      "has_guide": false
+    },
+    {
       "name": "Digi Sport 3 (576i)",
       "url": "https://rundle.tv/proxy5.php?src=https%3A%2F%2Fpulse1.sanseny001.shop%2Fkuk3%2Fusergendxt1v7slq2rnd-got.htm",
       "logo": "https://i.imgur.com/T1ci5UK.png",
@@ -31875,13 +31902,27 @@
       "sources": [
         "sports"
       ],
-      "status": "error",
+      "status": "online",
       "quarantined": false,
       "has_guide": false
     },
     {
-      "name": "Digi Sport 4 (576i)",
-      "url": "https://rundle.tv/proxy5.php?src=https%3A%2F%2Fpulse1.sanseny001.shop%2Fkuk4%2Fusergendk9g3ks42t3n-got.htm",
+      "name": "Digi Sport 3 HD (1080i)",
+      "url": "http://92.83.151.161:8808/play/a048/index.m3u8",
+      "logo": "https://i.imgur.com/T1ci5UK.png",
+      "tvg_id": "DigiSport3.ro@HD",
+      "category": "Sports",
+      "country": "RO",
+      "sources": [
+        "sports"
+      ],
+      "status": "online",
+      "quarantined": false,
+      "has_guide": false
+    },
+    {
+      "name": "Digi Sport 4 (1080i)",
+      "url": "http://92.83.151.161:8808/play/a04d/index.m3u8",
       "logo": "https://i.imgur.com/Knj9I6f.png",
       "tvg_id": "DigiSport4.ro@SD",
       "category": "Sports",
@@ -31889,7 +31930,7 @@
       "sources": [
         "sports"
       ],
-      "status": "error",
+      "status": "online",
       "quarantined": false,
       "has_guide": false
     },
@@ -31903,7 +31944,7 @@
       "sources": [
         "sports"
       ],
-      "status": "online",
+      "status": "blocked",
       "quarantined": false,
       "has_guide": false
     },
@@ -32393,8 +32434,8 @@
       "sources": [
         "sports"
       ],
-      "status": "error",
-      "quarantined": false,
+      "status": "timeout",
+      "quarantined": true,
       "has_guide": false
     },
     {
@@ -32505,7 +32546,7 @@
       "sources": [
         "sports"
       ],
-      "status": "online",
+      "status": "timeout",
       "quarantined": false,
       "has_guide": false
     },
@@ -32701,7 +32742,7 @@
       "sources": [
         "sports"
       ],
-      "status": "online",
+      "status": "timeout",
       "quarantined": false,
       "has_guide": false
     },
@@ -33163,36 +33204,8 @@
       "sources": [
         "sports"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
-      "has_guide": false
-    },
-    {
-      "name": "Formula 1 AntenaPlay (576p) [Not 24/7]",
-      "url": "https://stream1.antenaplay.ro/promo/formula-1-abu-dhabi-04-0612/chunklist.m3u8",
-      "logo": "https://assets.antenaplay.ro/2024/02/23/XUKfJwir4MxNeP4nHtG7.png",
-      "tvg_id": "Formula1AntenaPlay.ro@SD",
-      "category": "Sports",
-      "country": "RO",
-      "sources": [
-        "sports"
-      ],
-      "status": "error",
-      "quarantined": true,
-      "has_guide": false
-    },
-    {
-      "name": "Formula 2 AntenaPlay (576p) [Not 24/7]",
-      "url": "https://stream1.antenaplay.ro/promo/formula-2-abu-dhabi-04-0612/chunklist.m3u8",
-      "logo": "https://assets.antenaplay.ro/2024/02/28/YW9VML2K4hpFUKMHme97.png",
-      "tvg_id": "Formula2AntenaPlay.ro@SD",
-      "category": "Sports",
-      "country": "RO",
-      "sources": [
-        "sports"
-      ],
-      "status": "error",
-      "quarantined": true,
       "has_guide": false
     },
     {
@@ -33331,7 +33344,7 @@
       "sources": [
         "sports"
       ],
-      "status": "timeout",
+      "status": "error",
       "quarantined": true,
       "has_guide": false
     },
@@ -33528,7 +33541,7 @@
       "sources": [
         "sports"
       ],
-      "status": "timeout",
+      "status": "blocked",
       "quarantined": true,
       "has_guide": false
     },
@@ -33556,7 +33569,7 @@
       "sources": [
         "sports"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -33585,7 +33598,7 @@
         "sports"
       ],
       "status": "error",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": true
     },
     {
@@ -33614,7 +33627,7 @@
       ],
       "status": "blocked",
       "quarantined": true,
-      "has_guide": false
+      "has_guide": true
     },
     {
       "name": "HBCU-GO Sports (720p)",
@@ -33668,7 +33681,7 @@
       "sources": [
         "sports"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -33822,7 +33835,7 @@
       "sources": [
         "sports"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -33892,7 +33905,7 @@
       "sources": [
         "sports"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -33921,7 +33934,7 @@
         "sports"
       ],
       "status": "blocked",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": false
     },
     {
@@ -33963,7 +33976,7 @@
         "sports"
       ],
       "status": "error",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": false
     },
     {
@@ -33977,7 +33990,7 @@
         "sports"
       ],
       "status": "error",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": false
     },
     {
@@ -34019,7 +34032,7 @@
         "sports"
       ],
       "status": "timeout",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": false
     },
     {
@@ -34089,7 +34102,7 @@
         "sports"
       ],
       "status": "timeout",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": false
     },
     {
@@ -34149,8 +34162,8 @@
       "has_guide": false
     },
     {
-      "name": "MEGOGO Sport (1080p)",
-      "url": "http://5.188.159.128:8070/megogo_sport/index.m3u8",
+      "name": "MEGOGO Sport",
+      "url": "http://194.213.121.1:4321/udp/228.0.0.19:1234",
       "logo": "https://i.imgur.com/5JmT4mW.png",
       "tvg_id": "MEGOGOSport.ua@SD",
       "category": "Sports",
@@ -34158,8 +34171,8 @@
       "sources": [
         "sports"
       ],
-      "status": "error",
-      "quarantined": true,
+      "status": "online",
+      "quarantined": false,
       "has_guide": false
     },
     {
@@ -34439,12 +34452,12 @@
         "sports"
       ],
       "status": "error",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": true
     },
     {
-      "name": "NHL AntenaPlay (576p) [Not 24/7]",
-      "url": "https://stream1.antenaplay.ro/promo/nhl-05-0612/chunklist.m3u8",
+      "name": "NHL AntenaPlay (576i) [Not 24/7]",
+      "url": "https://stream1.antenaplay.ro/promo/nhl-12-1312/chunklist.m3u8",
       "logo": "https://assets.antenaplay.ro/2024/10/25/SN0nevshXwKDcZ2Tw1jm.png",
       "tvg_id": "NHLAntenaPlay.ro@SD",
       "category": "Sports",
@@ -34452,8 +34465,8 @@
       "sources": [
         "sports"
       ],
-      "status": "error",
-      "quarantined": true,
+      "status": "online",
+      "quarantined": false,
       "has_guide": false
     },
     {
@@ -34522,7 +34535,7 @@
       "sources": [
         "sports"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -34620,7 +34633,7 @@
       "sources": [
         "sports"
       ],
-      "status": "error",
+      "status": "online",
       "quarantined": false,
       "has_guide": false
     },
@@ -35082,22 +35095,8 @@
       "sources": [
         "sports"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
-      "has_guide": false
-    },
-    {
-      "name": "Prima Sport 1 HD",
-      "url": "https://rundle.tv/proxy5.php?src=https%3A%2F%2Firon1.xn--x2rw19a.space%2Fpuk1%2Fusergenrx0cir27aq-got.htm",
-      "logo": "https://static.wikia.nocookie.net/tvfanon6528/images/5/52/Prima_Sport_1_%282022-.n.v.%29.png/revision/latest/scale-to-width-down/1000?cb=20240205121905",
-      "tvg_id": "PrimaSport1.ro@HD",
-      "category": "Sports",
-      "country": "RO",
-      "sources": [
-        "sports"
-      ],
-      "status": "blocked",
-      "quarantined": true,
       "has_guide": false
     },
     {
@@ -35110,22 +35109,8 @@
       "sources": [
         "sports"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
-      "has_guide": false
-    },
-    {
-      "name": "Prima Sport 2 HD",
-      "url": "https://rundle.tv/proxy5.php?src=https%3A%2F%2Firon1.xn--x2rw19a.space%2Fpuk2%2Fusergenrnd0clv03fyt-got.htm",
-      "logo": "https://i.imgur.com/hROcepe.png",
-      "tvg_id": "PrimaSport2.ro@HD",
-      "category": "Sports",
-      "country": "RO",
-      "sources": [
-        "sports"
-      ],
-      "status": "blocked",
-      "quarantined": true,
       "has_guide": false
     },
     {
@@ -35138,22 +35123,8 @@
       "sources": [
         "sports"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
-      "has_guide": false
-    },
-    {
-      "name": "Prima Sport 3 HD",
-      "url": "https://rundle.tv/proxy5.php?src=https%3A%2F%2Firon1.xn--x2rw19a.space%2Fpuk3%2Fusergenrx4t0l8sybkr-got.htm",
-      "logo": "https://static.wikia.nocookie.net/tvfanon6528/images/9/9a/Prima_Sport_3_%282022-.n.v.%29.png/revision/latest/scale-to-width-down/1000?cb=20240205122802",
-      "tvg_id": "PrimaSport3.ro@HD",
-      "category": "Sports",
-      "country": "RO",
-      "sources": [
-        "sports"
-      ],
-      "status": "blocked",
-      "quarantined": true,
       "has_guide": false
     },
     {
@@ -35166,7 +35137,7 @@
       "sources": [
         "sports"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -35175,20 +35146,6 @@
       "url": "https://rundle.tv/proxy5.php?src=https%3A%2F%2Fpulse1.sanseny001.shop%2Fpuk4%2Fusergendx3j2x4tqrnd-got.htm",
       "logo": "https://i.imgur.com/lqaIIhc.png",
       "tvg_id": "PrimaSport4.ro@HD",
-      "category": "Sports",
-      "country": "RO",
-      "sources": [
-        "sports"
-      ],
-      "status": "online",
-      "quarantined": false,
-      "has_guide": false
-    },
-    {
-      "name": "Prima Sport 5 HD",
-      "url": "https://rundle.tv/proxy5.php?src=https%3A%2F%2Fpulse1.sanseny001.shop%2Fpuk5%2Fusergen0grnd8l2y6gw-got.htm",
-      "logo": "https://www.media-max.ro/wp-content/uploads/2022/11/Prima-Sport-5-HD-disponibil-in-grila-Vodafone.jpg",
-      "tvg_id": "PrimaSport5.ro@HD",
       "category": "Sports",
       "country": "RO",
       "sources": [
@@ -35210,34 +35167,6 @@
       ],
       "status": "error",
       "quarantined": true,
-      "has_guide": false
-    },
-    {
-      "name": "Prima Sport PPV 1",
-      "url": "https://rundle.tv/proxy5.php?src=https%3A%2F%2Fpulse1.sanseny001.shop%2Fpuki1%2Fusergendx6kal0r2bsm-got.htm",
-      "logo": "https://www.primaplay.ro/uploads/thumb/publisher/b05ce5d64523401d0fc3225c5b629019.png",
-      "tvg_id": "PrimaSportPPV1.ro@SD",
-      "category": "Sports",
-      "country": "RO",
-      "sources": [
-        "sports"
-      ],
-      "status": "online",
-      "quarantined": false,
-      "has_guide": false
-    },
-    {
-      "name": "Prima Sport PPV 2",
-      "url": "https://rundle.tv/proxy5.php?src=https%3A%2F%2Fpulse1.sanseny001.shop%2Fpuki2%2Fusergendxpk2s6utg0l-got.htm",
-      "logo": "https://www.primaplay.ro/uploads/thumb/publisher/a8c4cd410038eab9d207fd2f15d4d1ce.png",
-      "tvg_id": "PrimaSportPPV2.ro@SD",
-      "category": "Sports",
-      "country": "RO",
-      "sources": [
-        "sports"
-      ],
-      "status": "online",
-      "quarantined": false,
       "has_guide": false
     },
     {
@@ -35924,7 +35853,7 @@
       ],
       "status": "online",
       "quarantined": false,
-      "has_guide": true
+      "has_guide": false
     },
     {
       "name": "Sport1 (Czech Republic) HD",
@@ -35938,7 +35867,7 @@
       ],
       "status": "online",
       "quarantined": false,
-      "has_guide": true
+      "has_guide": false
     },
     {
       "name": "Sport1 (Germany) (540p)",
@@ -35994,7 +35923,7 @@
       ],
       "status": "online",
       "quarantined": false,
-      "has_guide": true
+      "has_guide": false
     },
     {
       "name": "Sport2 HD",
@@ -36008,7 +35937,7 @@
       ],
       "status": "online",
       "quarantined": false,
-      "has_guide": true
+      "has_guide": false
     },
     {
       "name": "Sport 2 (Hungary)",
@@ -36090,7 +36019,7 @@
       "sources": [
         "sports"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -36230,7 +36159,7 @@
       "sources": [
         "sports"
       ],
-      "status": "error",
+      "status": "blocked",
       "quarantined": true,
       "has_guide": false
     },
@@ -36244,7 +36173,7 @@
       "sources": [
         "sports"
       ],
-      "status": "timeout",
+      "status": "error",
       "quarantined": true,
       "has_guide": true
     },
@@ -36258,7 +36187,7 @@
       "sources": [
         "sports"
       ],
-      "status": "error",
+      "status": "blocked",
       "quarantined": true,
       "has_guide": false
     },
@@ -36272,7 +36201,7 @@
       "sources": [
         "sports"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -36371,7 +36300,7 @@
         "sports"
       ],
       "status": "error",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": false
     },
     {
@@ -36762,8 +36691,8 @@
       "sources": [
         "sports"
       ],
-      "status": "timeout",
-      "quarantined": true,
+      "status": "online",
+      "quarantined": false,
       "has_guide": false
     },
     {
@@ -37014,7 +36943,7 @@
       "sources": [
         "sports"
       ],
-      "status": "timeout",
+      "status": "blocked",
       "quarantined": true,
       "has_guide": false
     },
@@ -37267,7 +37196,7 @@
       "sources": [
         "sports"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -37281,7 +37210,7 @@
       "sources": [
         "sports"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -37295,7 +37224,7 @@
       "sources": [
         "sports"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -37306,6 +37235,20 @@
       "tvg_id": "VTV6.vn@HD",
       "category": "Sports",
       "country": "VN",
+      "sources": [
+        "sports"
+      ],
+      "status": "online",
+      "quarantined": false,
+      "has_guide": false
+    },
+    {
+      "name": "W-Sport",
+      "url": "http://88.212.7.14/live/wsport_atk/index.m3u8",
+      "logo": "https://i.imgur.com/K4GDwMp.png",
+      "tvg_id": "WSport.za@SD",
+      "category": "Sports",
+      "country": "ZA",
       "sources": [
         "sports"
       ],
@@ -37548,7 +37491,7 @@
         "news"
       ],
       "status": "error",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": false
     },
     {
@@ -37968,7 +37911,7 @@
       "sources": [
         "news"
       ],
-      "status": "timeout",
+      "status": "error",
       "quarantined": true,
       "has_guide": false
     },
@@ -38402,7 +38345,7 @@
       "sources": [
         "news"
       ],
-      "status": "error",
+      "status": "timeout",
       "quarantined": true,
       "has_guide": false
     },
@@ -38458,7 +38401,7 @@
       "sources": [
         "news"
       ],
-      "status": "error",
+      "status": "online",
       "quarantined": false,
       "has_guide": false
     },
@@ -38570,7 +38513,7 @@
       "sources": [
         "news"
       ],
-      "status": "timeout",
+      "status": "online",
       "quarantined": false,
       "has_guide": false
     },
@@ -38641,7 +38584,7 @@
         "news"
       ],
       "status": "error",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": false
     },
     {
@@ -38781,7 +38724,7 @@
       "sources": [
         "news"
       ],
-      "status": "error",
+      "status": "timeout",
       "quarantined": true,
       "has_guide": false
     },
@@ -38893,8 +38836,8 @@
       "sources": [
         "news"
       ],
-      "status": "error",
-      "quarantined": true,
+      "status": "online",
+      "quarantined": false,
       "has_guide": false
     },
     {
@@ -38977,7 +38920,7 @@
       "sources": [
         "news"
       ],
-      "status": "error",
+      "status": "online",
       "quarantined": false,
       "has_guide": false
     },
@@ -40293,8 +40236,8 @@
       "sources": [
         "news"
       ],
-      "status": "blocked",
-      "quarantined": true,
+      "status": "online",
+      "quarantined": false,
       "has_guide": false
     },
     {
@@ -40573,7 +40516,7 @@
       "sources": [
         "news"
       ],
-      "status": "online",
+      "status": "blocked",
       "quarantined": false,
       "has_guide": true
     },
@@ -40671,7 +40614,7 @@
       "sources": [
         "news"
       ],
-      "status": "online",
+      "status": "blocked",
       "quarantined": false,
       "has_guide": true
     },
@@ -40685,7 +40628,7 @@
       "sources": [
         "news"
       ],
-      "status": "online",
+      "status": "blocked",
       "quarantined": false,
       "has_guide": true
     },
@@ -41247,7 +41190,7 @@
         "news"
       ],
       "status": "error",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": true
     },
     {
@@ -41260,7 +41203,7 @@
       "sources": [
         "news"
       ],
-      "status": "online",
+      "status": "blocked",
       "quarantined": false,
       "has_guide": true
     },
@@ -41316,8 +41259,8 @@
       "sources": [
         "news"
       ],
-      "status": "timeout",
-      "quarantined": true,
+      "status": "online",
+      "quarantined": false,
       "has_guide": false
     },
     {
@@ -41529,7 +41472,7 @@
         "news"
       ],
       "status": "error",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": false
     },
     {
@@ -41586,7 +41529,7 @@
       ],
       "status": "error",
       "quarantined": true,
-      "has_guide": true
+      "has_guide": false
     },
     {
       "name": "CTVN AKD Plus (1080p)",
@@ -41766,8 +41709,8 @@
       "sources": [
         "news"
       ],
-      "status": "timeout",
-      "quarantined": true,
+      "status": "online",
+      "quarantined": false,
       "has_guide": false
     },
     {
@@ -41850,7 +41793,7 @@
       "sources": [
         "news"
       ],
-      "status": "online",
+      "status": "blocked",
       "quarantined": false,
       "has_guide": false
     },
@@ -42032,7 +41975,7 @@
       "sources": [
         "news"
       ],
-      "status": "timeout",
+      "status": "error",
       "quarantined": true,
       "has_guide": false
     },
@@ -42060,7 +42003,7 @@
       "sources": [
         "news"
       ],
-      "status": "error",
+      "status": "online",
       "quarantined": false,
       "has_guide": false
     },
@@ -42131,7 +42074,7 @@
         "news"
       ],
       "status": "blocked",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": false
     },
     {
@@ -42375,7 +42318,7 @@
     {
       "name": "Euro TV (Greece) (480p)",
       "url": "https://183.giatvcdn.com/ssh101/ssh101/eurotvlive/playlist.m3u8",
-      "logo": "https://www.eurotv.gr/wp-content/uploads/2018/03/ima-euro-channel-190-x-400.png",
+      "logo": "https://www.eurotv.gr/assets/logo-dark-96.webp",
       "tvg_id": "EuroTV.gr@SD",
       "category": "News",
       "country": "GR",
@@ -42663,7 +42606,7 @@
         "news"
       ],
       "status": "error",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": true
     },
     {
@@ -42704,7 +42647,7 @@
       "sources": [
         "news"
       ],
-      "status": "online",
+      "status": "blocked",
       "quarantined": false,
       "has_guide": true
     },
@@ -42900,7 +42843,7 @@
       "sources": [
         "news"
       ],
-      "status": "timeout",
+      "status": "error",
       "quarantined": true,
       "has_guide": false
     },
@@ -42928,7 +42871,7 @@
       "sources": [
         "news"
       ],
-      "status": "online",
+      "status": "timeout",
       "quarantined": false,
       "has_guide": false
     },
@@ -43362,7 +43305,7 @@
       "sources": [
         "news"
       ],
-      "status": "error",
+      "status": "online",
       "quarantined": false,
       "has_guide": false
     },
@@ -43418,7 +43361,7 @@
       "sources": [
         "news"
       ],
-      "status": "error",
+      "status": "timeout",
       "quarantined": true,
       "has_guide": false
     },
@@ -44413,7 +44356,7 @@
       "sources": [
         "news"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -44932,7 +44875,7 @@
       "sources": [
         "news"
       ],
-      "status": "error",
+      "status": "online",
       "quarantined": false,
       "has_guide": false
     },
@@ -45212,7 +45155,7 @@
       "sources": [
         "news"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -45493,7 +45436,7 @@
         "news"
       ],
       "status": "error",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": true
     },
     {
@@ -46304,8 +46247,8 @@
       "sources": [
         "news"
       ],
-      "status": "error",
-      "quarantined": true,
+      "status": "online",
+      "quarantined": false,
       "has_guide": false
     },
     {
@@ -46318,7 +46261,7 @@
       "sources": [
         "news"
       ],
-      "status": "error",
+      "status": "online",
       "quarantined": false,
       "has_guide": false
     },
@@ -46850,7 +46793,7 @@
       "sources": [
         "news"
       ],
-      "status": "online",
+      "status": "blocked",
       "quarantined": false,
       "has_guide": true
     },
@@ -46934,7 +46877,7 @@
       "sources": [
         "news"
       ],
-      "status": "error",
+      "status": "online",
       "quarantined": false,
       "has_guide": false
     },
@@ -47102,7 +47045,7 @@
       "sources": [
         "news"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -47158,8 +47101,8 @@
       "sources": [
         "news"
       ],
-      "status": "blocked",
-      "quarantined": true,
+      "status": "online",
+      "quarantined": false,
       "has_guide": false
     },
     {
@@ -47172,8 +47115,8 @@
       "sources": [
         "news"
       ],
-      "status": "blocked",
-      "quarantined": true,
+      "status": "online",
+      "quarantined": false,
       "has_guide": false
     },
     {
@@ -47215,7 +47158,7 @@
         "news"
       ],
       "status": "error",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": true
     },
     {
@@ -47889,7 +47832,7 @@
       "sources": [
         "news"
       ],
-      "status": "error",
+      "status": "online",
       "quarantined": false,
       "has_guide": false
     },
@@ -47959,7 +47902,7 @@
       "sources": [
         "news"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -48576,7 +48519,7 @@
       "sources": [
         "news"
       ],
-      "status": "online",
+      "status": "blocked",
       "quarantined": false,
       "has_guide": false
     },
@@ -48736,7 +48679,7 @@
     },
     {
       "name": "RTU (1080p)",
-      "url": "http://45.224.97.181:9999/RTU/index.m3u8",
+      "url": "http://186.33.57.100:8000/play/a22c/index.m3u8",
       "logo": "https://i.imgur.com/1OWvMP4.png",
       "tvg_id": "RTU.ec@SD",
       "category": "News",
@@ -48744,8 +48687,8 @@
       "sources": [
         "news"
       ],
-      "status": "blocked",
-      "quarantined": true,
+      "status": "online",
+      "quarantined": false,
       "has_guide": false
     },
     {
@@ -48926,7 +48869,7 @@
       "sources": [
         "news"
       ],
-      "status": "error",
+      "status": "online",
       "quarantined": false,
       "has_guide": false
     },
@@ -49319,7 +49262,7 @@
         "news"
       ],
       "status": "error",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": false
     },
     {
@@ -49570,7 +49513,7 @@
       "sources": [
         "news"
       ],
-      "status": "error",
+      "status": "timeout",
       "quarantined": true,
       "has_guide": false
     },
@@ -49935,7 +49878,7 @@
         "news"
       ],
       "status": "error",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": false
     },
     {
@@ -50368,8 +50311,8 @@
       "sources": [
         "news"
       ],
-      "status": "error",
-      "quarantined": true,
+      "status": "online",
+      "quarantined": false,
       "has_guide": false
     },
     {
@@ -50578,7 +50521,7 @@
       "sources": [
         "news"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -51293,7 +51236,7 @@
       "sources": [
         "news"
       ],
-      "status": "error",
+      "status": "blocked",
       "quarantined": true,
       "has_guide": false
     },
@@ -51322,7 +51265,7 @@
         "documentaries"
       ],
       "status": "blocked",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": false
     },
     {
@@ -51661,7 +51604,7 @@
       ],
       "status": "online",
       "quarantined": false,
-      "has_guide": true
+      "has_guide": false
     },
     {
       "name": "CCTV-Weapon & Technology (1080p)",
@@ -51757,8 +51700,8 @@
       "sources": [
         "documentaries"
       ],
-      "status": "error",
-      "quarantined": true,
+      "status": "online",
+      "quarantined": false,
       "has_guide": false
     },
     {
@@ -52359,7 +52302,7 @@
       "sources": [
         "documentaries"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": true
     },
@@ -52387,7 +52330,7 @@
       "sources": [
         "documentaries"
       ],
-      "status": "online",
+      "status": "blocked",
       "quarantined": false,
       "has_guide": true
     },
@@ -52611,7 +52554,7 @@
       "sources": [
         "documentaries"
       ],
-      "status": "online",
+      "status": "blocked",
       "quarantined": false,
       "has_guide": true
     },
@@ -52709,8 +52652,8 @@
       "sources": [
         "documentaries"
       ],
-      "status": "error",
-      "quarantined": true,
+      "status": "online",
+      "quarantined": false,
       "has_guide": true
     },
     {
@@ -53022,6 +52965,20 @@
       "has_guide": false
     },
     {
+      "name": "National Geographic (Romania) HD (1080i)",
+      "url": "http://92.83.151.161:8808/play/a042/index.m3u8",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png",
+      "tvg_id": "NationalGeographic.ro@HD",
+      "category": "Documentary",
+      "country": "RO",
+      "sources": [
+        "documentaries"
+      ],
+      "status": "online",
+      "quarantined": false,
+      "has_guide": false
+    },
+    {
       "name": "National Geographic (Russia) (1080p)",
       "url": "http://dtv.vol.net.ua/National_Geographic-HD/index.m3u8",
       "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png",
@@ -53045,7 +53002,7 @@
       "sources": [
         "documentaries"
       ],
-      "status": "online",
+      "status": "blocked",
       "quarantined": false,
       "has_guide": true
     },
@@ -53199,7 +53156,7 @@
       "sources": [
         "documentaries"
       ],
-      "status": "timeout",
+      "status": "error",
       "quarantined": true,
       "has_guide": false
     },
@@ -53969,7 +53926,7 @@
       "sources": [
         "documentaries"
       ],
-      "status": "error",
+      "status": "online",
       "quarantined": false,
       "has_guide": true
     },
@@ -54025,7 +53982,7 @@
       "sources": [
         "documentaries"
       ],
-      "status": "error",
+      "status": "online",
       "quarantined": false,
       "has_guide": false
     },
@@ -54097,7 +54054,7 @@
       ],
       "status": "online",
       "quarantined": false,
-      "has_guide": true
+      "has_guide": false
     },
     {
       "name": "Spektrum (Hungary)",
@@ -54166,7 +54123,7 @@
         "documentaries"
       ],
       "status": "timeout",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": false
     },
     {
@@ -54362,7 +54319,7 @@
         "documentaries"
       ],
       "status": "timeout",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": false
     },
     {
@@ -54432,7 +54389,7 @@
         "documentaries"
       ],
       "status": "timeout",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": false
     },
     {
@@ -54460,7 +54417,7 @@
         "documentaries"
       ],
       "status": "blocked",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": false
     },
     {
@@ -54599,7 +54556,7 @@
       "sources": [
         "kids"
       ],
-      "status": "error",
+      "status": "online",
       "quarantined": false,
       "has_guide": false
     },
@@ -55202,7 +55159,7 @@
       "sources": [
         "kids"
       ],
-      "status": "timeout",
+      "status": "error",
       "quarantined": true,
       "has_guide": false
     },
@@ -55398,7 +55355,7 @@
       "sources": [
         "kids"
       ],
-      "status": "online",
+      "status": "blocked",
       "quarantined": false,
       "has_guide": true
     },
@@ -55469,7 +55426,7 @@
         "kids"
       ],
       "status": "timeout",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": false
     },
     {
@@ -55679,7 +55636,7 @@
         "kids"
       ],
       "status": "timeout",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": false
     },
     {
@@ -56322,7 +56279,7 @@
       "sources": [
         "kids"
       ],
-      "status": "blocked",
+      "status": "timeout",
       "quarantined": true,
       "has_guide": false
     },
@@ -56434,7 +56391,7 @@
       "sources": [
         "kids"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -56784,7 +56741,7 @@
       "sources": [
         "kids"
       ],
-      "status": "timeout",
+      "status": "blocked",
       "quarantined": true,
       "has_guide": false
     },
@@ -57078,7 +57035,7 @@
       "sources": [
         "kids"
       ],
-      "status": "online",
+      "status": "blocked",
       "quarantined": false,
       "has_guide": false
     },
@@ -57685,7 +57642,7 @@
         "kids"
       ],
       "status": "timeout",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": false
     },
     {
@@ -57726,7 +57683,7 @@
       "sources": [
         "kids"
       ],
-      "status": "blocked",
+      "status": "error",
       "quarantined": true,
       "has_guide": false
     },
@@ -57824,7 +57781,7 @@
       "sources": [
         "kids"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -57852,7 +57809,7 @@
       "sources": [
         "kids"
       ],
-      "status": "online",
+      "status": "blocked",
       "quarantined": false,
       "has_guide": true
     },
@@ -58022,7 +57979,7 @@
       ],
       "status": "online",
       "quarantined": false,
-      "has_guide": true
+      "has_guide": false
     },
     {
       "name": "Nickelodeon (France) (720p)",
@@ -58104,7 +58061,7 @@
       "sources": [
         "kids"
       ],
-      "status": "timeout",
+      "status": "error",
       "quarantined": true,
       "has_guide": true
     },
@@ -58160,7 +58117,7 @@
       "sources": [
         "kids"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": true
     },
@@ -58484,7 +58441,7 @@
       ],
       "status": "online",
       "quarantined": false,
-      "has_guide": true
+      "has_guide": false
     },
     {
       "name": "Nicktoons (France) (720p)",
@@ -58538,7 +58495,7 @@
       "sources": [
         "kids"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": true
     },
@@ -58706,7 +58663,7 @@
       "sources": [
         "kids"
       ],
-      "status": "timeout",
+      "status": "error",
       "quarantined": true,
       "has_guide": false
     },
@@ -59378,7 +59335,7 @@
       "sources": [
         "kids"
       ],
-      "status": "error",
+      "status": "online",
       "quarantined": false,
       "has_guide": false
     },
@@ -60302,7 +60259,7 @@
       "sources": [
         "kids"
       ],
-      "status": "error",
+      "status": "online",
       "quarantined": false,
       "has_guide": false
     },
@@ -60344,8 +60301,8 @@
       "sources": [
         "kids"
       ],
-      "status": "timeout",
-      "quarantined": true,
+      "status": "online",
+      "quarantined": false,
       "has_guide": false
     },
     {
@@ -60906,7 +60863,7 @@
         "movies"
       ],
       "status": "timeout",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": false
     },
     {
@@ -61297,7 +61254,7 @@
       "sources": [
         "movies"
       ],
-      "status": "error",
+      "status": "online",
       "quarantined": false,
       "has_guide": false
     },
@@ -61443,7 +61400,7 @@
     },
     {
       "name": "AXN Black (United States) Romania (576i)",
-      "url": "https://rundle.tv/proxy5.php?src=https://saruman1.tharen001.cfd/axyblack/usergenrxi6s93hs2.m3u8",
+      "url": "http://92.83.151.161:8808/play/a053/index.m3u8",
       "logo": "https://i.imgur.com/Peo1QiZ.png",
       "tvg_id": "AXNBlack.us@Romania",
       "category": "Movies",
@@ -61451,8 +61408,8 @@
       "sources": [
         "movies"
       ],
-      "status": "blocked",
-      "quarantined": true,
+      "status": "online",
+      "quarantined": false,
       "has_guide": false
     },
     {
@@ -61512,8 +61469,8 @@
       "has_guide": false
     },
     {
-      "name": "AXN CEE Romania HD (576i)",
-      "url": "https://rundle.tv/proxy5.php?src=https://cronos.mangora1.cfd/axy/usergend3h5jkc9rnd.m3u8",
+      "name": "AXN CEE Romania HD (1080i)",
+      "url": "http://92.83.151.161:8808/play/a049/index.m3u8",
       "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/AXN_logo_%282015%29.svg/960px-AXN_logo_%282015%29.svg.png",
       "tvg_id": "AXNCEE.es@RomaniaHD",
       "category": "Movies",
@@ -61663,7 +61620,7 @@
       ],
       "status": "error",
       "quarantined": true,
-      "has_guide": true
+      "has_guide": false
     },
     {
       "name": "Battlestar Galactica",
@@ -61998,7 +61955,7 @@
         "movies"
       ],
       "status": "timeout",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": false
     },
     {
@@ -62698,7 +62655,7 @@
         "movies"
       ],
       "status": "timeout",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": false
     },
     {
@@ -62713,7 +62670,7 @@
       ],
       "status": "online",
       "quarantined": false,
-      "has_guide": true
+      "has_guide": false
     },
     {
       "name": "Cinemax (Czech Republic) Romania (576i)",
@@ -62727,7 +62684,7 @@
       ],
       "status": "online",
       "quarantined": false,
-      "has_guide": true
+      "has_guide": false
     },
     {
       "name": "Cinemax (United States) West (720p)",
@@ -62781,7 +62738,7 @@
       "sources": [
         "movies"
       ],
-      "status": "error",
+      "status": "online",
       "quarantined": false,
       "has_guide": false
     },
@@ -62796,7 +62753,7 @@
         "movies"
       ],
       "status": "timeout",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": false
     },
     {
@@ -62921,8 +62878,8 @@
       "sources": [
         "movies"
       ],
-      "status": "error",
-      "quarantined": true,
+      "status": "online",
+      "quarantined": false,
       "has_guide": false
     },
     {
@@ -62949,8 +62906,8 @@
       "sources": [
         "movies"
       ],
-      "status": "error",
-      "quarantined": true,
+      "status": "online",
+      "quarantined": false,
       "has_guide": false
     },
     {
@@ -63005,8 +62962,8 @@
       "sources": [
         "movies"
       ],
-      "status": "error",
-      "quarantined": true,
+      "status": "online",
+      "quarantined": false,
       "has_guide": false
     },
     {
@@ -63033,8 +62990,8 @@
       "sources": [
         "movies"
       ],
-      "status": "error",
-      "quarantined": true,
+      "status": "online",
+      "quarantined": false,
       "has_guide": false
     },
     {
@@ -63286,7 +63243,7 @@
         "movies"
       ],
       "status": "blocked",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": false
     },
     {
@@ -64153,7 +64110,7 @@
       "sources": [
         "movies"
       ],
-      "status": "blocked",
+      "status": "timeout",
       "quarantined": true,
       "has_guide": false
     },
@@ -64167,7 +64124,7 @@
       "sources": [
         "movies"
       ],
-      "status": "blocked",
+      "status": "timeout",
       "quarantined": true,
       "has_guide": false
     },
@@ -64181,7 +64138,7 @@
       "sources": [
         "movies"
       ],
-      "status": "blocked",
+      "status": "timeout",
       "quarantined": true,
       "has_guide": false
     },
@@ -64223,7 +64180,7 @@
       "sources": [
         "movies"
       ],
-      "status": "timeout",
+      "status": "blocked",
       "quarantined": true,
       "has_guide": false
     },
@@ -64237,7 +64194,7 @@
       "sources": [
         "movies"
       ],
-      "status": "blocked",
+      "status": "timeout",
       "quarantined": true,
       "has_guide": false
     },
@@ -64519,7 +64476,7 @@
       ],
       "status": "online",
       "quarantined": false,
-      "has_guide": true
+      "has_guide": false
     },
     {
       "name": "HBO 2 (Romania) (576i)",
@@ -64561,7 +64518,7 @@
       ],
       "status": "online",
       "quarantined": false,
-      "has_guide": true
+      "has_guide": false
     },
     {
       "name": "HBO (Czech Republic)",
@@ -64575,7 +64532,7 @@
       ],
       "status": "online",
       "quarantined": false,
-      "has_guide": true
+      "has_guide": false
     },
     {
       "name": "HBO (Romania) (576i)",
@@ -64615,7 +64572,7 @@
       "sources": [
         "movies"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -64797,7 +64754,7 @@
       "sources": [
         "movies"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -65190,7 +65147,7 @@
         "movies"
       ],
       "status": "blocked",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": false
     },
     {
@@ -65246,7 +65203,7 @@
         "movies"
       ],
       "status": "blocked",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": false
     },
     {
@@ -65315,7 +65272,7 @@
       "sources": [
         "movies"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -66030,7 +65987,7 @@
         "movies"
       ],
       "status": "blocked",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": false
     },
     {
@@ -66043,7 +66000,7 @@
       "sources": [
         "movies"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -66212,7 +66169,7 @@
         "movies",
         "music"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -66352,7 +66309,7 @@
       "sources": [
         "movies"
       ],
-      "status": "online",
+      "status": "timeout",
       "quarantined": false,
       "has_guide": false
     },
@@ -68555,6 +68512,20 @@
       "has_guide": false
     },
     {
+      "name": "Riah TV (720p)",
+      "url": "https://tv.riahstudio.com/live.m3u8",
+      "logo": "https://riahstudio.github.io/riah-tv/logo-512.png",
+      "tvg_id": "RiahTV.us@HD",
+      "category": "Classic;Comedy;Movies",
+      "country": "US",
+      "sources": [
+        "movies"
+      ],
+      "status": "online",
+      "quarantined": false,
+      "has_guide": false
+    },
+    {
       "name": "Rodnoe Kino (1080p)",
       "url": "https://stream8.cinerama.uz/1052/tracks-v1a1/mono.m3u8",
       "logo": "https://i.imgur.com/H70LxoZ.png",
@@ -68635,7 +68606,7 @@
         "movies"
       ],
       "status": "timeout",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": false
     },
     {
@@ -68649,7 +68620,7 @@
         "movies"
       ],
       "status": "timeout",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": false
     },
     {
@@ -68733,7 +68704,7 @@
         "movies"
       ],
       "status": "error",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": false
     },
     {
@@ -69071,7 +69042,7 @@
       ],
       "status": "online",
       "quarantined": false,
-      "has_guide": true
+      "has_guide": false
     },
     {
       "name": "Sony One Hits Action (1080p)",
@@ -69517,7 +69488,7 @@
       "sources": [
         "movies"
       ],
-      "status": "blocked",
+      "status": "timeout",
       "quarantined": true,
       "has_guide": false
     },
@@ -70035,7 +70006,7 @@
       "sources": [
         "movies"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -70050,7 +70021,7 @@
         "movies"
       ],
       "status": "error",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": false
     },
     {
@@ -70092,7 +70063,7 @@
         "movies"
       ],
       "status": "error",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": false
     },
     {
@@ -70106,7 +70077,7 @@
         "movies"
       ],
       "status": "error",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": false
     },
     {
@@ -70120,7 +70091,7 @@
         "movies"
       ],
       "status": "error",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": false
     },
     {
@@ -70134,7 +70105,7 @@
         "movies"
       ],
       "status": "blocked",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": false
     },
     {
@@ -70175,7 +70146,7 @@
       "sources": [
         "movies"
       ],
-      "status": "error",
+      "status": "online",
       "quarantined": false,
       "has_guide": false
     },
@@ -70259,7 +70230,7 @@
       "sources": [
         "movies"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -70903,7 +70874,7 @@
       "sources": [
         "music"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -71128,7 +71099,7 @@
         "music"
       ],
       "status": "error",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": false
     },
     {
@@ -71141,7 +71112,7 @@
       "sources": [
         "music"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -71427,7 +71398,7 @@
     },
     {
       "name": "BRIDGE Classic (576p)",
-      "url": "http://5.188.159.128:8070/Bridge_TV_Classic/index.m3u8",
+      "url": "https://fs.uplink.kz/bridge_classic/mono.m3u8?token=onlinetv",
       "logo": "https://i.imgur.com/JJTQq81.png",
       "tvg_id": "BRIDGEClassic.ru@SD",
       "category": "Classic;Music",
@@ -71435,8 +71406,8 @@
       "sources": [
         "music"
       ],
-      "status": "error",
-      "quarantined": true,
+      "status": "blocked",
+      "quarantined": false,
       "has_guide": false
     },
     {
@@ -71469,7 +71440,7 @@
     },
     {
       "name": "BRIDGE Hits (576p)",
-      "url": "http://5.188.159.128:8070/Bridge_TV_Hits/index.m3u8",
+      "url": "http://31.148.48.15/Bridge_TV_Dance/index.m3u8",
       "logo": "https://i.imgur.com/sIW9oR4.png",
       "tvg_id": "BRIDGEHits.ru@SD",
       "category": "Music",
@@ -71477,8 +71448,8 @@
       "sources": [
         "music"
       ],
-      "status": "error",
-      "quarantined": true,
+      "status": "timeout",
+      "quarantined": false,
       "has_guide": false
     },
     {
@@ -71670,6 +71641,20 @@
       "tvg_id": "CCTVStormMusic.cn@HD",
       "category": "Music",
       "country": "CN",
+      "sources": [
+        "music"
+      ],
+      "status": "online",
+      "quarantined": false,
+      "has_guide": false
+    },
+    {
+      "name": "Celeb TV UK (1080p)",
+      "url": "https://tv.phil.rocks/live/stream.m3u8",
+      "logo": "https://phil.rocks/wp-content/uploads/2026/12/Logo-transparent1.png",
+      "tvg_id": "CelebTVUK.uk@HD",
+      "category": "Entertainment;Music",
+      "country": "UK",
       "sources": [
         "music"
       ],
@@ -71981,7 +71966,7 @@
       "sources": [
         "music"
       ],
-      "status": "error",
+      "status": "online",
       "quarantined": false,
       "has_guide": false
     },
@@ -72276,7 +72261,7 @@
         "music"
       ],
       "status": "error",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": false
     },
     {
@@ -72364,6 +72349,20 @@
       "has_guide": false
     },
     {
+      "name": "Ecua Stereo Radio TV (720p)",
+      "url": "https://video.misistemareseller.com:3027/live/ecuastereotvlive.m3u8",
+      "logo": "https://i.imgur.com/tnFZY5O.png",
+      "tvg_id": "EcuaStereoRadioTV.ec@SD",
+      "category": "Music",
+      "country": "EC",
+      "sources": [
+        "music"
+      ],
+      "status": "online",
+      "quarantined": false,
+      "has_guide": false
+    },
+    {
       "name": "EcuaMundo Radio TV (720p) [Not 24/7]",
       "url": "https://pacific.direcnode.com:3353/live/ecuamundotvlive.m3u8",
       "logo": "https://i.imgur.com/EMe5oWn.jpg",
@@ -72389,20 +72388,6 @@
       ],
       "status": "online",
       "quarantined": false,
-      "has_guide": false
-    },
-    {
-      "name": "El Sol Network TV (1080p)",
-      "url": "https://tv.wracanal10.com:3025/live/elsoltvlive.m3u8",
-      "logo": "https://i.imgur.com/TIH3zlP.png",
-      "tvg_id": "ElSolNetworkTV.ec@SD",
-      "category": "Music",
-      "country": "EC",
-      "sources": [
-        "music"
-      ],
-      "status": "error",
-      "quarantined": true,
       "has_guide": false
     },
     {
@@ -72653,8 +72638,8 @@
       "sources": [
         "music"
       ],
-      "status": "timeout",
-      "quarantined": true,
+      "status": "online",
+      "quarantined": false,
       "has_guide": false
     },
     {
@@ -73003,8 +72988,8 @@
       "sources": [
         "music"
       ],
-      "status": "error",
-      "quarantined": true,
+      "status": "online",
+      "quarantined": false,
       "has_guide": false
     },
     {
@@ -73031,7 +73016,7 @@
       "sources": [
         "music"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -73101,7 +73086,7 @@
       "sources": [
         "music"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -73213,7 +73198,7 @@
       "sources": [
         "music"
       ],
-      "status": "error",
+      "status": "online",
       "quarantined": false,
       "has_guide": false
     },
@@ -73577,7 +73562,7 @@
       "sources": [
         "music"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -73605,7 +73590,7 @@
       "sources": [
         "music"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -73829,7 +73814,7 @@
       "sources": [
         "music"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -73885,8 +73870,8 @@
       "sources": [
         "music"
       ],
-      "status": "error",
-      "quarantined": true,
+      "status": "online",
+      "quarantined": false,
       "has_guide": false
     },
     {
@@ -74263,8 +74248,8 @@
       "sources": [
         "music"
       ],
-      "status": "error",
-      "quarantined": true,
+      "status": "online",
+      "quarantined": false,
       "has_guide": false
     },
     {
@@ -74330,6 +74315,20 @@
       "tvg_id": "MasFM.ar@SD",
       "category": "Music",
       "country": "AR",
+      "sources": [
+        "music"
+      ],
+      "status": "online",
+      "quarantined": false,
+      "has_guide": false
+    },
+    {
+      "name": "Mas Network Television (720p)",
+      "url": "https://vs20.live.opencaster.com/masnetwork_695ba32a/index.m3u8",
+      "logo": "https://i.ytimg.com/vi/5-UGW5zoc48/hqdefault.jpg",
+      "tvg_id": "MasNetworkTelevision.ve@SD",
+      "category": "Entertainment;Music",
+      "country": "VE",
       "sources": [
         "music"
       ],
@@ -74557,7 +74556,7 @@
       "sources": [
         "music"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -74628,7 +74627,7 @@
         "music"
       ],
       "status": "timeout",
-      "quarantined": false,
+      "quarantined": true,
       "has_guide": false
     },
     {
@@ -74823,7 +74822,7 @@
       "sources": [
         "music"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -74837,7 +74836,7 @@
       "sources": [
         "music"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -74851,7 +74850,7 @@
       "sources": [
         "music"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -75173,7 +75172,7 @@
       "sources": [
         "music"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -75481,8 +75480,8 @@
       "sources": [
         "music"
       ],
-      "status": "blocked",
-      "quarantined": true,
+      "status": "online",
+      "quarantined": false,
       "has_guide": false
     },
     {
@@ -76545,7 +76544,7 @@
       "sources": [
         "music"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -76802,6 +76801,20 @@
       "has_guide": false
     },
     {
+      "name": "Radio Online EC (720p)",
+      "url": "https://video.compuwebecuador.com:3672/live/onlineeclive.m3u8",
+      "logo": "https://i.imgur.com/mZUtvkW.png",
+      "tvg_id": "RadioOnlineEC.ec@SD",
+      "category": "Music",
+      "country": "EC",
+      "sources": [
+        "music"
+      ],
+      "status": "online",
+      "quarantined": false,
+      "has_guide": false
+    },
+    {
       "name": "Radio Piter Pan TV (720p) [Not 24/7]",
       "url": "https://58d921499d3d3.streamlock.net/RadioPiterpanTV/livestream/playlist.m3u8",
       "logo": "https://i.imgur.com/hbqVWV4.png",
@@ -76836,6 +76849,20 @@
       "tvg_id": "RadioRealpolitik.ar@SD",
       "category": "Music",
       "country": "AR",
+      "sources": [
+        "music"
+      ],
+      "status": "online",
+      "quarantined": false,
+      "has_guide": false
+    },
+    {
+      "name": "Radio Rocafuerte TV (1080p)",
+      "url": "https://online.hechosecuador.com:5443/WebRTCApp/streams/Rocafuerte.m3u8",
+      "logo": "https://i.imgur.com/GPoIN7H.png",
+      "tvg_id": "RadioRocafuerteTV.ec@SD",
+      "category": "Music",
+      "country": "EC",
       "sources": [
         "music"
       ],
@@ -77581,7 +77608,7 @@
       "sources": [
         "music"
       ],
-      "status": "timeout",
+      "status": "error",
       "quarantined": true,
       "has_guide": false
     },
@@ -77777,7 +77804,7 @@
       "sources": [
         "music"
       ],
-      "status": "online",
+      "status": "timeout",
       "quarantined": false,
       "has_guide": false
     },
@@ -77931,7 +77958,7 @@
       "sources": [
         "music"
       ],
-      "status": "online",
+      "status": "error",
       "quarantined": false,
       "has_guide": false
     },
@@ -78549,7 +78576,7 @@
       ],
       "status": "online",
       "quarantined": false,
-      "has_guide": true
+      "has_guide": false
     },
     {
       "name": "Tarima TV (720p)",
@@ -80061,7 +80088,7 @@
       ],
       "status": "online",
       "quarantined": false,
-      "has_guide": true
+      "has_guide": false
     },
     {
       "name": "Vevo True School Hip-Hop",
@@ -80523,7 +80550,7 @@
       ],
       "status": "online",
       "quarantined": false,
-      "has_guide": false
+      "has_guide": true
     }
   ]
 }
