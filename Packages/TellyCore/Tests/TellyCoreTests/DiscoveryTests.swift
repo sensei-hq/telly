@@ -33,7 +33,7 @@ struct GDMTests {
 struct KeychainTests {
     @Test("round-trips a token")
     func roundTrip() throws {
-        let store = KeychainStore(service: "tv.freetv.test")
+        let store = KeychainStore(service: "tv.telly.test")
         try store.delete(account: "plex-test")
         #expect(store.load(account: "plex-test") == nil)
         try store.save("secret-token", account: "plex-test")

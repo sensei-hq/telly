@@ -64,7 +64,7 @@ final class TMDBStore: ObservableObject {
     init() {
         if LaunchTestHooks.resetData {
             try? keychain.delete(account: "tmdb-api-key")
-            defaults.removeObject(forKey: "free-tv-region")
+            defaults.removeObject(forKey: "telly-region")
         }
         let args = ProcessInfo.processInfo.arguments
         if let flag = args.firstIndex(of: "-tmdbKey"),
@@ -76,7 +76,7 @@ final class TMDBStore: ObservableObject {
         bundledKey = LaunchTestHooks.resetData
             ? nil : BundledKeys.tmdbAPIKey
         refreshKeyState()
-        region = defaults.string(forKey: "free-tv-region") ?? "US"
+        region = defaults.string(forKey: "telly-region") ?? "US"
     }
 
     private func refreshKeyState() {
@@ -107,7 +107,7 @@ final class TMDBStore: ObservableObject {
             .uppercased()
         guard trimmed.count == 2 else { return }
         region = trimmed
-        defaults.set(trimmed, forKey: "free-tv-region")
+        defaults.set(trimmed, forKey: "telly-region")
     }
 
     func search(media: TMDBMedia, query: String) async {

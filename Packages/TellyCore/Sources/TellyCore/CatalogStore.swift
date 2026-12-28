@@ -23,7 +23,7 @@ public final class CatalogStore: ObservableObject {
         self.sourceURL = sourceURL
         self.session = session
         self.cacheURL = cacheURL ?? FileManager.default.temporaryDirectory
-            .appendingPathComponent("free-tv-catalog.json")
+            .appendingPathComponent("telly-catalog.json")
     }
 
     public func refresh() async throws {

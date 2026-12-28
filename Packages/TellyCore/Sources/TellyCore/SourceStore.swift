@@ -45,7 +45,7 @@ public final class SourceStore: ObservableObject {
     @Published public private(set) var sources: [Source] = []
 
     private let defaults: UserDefaults
-    private let key = "free-tv-sources"
+    private let key = "telly-sources"
 
     public init(defaults: UserDefaults = .standard) {
         self.defaults = defaults

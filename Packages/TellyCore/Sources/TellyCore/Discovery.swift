@@ -106,7 +106,7 @@ public final class GDMScanner: Sendable {
 public struct KeychainStore: Sendable {
     private let service: String
 
-    public init(service: String = "tv.freetv") {
+    public init(service: String = "tv.telly") {
         self.service = service
     }
 

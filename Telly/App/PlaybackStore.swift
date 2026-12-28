@@ -8,7 +8,7 @@ final class PlaybackStore: ObservableObject {
 
     private let memory = PlaybackMemoryStore()
     private let defaults = UserDefaults.standard
-    private let key = "free-tv-playback"
+    private let key = "telly-playback"
 
     init() {
         if LaunchTestHooks.resetData {

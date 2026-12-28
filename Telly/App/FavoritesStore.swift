@@ -6,7 +6,7 @@ import TellyCore
 final class FavoritesStore: ObservableObject {
     @Published private(set) var urls: Set<String> = []
 
-    private let key = "free-tv-favorites"
+    private let key = "telly-favorites"
     private let defaults: UserDefaults
 
     init(defaults: UserDefaults = .standard) {

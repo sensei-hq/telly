@@ -21,8 +21,8 @@ final class YouTubeStore: ObservableObject {
     @Published private(set) var handles: [String] = defaultHandles
 
     private let defaults = UserDefaults.standard
-    private let channelsKey = "free-tv-youtube-channels"
-    private let idsKey = "free-tv-youtube-ids"
+    private let channelsKey = "telly-youtube-channels"
+    private let idsKey = "telly-youtube-ids"
 
     init() {
         if LaunchTestHooks.resetData {

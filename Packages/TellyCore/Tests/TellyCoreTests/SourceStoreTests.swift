@@ -5,7 +5,7 @@ import Testing
 
 private func testDefaults() -> UserDefaults {
     let defaults = UserDefaults(suiteName: "TellyCoreTests")!
-    defaults.removeObject(forKey: "free-tv-sources")
+    defaults.removeObject(forKey: "telly-sources")
     return defaults
 }
 

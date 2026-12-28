@@ -21,7 +21,7 @@ final class PlexStore: ObservableObject {
     var isSignedIn: Bool { serverName != nil }
 
     var serverURL: URL? {
-        defaults.string(forKey: "free-tv-plex-url").flatMap(URL.init(string:))
+        defaults.string(forKey: "telly-plex-url").flatMap(URL.init(string:))
     }
 
     var serverToken: String? {
@@ -29,7 +29,7 @@ final class PlexStore: ObservableObject {
     }
 
     init() {
-        let key = "free-tv-plex-client-id"
+        let key = "telly-plex-client-id"
         let identifier: String
         if let saved = defaults.string(forKey: key) {
             identifier = saved
@@ -41,10 +41,10 @@ final class PlexStore: ObservableObject {
         if LaunchTestHooks.resetData {
             try? KeychainStore().delete(account: "plex-user-token")
             try? KeychainStore().delete(account: "plex-server-token")
-            defaults.removeObject(forKey: "free-tv-plex-name")
-            defaults.removeObject(forKey: "free-tv-plex-url")
+            defaults.removeObject(forKey: "telly-plex-name")
+            defaults.removeObject(forKey: "telly-plex-url")
         }
-        serverName = defaults.string(forKey: "free-tv-plex-name")
+        serverName = defaults.string(forKey: "telly-plex-name")
         if serverName != nil { refreshSections() }
     }
 
@@ -119,8 +119,8 @@ final class PlexStore: ObservableObject {
     }
 
     private func saveServer(name: String, url: URL, token: String) {
-        defaults.set(name, forKey: "free-tv-plex-name")
-        defaults.set(url.absoluteString, forKey: "free-tv-plex-url")
+        defaults.set(name, forKey: "telly-plex-name")
+        defaults.set(url.absoluteString, forKey: "telly-plex-url")
         try? keychain.save(token, account: "plex-server-token")
         serverName = name
     }
@@ -129,8 +129,8 @@ final class PlexStore: ObservableObject {
         cancelLink()
         try? keychain.delete(account: "plex-user-token")
         try? keychain.delete(account: "plex-server-token")
-        defaults.removeObject(forKey: "free-tv-plex-name")
-        defaults.removeObject(forKey: "free-tv-plex-url")
+        defaults.removeObject(forKey: "telly-plex-name")
+        defaults.removeObject(forKey: "telly-plex-url")
         serverName = nil
         sections = []
     }

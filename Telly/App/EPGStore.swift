@@ -14,7 +14,7 @@ final class EPGStore: ObservableObject {
     private let defaults = UserDefaults.standard
 
     var guideURL: URL {
-        defaults.string(forKey: "free-tv-guide-url")
+        defaults.string(forKey: "telly-guide-url")
             .flatMap(URL.init(string:)) ?? Self.defaultGuide
     }
 
@@ -24,7 +24,7 @@ final class EPGStore: ObservableObject {
               ["http", "https"].contains(url.scheme?.lowercased()) else {
             return
         }
-        defaults.set(trimmed, forKey: "free-tv-guide-url")
+        defaults.set(trimmed, forKey: "telly-guide-url")
         guide = nil
     }
 
