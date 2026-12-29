@@ -70,6 +70,11 @@ public struct RemoteKeypad {
         grid.move(direction)
     }
 
+    /// Focus a key by position (tap target). Clamps like FocusGrid.
+    public mutating func setFocus(_ position: FocusPosition) {
+        grid.setFocus(position)
+    }
+
     /// Press the focused key. Returns true when the pad signals
     /// "done searching" (the Done key); editing keys return false.
     @discardableResult

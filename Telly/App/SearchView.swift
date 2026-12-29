@@ -100,11 +100,15 @@ struct SearchView: View {
                     }
                 }
             } else {
+                // 10-foot pad (§3 RemoteKeypad) owns the empty state;
+                // the TextField above stays for direct typing.
+                RemoteKeypadView(query: $query)
                 Text("Type to search \(store.channels.count) channels" +
                     (tmdb.hasKey ? ", movies and shows" : ""))
                     .font(.system(size: 24))
                     .foregroundStyle(Theme.secondaryText)
-                    .frame(maxWidth: .infinity, minHeight: 300)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 60)
             }
             Spacer(minLength: 0)
         }

@@ -67,6 +67,15 @@ func keypadEditing() {
     #expect(pad.query == "")
 }
 
+@Test("setFocus jumps to a tapped key")
+func keypadSetFocus() {
+    var pad = RemoteKeypad()
+    pad.setFocus(FocusPosition(row: 3, column: 7))
+    #expect(pad.focusedKey == .space)
+    pad.setFocus(FocusPosition(row: 99, column: 99))
+    #expect(pad.focusedKey == .done) // clamped to last cell
+}
+
 @Test("Done signals completion without editing; queryLimit caps input")
 func keypadDoneAndLimit() {
     var pad = RemoteKeypad(queryLimit: 2)
