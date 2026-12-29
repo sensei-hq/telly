@@ -10,3 +10,6 @@ xcuserdata/
 .env*
 mockups/
 Telly/Config/Local.xcconfig
+
+# Zip archives excluded from commits.
+*.zip
